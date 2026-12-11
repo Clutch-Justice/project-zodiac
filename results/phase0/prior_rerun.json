@@ -5,13 +5,13 @@
     "config_hash": "4931f3a9cba23078537dec66fba5b0a0e599d0501aa66ad29ec0e56b1da9c5ad",
     "seed": 0,
     "git": {
-      "commit": "3b54a739cab062d567a74db54d6cce471f52903c",
+      "commit": "e4986840b2793d9aebd8f954678282c475264ed0",
       "dirty": false
     },
-    "start_utc": "2026-12-11T00:36:29+00:00",
+    "start_utc": "2026-12-11T00:50:03+00:00",
     "budget_seconds": 1800.0,
-    "end_utc": "2026-12-11T00:36:34+00:00",
-    "wall_clock_seconds": 5.152,
+    "end_utc": "2026-12-11T00:50:10+00:00",
+    "wall_clock_seconds": 7.074,
     "status": "complete"
   },
   "config": {
@@ -48,36 +48,10 @@
     "comparisons": {
       "results.json": {
         "shipped_sha256": "2b818617eeb355af25fc9098e0439c736f8dd3b7e001678472c68a0b27f0b5d7",
-        "rerun_sha256": "906b3bfc4622fece31290027f2b5e580d587909cc2710c51a6b762cbbb915020",
-        "byte_identical": false,
-        "differences": [
-          {
-            "path": "$.statistics.Z13.entropy",
-            "shipped": 2.873140679513133,
-            "rerun": 2.8731406795131336
-          },
-          {
-            "path": "$.statistics.Z340.entropy",
-            "shipped": 5.745320461939978,
-            "rerun": 5.745320461939975
-          },
-          {
-            "path": "$.statistics.Z408.entropy",
-            "shipped": 5.66221176837879,
-            "rerun": 5.662211768378792
-          },
-          {
-            "path": "$.variants.anchor_as_plain_t.entropy",
-            "shipped": 2.873140679513133,
-            "rerun": 2.8731406795131336
-          },
-          {
-            "path": "$.variants.canonical.entropy",
-            "shipped": 2.873140679513133,
-            "rerun": 2.8731406795131336
-          }
-        ],
-        "n_differences": 5
+        "rerun_sha256": "2b818617eeb355af25fc9098e0439c736f8dd3b7e001678472c68a0b27f0b5d7",
+        "byte_identical": true,
+        "differences": [],
+        "n_differences": 0
       },
       "simulation_results.csv": {
         "shipped_sha256": "a5eb89283891446049c29dd6fe197c0743b39d28afe0ed19c8fb694c06afcb3e",
@@ -95,7 +69,13 @@
       }
     },
     "rerun_ciphertexts_sha256": "3f6106e5d8c5df5539b421ef02c3179a7ea0b23de52ac9d2f7077652dd2e87a6",
-    "ledger_rows_written": 26,
+    "ledger_rows_written": 13,
+    "ledger_total_rows": 39,
+    "ledger_denominator": 13,
+    "ledger_rows_by_status": {
+      "audit_rerun_identical_config_unpreregistered": 26,
+      "external_unpreregistered": 13
+    },
     "distinct_configurations_against_targets": 13
   }
 }

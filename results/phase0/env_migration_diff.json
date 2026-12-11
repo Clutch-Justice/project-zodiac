@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "experiment": "phase0_env_migration_diff",
+    "config_file": "configs/phase0/env_migration_diff.yaml",
+    "config_hash": "1677f3ab4f69eb04e89a3800b951b8c261f253385643e19fb0cd9682fa4ce365",
+    "seed": 0,
+    "git": {
+      "commit": "7b56e94c9e8c7953784ffeaf3f7505ad516a33aa",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T00:52:04+00:00",
+    "budget_seconds": 60.0,
+    "end_utc": "2026-12-11T00:52:04+00:00",
+    "wall_clock_seconds": 0.242,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase0_env_migration_diff",
+    "output": "phase0/env_migration_diff.json",
+    "budget_seconds": 60,
+    "baseline_ref": "6c91cd8",
+    "files": [
+      "results/phase0/prior_rerun.json",
+      "results/phase0/independent_checks.json"
+    ],
+    "float_tolerance": 1e-12,
+    "expected_changes": [
+      "$.ledger_"
+    ]
+  },
+  "result": {
+    "baseline_ref": "6c91cd8",
+    "baseline_environment": {
+      "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+      "implementation": "CPython",
+      "platform": "macOS-15.3.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "numpy": "2.0.2"
+    },
+    "current_environment": {
+      "python": "3.13.18 (main, Oct 25 2026, 18:31:23) [Clang 17.0.0 (clang-1700.6.4.2)]",
+      "implementation": "CPython",
+      "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "numpy": "2.5.5"
+    },
+    "files": {
+      "results/phase0/prior_rerun.json": {
+        "n_differences": 4,
+        "differences": [
+          {
+            "path": "$.comparisons.results.json.byte_identical",
+            "shipped": false,
+            "rerun": true
+          },
+          {
+            "path": "$.comparisons.results.json.differences",
+            "shipped": "list[5]",
+            "rerun": "list[0]"
+          },
+          {
+            "path": "$.comparisons.results.json.n_differences",
+            "shipped": 5,
+            "rerun": 0
+          },
+          {
+            "path": "$.comparisons.results.json.rerun_sha256",
+            "shipped": "906b3bfc4622fece31290027f2b5e580d587909cc2710c51a6b762cbbb915020",
+            "rerun": "2b818617eeb355af25fc9098e0439c736f8dd3b7e001678472c68a0b27f0b5d7"
+          }
+        ],
+        "n_expected_bookkeeping_changes": 4,
+        "expected_bookkeeping_changes": [
+          {
+            "path": "$.ledger_denominator",
+            "shipped": "<absent>",
+            "rerun": 13
+          },
+          {
+            "path": "$.ledger_rows_by_status",
+            "shipped": "<absent>",
+            "rerun": {
+              "audit_rerun_identical_config_unpreregistered": 26,
+              "external_unpreregistered": 13
+            }
+          },
+          {
+            "path": "$.ledger_rows_written",
+            "shipped": 26,
+            "rerun": 13
+          },
+          {
+            "path": "$.ledger_total_rows",
+            "shipped": "<absent>",
+            "rerun": 39
+          }
+        ]
+      },
+      "results/phase0/independent_checks.json": {
+        "n_differences": 0,
+        "differences": [],
+        "n_expected_bookkeeping_changes": 0,
+        "expected_bookkeeping_changes": []
+      }
+    },
+    "n_unexpected_differences": 4
+  }
+}
