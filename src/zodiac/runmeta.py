@@ -54,9 +54,10 @@ def git_commit() -> Dict[str, Any]:
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
     commit = _run("rev-parse", "HEAD") or "unknown"
-    # Dirty = tracked code/config files modified. Untracked result files, and registers/ (which
-    # experiments append to during a run), are expected to change and are excluded.
-    dirty = bool(_run("status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)registers"))
+    # Dirty = tracked code/config files modified. Outputs that experiments write during a run
+    # (results/, reports/, registers/) are expected to change and are excluded.
+    dirty = bool(_run("status", "--porcelain", "--untracked-files=no", "--", ".",
+                      ":(exclude)registers", ":(exclude)results", ":(exclude)reports"))
     return {"commit": commit, "dirty": dirty}
 
 
