@@ -46,8 +46,10 @@ def main() -> None:
         w("**OBSERVATION.** The prior package's script ran unmodified in this repository and reproduced its shipped outputs: "
           f"`simulation_results.csv` byte-identical = {comp['simulation_results.csv']['byte_identical']}; "
           f"`symbol_inventory.csv` byte-identical = {comp['symbol_inventory.csv']['byte_identical']}; "
-          f"`results.json` has {nd} differing fields, all floating-point values differing by at most {maxdiff:.2g} "
-          "(last-digit rounding in entropy). Every integer count matched.\n")
+          + (f"`results.json` byte-identical = {comp['results.json']['byte_identical']}. " if nd == 0 else
+             f"`results.json` has {nd} differing fields, all floating-point values differing by at most {maxdiff:.2g} "
+             "(last-digit rounding in entropy). ")
+          + "Every integer count matched.\n")
         w(f"**OBSERVATION.** An independent re-implementation (exact formulas where possible, fresh Monte Carlo with a different "
           f"seed and larger N otherwise) found {ck['n_discrepancies']} numeric discrepancies across the equality pattern, "
           "combinatorial counts, window profiles, simulation ratios, homophone controls and held-out test.\n")
