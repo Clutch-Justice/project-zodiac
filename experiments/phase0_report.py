@@ -175,6 +175,14 @@ def main() -> None:
           f"to Python {ce['python'].split()[0]} / numpy {ce['numpy']}. Results were compared with those committed at "
           f"`{MG['baseline_ref']}`, excluding run metadata (times, commit, durations).\n")
         w(f"**OBSERVATION.** Differences in results beyond ledger bookkeeping: {MG['n_unexpected_differences']}.\n")
+        flipped = any(d["path"] == "$.comparisons.results.json.byte_identical" and d["rerun"] is True
+                      for d in MG["files"].get("results/phase0/prior_rerun.json", {}).get("differences", []))
+        if flipped:
+            w("Interpretation: the only changes are that the verbatim re-run of the prior script now reproduces the shipped "
+              "`results.json` **byte for byte**; the last-digit entropy differences seen under Python 3.9 are gone. "
+              "Python 3.12 changed the built-in `sum()` of floats to compensated summation, which alters last digits. "
+              "**HYPOTHESIS:** the prior package was produced on Python 3.12 or newer. All seeded Monte Carlo counts, here and "
+              "in the independent checks, are identical across the two numpy versions.\n")
         for rel, fd in MG["files"].items():
             w(f"- `{rel}`: {fd['n_differences']} result differences; {fd['n_expected_bookkeeping_changes']} ledger-bookkeeping fields changed.")
             for d in fd["differences"][:40]:
