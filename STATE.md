@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 1 complete; awaiting principal investigator review. Phase 2 not started.
-**Last updated:** 2026-12-10 (Phase 1 finished 2026-12-11 UTC)
+**Current phase:** Phase 2 complete; awaiting principal investigator review. Phase 3 not started.
+**Last updated:** 2026-12-11 (Phase 2 finished)
 **Preregistration:** not yet written (Phase 4).
 
 ## Phase 0: done
@@ -19,7 +19,6 @@
 - Three AI-derived hypotheses logged (H-001..H-003). Five source gaps logged (G-001..G-005).
 
 ## Not done / limitations
-- No solver or scorer exists yet; their unit tests come with them (Phase 2).
 - Transcriptions in Phase 0 are the prior AI's, checked only against low-resolution redraws. Not adopted.
 - Source images in `sources/` are untracked in git pending a rights decision by the PI.
 
@@ -38,9 +37,23 @@
 - P1-T03 Z13/Z32 variants with image-based justifications, frozen: **done**.
 - P1-T04 Check that shared ASCII codes across ciphers are the same drawn glyph: **not done, carried to Phase 2** (needs glyph images, G-006).
 
+## Phase 2: done (report: `reports/phase2_positive_controls.md`, generated from `results/phase2/`)
+- Primary language model: letter 5-gram (Witten-Bell) on the Brown Corpus (1961), chosen by held-out cross-entropy among orders 3-5. Corpus kept local (non-commercial licence); provenance `corpora/PROVENANCE_brown.md`; model rebuilt by `experiments/phase2_corpus_lm.py` (git-ignored, hash recorded).
+- Published decryptions reproduced end to end (`results/phase2/reproduce.json`). Z340 transposition implemented from the paper's text: (1,2)-decimation of rows 1-9 and 10-18 plus the two stated corrections; rows 19-20 matched by recovering reversed segments from the published text (not derived).
+- Construction habits measured (`results/phase2/habits.json`): homophone counts, cycling, repeat avoidance, key conflicts, filler, transposition structure. New exploratory hypothesis H-004.
+- Solver (annealed Gibbs homophonic solver) calibrated on held-out English only (`results/phase2/solver_calibration.json`).
+- BLIND test on every 13- and 32-symbol window of Z408 and Z340 (`results/phase2/blind_windows.json`): no exact recoveries; the solver's best answer scored at least as well as the truth in almost every window (a limit of the text and score, not of the search); no window met the confidence rule.
+- Full-length blind solves of Z408 / Z340 did NOT reach the truth's score (search failure at full length). The solver must be strengthened before it is used as evidence at full length.
+- Blind-window run exceeded its budget (3404 s vs 1800 s; status incomplete_over_budget) because of memory pressure (7 workers, 8 GB). All windows were solved; reported as over budget, not partial. Future runs: size n_jobs to memory.
+- No searches against Z13/Z32; trial ledger unchanged (denominator 13). Source gaps G-004, G-006 updated; G-007 (authenticated correspondence corpus for the author model) added.
+- Author-specific model: not built (no corpus, G-007); not used.
+
+### Carried forward
+- P2-T00 (Z408 position 106) and P1-T04 (glyph identity across ciphers): open, need a Z408 image (G-006).
+- Strengthen the full-length solver (more restarts/sweeps, or a cycling-aware model) if later phases rely on full-length recovery.
+
 ## Next
-- Phase 2 (positive controls on Z408/Z340), when the PI approves. First tasks: P2-T00 resolve or carry the Z408 position-106 reading using a Z408 image (G-006); P1-T04 glyph-shape check.
-- A better Z13 source (G-001) would strengthen the circled-glyph variants; adding it later does not change the frozen variants unless a new variant is justified and logged.
+- Phase 3 (information-theoretic limits), when the PI approves.
 
 ## Reproduce
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`).
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`).

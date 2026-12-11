@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "experiment": "phase2_report",
+    "config_file": "configs/phase2/report.yaml",
+    "config_hash": "80194a485e7aee518c6b4c5f6a1cf9d495417a6029c9ca0bfa1908b7c4f1b157",
+    "seed": 0,
+    "git": {
+      "commit": "420b0586bdbd1ad88700f3a95374dcb8e523736e",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T05:03:31+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-11T05:03:31+00:00",
+    "wall_clock_seconds": 0.043,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase2_report",
+    "output": "phase2/report_build.json",
+    "budget_seconds": 120,
+    "inputs": {
+      "corpus": "results/phase2/corpus_lm.json",
+      "reproduce": "results/phase2/reproduce.json",
+      "habits": "results/phase2/habits.json",
+      "calibration": "results/phase2/solver_calibration.json",
+      "blind": "results/phase2/blind_windows.json"
+    },
+    "report": "reports/phase2_positive_controls.md"
+  },
+  "result": {
+    "inputs": {
+      "corpus": {
+        "file": "results/phase2/corpus_lm.json",
+        "commit": "e6e026da208da50b0ae1554660ffd14a87d5beb0",
+        "dirty": false,
+        "status": "complete"
+      },
+      "reproduce": {
+        "file": "results/phase2/reproduce.json",
+        "commit": "e6e026da208da50b0ae1554660ffd14a87d5beb0",
+        "dirty": false,
+        "status": "complete"
+      },
+      "habits": {
+        "file": "results/phase2/habits.json",
+        "commit": "e6e026da208da50b0ae1554660ffd14a87d5beb0",
+        "dirty": false,
+        "status": "complete"
+      },
+      "calibration": {
+        "file": "results/phase2/solver_calibration.json",
+        "commit": "e6e026da208da50b0ae1554660ffd14a87d5beb0",
+        "dirty": false,
+        "status": "complete"
+      },
+      "blind": {
+        "file": "results/phase2/blind_windows.json",
+        "commit": "e6e026da208da50b0ae1554660ffd14a87d5beb0",
+        "dirty": false,
+        "status": "incomplete_over_budget"
+      }
+    },
+    "report": "reports/phase2_positive_controls.md"
+  }
+}

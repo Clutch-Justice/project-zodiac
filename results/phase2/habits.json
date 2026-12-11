@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "experiment": "phase2_habits",
+    "config_file": "configs/phase2/habits.yaml",
+    "config_hash": "02a049393179a7f08a8816feebe46839b9a9335c1b05c03da4e9864a6f506655",
+    "seed": 20261212,
+    "git": {
+      "commit": "e6e026da208da50b0ae1554660ffd14a87d5beb0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T03:48:13+00:00",
+    "budget_seconds": 900.0,
+    "end_utc": "2026-12-11T03:48:29+00:00",
+    "wall_clock_seconds": 16.166,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase2_habits",
+    "output": "phase2/habits.json",
+    "budget_seconds": 900,
+    "reproduce_result": "results/phase2/reproduce.json",
+    "corpus_result": "results/phase2/corpus_lm.json",
+    "keyviz_dir": "sources/published/doranchak-zodiac-cipher-key-visualizer",
+    "azdecrypt_dir": "sources/published/azdecrypt-repo-zodiac-ciphers",
+    "z408": {
+      "ct": "z408.txt",
+      "pt": "z408-pt.txt",
+      "az_ct": "Zodiac_408.txt",
+      "az_pt": "Zodiac_408_solved.txt",
+      "solved_length": 390
+    },
+    "z340": {
+      "ct": "z340.txt",
+      "pt": "z340-pt.txt"
+    },
+    "null_samples": 2000,
+    "repeat_window": 17,
+    "cycle_min_homophones": 2
+  },
+  "result": {
+    "label": "OBSERVATION (computed from published solutions); p-values are empirical, uncorrected",
+    "Z408": {
+      "length": 390,
+      "distinct_symbols": 54,
+      "letters_used": 23,
+      "letters_not_used": [
+        "J",
+        "Q",
+        "Z"
+      ],
+      "homophones_per_letter": {
+        "A": 4,
+        "B": 1,
+        "C": 1,
+        "D": 2,
+        "E": 7,
+        "F": 2,
+        "G": 1,
+        "H": 2,
+        "I": 4,
+        "K": 1,
+        "L": 3,
+        "M": 1,
+        "N": 4,
+        "O": 4,
+        "P": 1,
+        "R": 3,
+        "S": 4,
+        "T": 4,
+        "U": 1,
+        "V": 1,
+        "W": 1,
+        "X": 1,
+        "Y": 1
+      },
+      "plaintext_letter_counts": {
+        "A": 26,
+        "B": 8,
+        "C": 10,
+        "D": 7,
+        "E": 49,
+        "F": 11,
+        "G": 12,
+        "H": 14,
+        "I": 41,
+        "K": 6,
+        "L": 33,
+        "M": 15,
+        "N": 23,
+        "O": 27,
+        "P": 6,
+        "R": 18,
+        "S": 20,
+        "T": 31,
+        "U": 10,
+        "V": 6,
+        "W": 8,
+        "X": 1,
+        "Y": 8
+      },
+      "spearman_homophones_vs_english_freq": 0.9086900040744316,
+      "spearman_homophones_vs_own_plaintext_freq": 0.8401723050677559,
+      "multiplicity_symbols_per_length": 0.13846153846153847,
+      "key_conflicts": {},
+      "orders": {
+        "as_written": {
+          "cycling": {
+            "switch_rate": 0.9513888888888888,
+            "cycle_match_share": 0.5875486381322957,
+            "null_switch_rate_mean": 0.7524461805555556,
+            "null_cycle_match_share_mean": 0.24896303501945527,
+            "p_switch_ge": 0.0004997501249375312,
+            "p_cycle_ge": 0.0004997501249375312,
+            "n_null": 2000
+          },
+          "cycling_per_letter": {
+            "I": {
+              "n": 41,
+              "homophones": 4,
+              "switch_rate": 0.925,
+              "cycle_matches": 31,
+              "cycle_max": 37
+            },
+            "L": {
+              "n": 33,
+              "homophones": 3,
+              "switch_rate": 0.84375,
+              "cycle_matches": 5,
+              "cycle_max": 30
+            },
+            "E": {
+              "n": 49,
+              "homophones": 7,
+              "switch_rate": 0.9583333333333334,
+              "cycle_matches": 20,
+              "cycle_max": 42
+            },
+            "N": {
+              "n": 23,
+              "homophones": 4,
+              "switch_rate": 1.0,
+              "cycle_matches": 15,
+              "cycle_max": 19
+            },
+            "O": {
+              "n": 27,
+              "homophones": 4,
+              "switch_rate": 0.9615384615384616,
+              "cycle_matches": 14,
+              "cycle_max": 23
+            },
+            "A": {
+              "n": 26,
+              "homophones": 4,
+              "switch_rate": 0.96,
+              "cycle_matches": 6,
+              "cycle_max": 22
+            },
+            "S": {
+              "n": 20,
+              "homophones": 4,
+              "switch_rate": 1.0,
+              "cycle_matches": 6,
+              "cycle_max": 16
+            },
+            "T": {
+              "n": 31,
+              "homophones": 4,
+              "switch_rate": 1.0,
+              "cycle_matches": 21,
+              "cycle_max": 27
+            },
+            "H": {
+              "n": 14,
+              "homophones": 2,
+              "switch_rate": 1.0,
+              "cycle_matches": 12,
+              "cycle_max": 12
+            },
+            "F": {
+              "n": 11,
+              "homophones": 2,
+              "switch_rate": 0.9,
+              "cycle_matches": 7,
+              "cycle_max": 9
+            },
+            "R": {
+              "n": 18,
+              "homophones": 3,
+              "switch_rate": 1.0,
+              "cycle_matches": 11,
+              "cycle_max": 15
+            },
+            "D": {
+              "n": 7,
+              "homophones": 2,
+              "switch_rate": 0.8333333333333334,
+              "cycle_matches": 3,
+              "cycle_max": 5
+            }
+          },
+          "repetition": {
+            "window": 17,
+            "observed_repeats": 62,
+            "null_mean": 125.24,
+            "p_le": 0.0004997501249375312,
+            "observed_adjacent": 4,
+            "null_adjacent_mean": 7.152,
+            "p_adjacent_le": 0.09295352323838081,
+            "n_null": 2000
+          }
+        }
+      },
+      "unsolved_tail_symbols": 18,
+      "azdecrypt_variant_key_conflicts": {},
+      "source_disagreements": 4
+    },
+    "Z340": {
+      "length": 340,
+      "distinct_symbols": 63,
+      "letters_used": 21,
+      "letters_not_used": [
+        "J",
+        "K",
+        "Q",
+        "X",
+        "Z"
+      ],
+      "homophones_per_letter": {
+        "A": 5,
+        "B": 2,
+        "C": 1,
+        "D": 3,
+        "E": 6,
+        "F": 1,
+        "G": 1,
+        "H": 1,
+        "I": 5,
+        "L": 3,
+        "M": 1,
+        "N": 5,
+        "O": 4,
+        "P": 2,
+        "R": 5,
+        "S": 4,
+        "T": 6,
+        "U": 3,
+        "V": 1,
+        "W": 2,
+        "Y": 2
+      },
+      "plaintext_letter_counts": {
+        "A": 39,
+        "B": 7,
+        "C": 11,
+        "D": 9,
+        "E": 46,
+        "F": 10,
+        "G": 6,
+        "H": 24,
+        "I": 23,
+        "L": 12,
+        "M": 9,
+        "N": 22,
+        "O": 27,
+        "P": 6,
+        "R": 17,
+        "S": 16,
+        "T": 25,
+        "U": 6,
+        "V": 7,
+        "W": 11,
+        "Y": 7
+      },
+      "spearman_homophones_vs_english_freq": 0.793139726098277,
+      "spearman_homophones_vs_own_plaintext_freq": 0.6484813213550006,
+      "multiplicity_symbols_per_length": 0.18529411764705883,
+      "key_conflicts": {},
+      "orders": {
+        "as_written": {
+          "cycling": {
+            "switch_rate": 0.9147286821705426,
+            "cycle_match_share": 0.24537037037037038,
+            "null_switch_rate_mean": 0.7765368217054263,
+            "null_cycle_match_share_mean": 0.22368287037037038,
+            "p_switch_ge": 0.0004997501249375312,
+            "p_cycle_ge": 0.2193903048475762,
+            "n_null": 2000
+          },
+          "cycling_per_letter": {
+            "I": {
+              "n": 23,
+              "homophones": 5,
+              "switch_rate": 0.9090909090909091,
+              "cycle_matches": 5,
+              "cycle_max": 18
+            },
+            "R": {
+              "n": 17,
+              "homophones": 5,
+              "switch_rate": 0.9375,
+              "cycle_matches": 4,
+              "cycle_max": 12
+            },
+            "O": {
+              "n": 27,
+              "homophones": 4,
+              "switch_rate": 0.9615384615384616,
+              "cycle_matches": 4,
+              "cycle_max": 23
+            },
+            "N": {
+              "n": 22,
+              "homophones": 5,
+              "switch_rate": 0.9523809523809523,
+              "cycle_matches": 5,
+              "cycle_max": 17
+            },
+            "A": {
+              "n": 39,
+              "homophones": 5,
+              "switch_rate": 0.9736842105263158,
+              "cycle_matches": 8,
+              "cycle_max": 34
+            },
+            "E": {
+              "n": 46,
+              "homophones": 6,
+              "switch_rate": 0.9555555555555556,
+              "cycle_matches": 3,
+              "cycle_max": 40
+            },
+            "T": {
+              "n": 25,
+              "homophones": 6,
+              "switch_rate": 0.9583333333333334,
+              "cycle_matches": 3,
+              "cycle_max": 19
+            },
+            "L": {
+              "n": 12,
+              "homophones": 3,
+              "switch_rate": 0.7272727272727273,
+              "cycle_matches": 2,
+              "cycle_max": 9
+            },
+            "W": {
+              "n": 11,
+              "homophones": 2,
+              "switch_rate": 0.8,
+              "cycle_matches": 5,
+              "cycle_max": 9
+            },
+            "B": {
+              "n": 7,
+              "homophones": 2,
+              "switch_rate": 0.8333333333333334,
+              "cycle_matches": 3,
+              "cycle_max": 5
+            },
+            "S": {
+              "n": 16,
+              "homophones": 4,
+              "switch_rate": 0.9333333333333333,
+              "cycle_matches": 2,
+              "cycle_max": 12
+            },
+            "D": {
+              "n": 9,
+              "homophones": 3,
+              "switch_rate": 0.75,
+              "cycle_matches": 2,
+              "cycle_max": 6
+            },
+            "P": {
+              "n": 6,
+              "homophones": 2,
+              "switch_rate": 0.8,
+              "cycle_matches": 3,
+              "cycle_max": 4
+            },
+            "Y": {
+              "n": 7,
+              "homophones": 2,
+              "switch_rate": 0.5,
+              "cycle_matches": 2,
+              "cycle_max": 5
+            },
+            "U": {
+              "n": 6,
+              "homophones": 3,
+              "switch_rate": 1.0,
+              "cycle_matches": 2,
+              "cycle_max": 3
+            }
+          },
+          "repetition": {
+            "window": 17,
+            "observed_repeats": 69,
+            "null_mean": 112.312,
+            "p_le": 0.0004997501249375312,
+            "observed_adjacent": 4,
+            "null_adjacent_mean": 9.3185,
+            "p_adjacent_le": 0.0014992503748125937,
+            "n_null": 2000
+          }
+        },
+        "reading_order": {
+          "cycling": {
+            "switch_rate": 0.7984496124031008,
+            "cycle_match_share": 0.24074074074074073,
+            "null_switch_rate_mean": 0.7769806201550388,
+            "null_cycle_match_share_mean": 0.2237546296296296,
+            "p_switch_ge": 0.21139430284857572,
+            "p_cycle_ge": 0.2958520739630185,
+            "n_null": 2000
+          },
+          "cycling_per_letter": {
+            "I": {
+              "n": 23,
+              "homophones": 5,
+              "switch_rate": 0.9090909090909091,
+              "cycle_matches": 4,
+              "cycle_max": 18
+            },
+            "O": {
+              "n": 27,
+              "homophones": 4,
+              "switch_rate": 0.8076923076923077,
+              "cycle_matches": 5,
+              "cycle_max": 23
+            },
+            "P": {
+              "n": 6,
+              "homophones": 2,
+              "switch_rate": 0.4,
+              "cycle_matches": 0,
+              "cycle_max": 4
+            },
+            "E": {
+              "n": 46,
+              "homophones": 6,
+              "switch_rate": 0.8222222222222222,
+              "cycle_matches": 6,
+              "cycle_max": 40
+            },
+            "Y": {
+              "n": 7,
+              "homophones": 2,
+              "switch_rate": 0.6666666666666666,
+              "cycle_matches": 4,
+              "cycle_max": 5
+            },
+            "U": {
+              "n": 6,
+              "homophones": 3,
+              "switch_rate": 1.0,
+              "cycle_matches": 0,
+              "cycle_max": 3
+            },
+            "A": {
+              "n": 39,
+              "homophones": 5,
+              "switch_rate": 0.9210526315789473,
+              "cycle_matches": 11,
+              "cycle_max": 34
+            },
+            "R": {
+              "n": 17,
+              "homophones": 5,
+              "switch_rate": 0.8125,
+              "cycle_matches": 2,
+              "cycle_max": 12
+            },
+            "N": {
+              "n": 22,
+              "homophones": 5,
+              "switch_rate": 0.8095238095238095,
+              "cycle_matches": 0,
+              "cycle_max": 17
+            },
+            "L": {
+              "n": 12,
+              "homophones": 3,
+              "switch_rate": 0.7272727272727273,
+              "cycle_matches": 1,
+              "cycle_max": 9
+            },
+            "T": {
+              "n": 25,
+              "homophones": 6,
+              "switch_rate": 0.8333333333333334,
+              "cycle_matches": 5,
+              "cycle_max": 19
+            },
+            "S": {
+              "n": 16,
+              "homophones": 4,
+              "switch_rate": 0.7333333333333333,
+              "cycle_matches": 7,
+              "cycle_max": 12
+            },
+            "W": {
+              "n": 11,
+              "homophones": 2,
+              "switch_rate": 0.4,
+              "cycle_matches": 4,
+              "cycle_max": 9
+            },
+            "B": {
+              "n": 7,
+              "homophones": 2,
+              "switch_rate": 0.5,
+              "cycle_matches": 1,
+              "cycle_max": 5
+            },
+            "D": {
+              "n": 9,
+              "homophones": 3,
+              "switch_rate": 0.75,
+              "cycle_matches": 2,
+              "cycle_max": 6
+            }
+          },
+          "repetition": {
+            "window": 17,
+            "observed_repeats": 95,
+            "null_mean": 108.203,
+            "p_le": 0.037481259370314844,
+            "observed_adjacent": 4,
+            "null_adjacent_mean": 3.597,
+            "p_adjacent_le": 0.7606196901549226,
+            "n_null": 2000
+          }
+        }
+      },
+      "transposition": {
+        "sections": "rows 1-9 and 10-18: (1,2)-decimation; rows 19-20: as written with reversed segments",
+        "symbols_displaced_by_skip_correction": 14,
+        "symbols_ignored_in_section2": 6,
+        "rows19_20_segments": 9,
+        "rows19_20_reversed_segments": 6,
+        "section2_rule_only_mismatches": 60
+      }
+    }
+  }
+}
