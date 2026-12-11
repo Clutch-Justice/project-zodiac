@@ -1,0 +1,5 @@
+experiment: env_record
+output: environment.json
+budget_seconds: 60
+notes:
+  - "Python is the macOS system interpreter (/usr/bin/python3, CPython 3.9.6). CPython 3.9 reached end of life in Oct 2025; numerics are unaffected, but a later phase may migrate to a supported interpreter. Any migration must re-run make test and all prior experiments and log divergences."

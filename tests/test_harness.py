@@ -1,0 +1,58 @@
+import json
+import sys
+from argparse import Namespace
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from zodiac import ledger  # noqa: E402
+from zodiac.runmeta import Run, config_hash  # noqa: E402
+
+
+def test_config_hash_is_order_independent():
+    assert config_hash({"a": 1, "b": [1, 2]}) == config_hash({"b": [1, 2], "a": 1})
+    assert config_hash({"a": 1}) != config_hash({"a": 2})
+
+
+def test_run_writes_required_metadata(tmp_path):
+    out = tmp_path / "r.json"
+    args = Namespace(seed=7, config=tmp_path / "c.yaml")
+    with Run("t", args, {"x": 1}, out_path=out) as run:
+        run.result["v"] = 3
+    d = json.loads(out.read_text())
+    for k in ["config_hash", "seed", "git", "start_utc", "end_utc", "wall_clock_seconds", "status"]:
+        assert k in d["meta"]
+    assert d["meta"]["seed"] == 7 and d["meta"]["status"] == "complete" and d["result"]["v"] == 3
+
+
+def test_run_records_errors(tmp_path):
+    out = tmp_path / "r.json"
+    args = Namespace(seed=1, config=tmp_path / "c.yaml")
+    with pytest.raises(ValueError):
+        with Run("t", args, {}, out_path=out):
+            raise ValueError("boom")
+    assert json.loads(out.read_text())["meta"]["status"] == "error"
+
+
+def test_run_flags_over_budget(tmp_path):
+    out = tmp_path / "r.json"
+    args = Namespace(seed=1, config=tmp_path / "c.yaml")
+    with Run("t", args, {"budget_seconds": 0}, out_path=out):
+        sum(range(10000))
+    assert json.loads(out.read_text())["meta"]["status"] == "incomplete_over_budget"
+
+
+def _row(i):
+    return {k: f"{k}{i}" for k in ledger.FIELDS}
+
+
+def test_ledger_is_append_only(tmp_path):
+    p = tmp_path / "l.csv"
+    p.write_text(",".join(ledger.FIELDS) + "\n")
+    ledger.append([_row(1)], p)
+    with pytest.raises(ValueError):
+        ledger.append([_row(1)], p)
+    with pytest.raises(ValueError):
+        ledger.append([{"trial_id": "x"}], p)
+    assert len(ledger.read_rows(p)) == 1

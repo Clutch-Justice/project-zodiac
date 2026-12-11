@@ -1,0 +1,8 @@
+experiment: phase0_report
+output: phase0/report_build.json
+budget_seconds: 60
+inputs:
+  rerun: results/phase0/prior_rerun.json
+  checks: results/phase0/independent_checks.json
+  environment: results/environment.json
+report_path: reports/prior_ai_audit.md

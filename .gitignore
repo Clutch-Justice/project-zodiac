@@ -7,3 +7,7 @@ venv/
 .env
 .DS_Store
 .ipynb_checkpoints/
+
+# Verbatim re-run of the git-ignored prior AI package (Phase 0)
+results/phase0/prior_ai_rerun_work/
+.pytest_cache/

@@ -1,0 +1,31 @@
+experiment: phase0_independent_checks
+output: phase0/independent_checks.json
+budget_seconds: 1800
+prior_dir: sources/prior_ai/Research
+prior_script: analysis.py
+# Ciphertext strings are taken from the verbatim re-run (the prior transcription, UNVERIFIED).
+rerun_ciphertexts: results/phase0/prior_ai_rerun_work/ciphertexts.json
+prior_results: sources/prior_ai/Research/results.json
+
+# Provisional equality classes (1-based positions of repeated glyphs) read by eye from the two
+# images in sources/ on 2026-12-10, before Phase 1. These images are low-resolution redraws
+# (Z13 450x28 px, Z32 1000x138 px), not original scans. Formal transcription is Phase 1 work.
+provisional_image_equality_classes:
+  Z13: [[1, 12], [3, 11], [5, 7, 9], [8, 13]]
+  Z32: [[1, 26], [2, 32], [6, 14]]
+
+# Z13 variants as defined in the prior script (not yet adopted by this project; Phase 1 fixes variants).
+prior_z13_variants:
+  canonical: "AENz0K0M0[NAM"
+  split_circles: "AENz0K{M}[NAM"
+  crosshair_null: "AEN0K0M0[NAM"
+  anchor_as_plain_t: "AENz0K0M0tNAM"
+  reverse: "MAN[0M0K0zNEA"
+
+monte_carlo:
+  n_replicates: 200000          # prior used 100000
+  homophone_replicates: 100000  # prior used 20000
+  # Prior's homophone controls drew plaintext windows from Z408 positions [0, 390).
+  z408_plaintext_cutoff: 390
+# Flag a discrepancy when |z| exceeds this (two-sided ~1e-4 per comparison; ~40 comparisons).
+z_flag: 3.9

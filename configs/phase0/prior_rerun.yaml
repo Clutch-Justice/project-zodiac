@@ -1,0 +1,15 @@
+experiment: phase0_prior_rerun
+output: phase0/prior_rerun.json
+budget_seconds: 1800
+# The prior package is UNVERIFIED AI-generated work (OpenAI GPT, 2026-12-10), held in a git-ignored folder.
+prior_dir: sources/prior_ai/Research
+prior_script: analysis.py
+# The prior script hard-codes its own seed; it is run verbatim. Our --seed is recorded but cannot be passed in.
+prior_hardcoded_seed: 20261210
+# Copy is executed in a git-ignored work dir so the original package is never overwritten.
+work_dir: results/phase0/prior_ai_rerun_work
+compare_files: [results.json, simulation_results.csv, symbol_inventory.csv]
+# Ledger: the prior script runs two kinds of operations against target Z13.
+ledger:
+  log_prior_original_runs: true
+  log_rerun: true
