@@ -1,0 +1,116 @@
+"""Homophonic substitution solver (simulated annealing over symbol -> letter keys).
+
+Model: each cipher symbol stands for exactly one plaintext letter; several symbols may share a
+letter (homophones). Monoalphabetic substitution is the special case with one symbol per letter;
+the solver does not impose that constraint. The objective is the n-gram language-model score of
+the decryption (src/zodiac/lm.py). Nothing about any specific cipher's key is built in.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, List, Sequence
+
+import numpy as np
+
+from .lm import A, NgramLM, decode
+
+
+def symbol_ids(ct: Sequence[str]) -> tuple[np.ndarray, List[str]]:
+    """Map a ciphertext (sequence of symbol tokens) to ids 0..S-1 in order of first appearance."""
+    alphabet: List[str] = []
+    index: Dict[str, int] = {}
+    ids = []
+    for s in ct:
+        if s not in index:
+            index[s] = len(alphabet)
+            alphabet.append(s)
+        ids.append(index[s])
+    return np.array(ids, dtype=np.int64), alphabet
+
+
+class FastScorer:
+    """Scores many decryptions of one fixed-length text with one gather per call."""
+
+    def __init__(self, lm: NgramLM, length: int):
+        n = lm.order
+        self.L = length
+        offs = np.cumsum([0] + [len(t) for t in lm.tables[:-1]])
+        self.big = np.concatenate(lm.tables)
+        G = np.full((length, n), length, dtype=np.int64)  # index `length` = padding cell (value 0)
+        W = np.zeros((length, n), dtype=np.int64)
+        off = np.zeros(length, dtype=np.int64)
+        for i in range(length):
+            k = min(i + 1, n)
+            idx = list(range(i - k + 1, i + 1))
+            G[i, :k] = idx
+            W[i, :k] = [A ** (k - 1 - j) for j in range(k)]
+            off[i] = offs[k - 1]
+        self.G, self.W, self.off = G, W, off
+
+    def __call__(self, pt: np.ndarray) -> float:
+        ext = np.append(pt, 0)
+        code = (ext[self.G] * self.W).sum(1) + self.off
+        return float(self.big[code].sum())
+
+    def partial(self, pts: np.ndarray, positions: np.ndarray) -> np.ndarray:
+        """Sum over `positions` only of the per-position log10 terms, for each row of (B, L)."""
+        ext = np.concatenate([pts, np.zeros((pts.shape[0], 1), dtype=pts.dtype)], axis=1)
+        G = self.G[positions]
+        code = (ext[:, G] * self.W[positions]).sum(2) + self.off[positions]
+        return self.big[code].sum(1)
+
+    def affected(self, ids: np.ndarray, symbol: int) -> np.ndarray:
+        """Positions whose n-gram term includes an occurrence of `symbol`."""
+        occ = np.flatnonzero(ids == symbol)
+        n = self.G.shape[1]
+        pos = (occ[:, None] + np.arange(n)[None, :]).ravel()
+        return np.unique(pos[pos < self.L])
+
+    def batch(self, pts: np.ndarray) -> np.ndarray:
+        """Scores of each row of a (B, L) array of decryptions."""
+        ext = np.concatenate([pts, np.zeros((pts.shape[0], 1), dtype=pts.dtype)], axis=1)
+        code = (ext[:, self.G] * self.W).sum(2) + self.off
+        return self.big[code].sum(1)
+
+
+@dataclass
+class RestartResult:
+    score: float
+    plaintext: str
+    key: List[int]
+
+
+def gibbs_anneal(ids: np.ndarray, lm: NgramLM, rng: np.random.Generator, restarts: int, sweeps: int,
+                 t_start: float, t_end: float) -> List[RestartResult]:
+    """Annealed Gibbs sampling over keys.
+
+    One sweep visits every symbol once in random order; for the visited symbol all 26 letters are
+    scored and one is drawn with probability proportional to 10 ** (score / T). T falls
+    geometrically from t_start to t_end over the sweeps (scores are log10). Each restart returns
+    the best key it visited.
+    """
+    S = int(ids.max()) + 1
+    scorer = FastScorer(lm, len(ids))
+    letters = np.arange(A)
+    aff = [scorer.affected(ids, s) for s in range(S)]
+    out: List[RestartResult] = []
+    for _ in range(restarts):
+        key = rng.integers(0, A, size=S)
+        cur = scorer(key[ids])
+        best, best_key = cur, key.copy()
+        for sw in range(sweeps):
+            T = t_start * (t_end / t_start) ** (sw / max(1, sweeps - 1))
+            for s in rng.permutation(S):
+                keys = np.repeat(key[None, :], A, axis=0)
+                keys[:, s] = letters
+                part = scorer.partial(keys[:, ids], aff[s])
+                sc = cur - part[key[s]] + part  # full score for each letter choice
+                w = (sc - sc.max()) / T
+                p = np.power(10.0, w)
+                p /= p.sum()
+                key[s] = rng.choice(A, p=p)
+                cur = float(sc[key[s]])
+                if cur > best:
+                    best, best_key = cur, key.copy()
+        out.append(RestartResult(best, decode(best_key[ids]), [int(v) for v in best_key]))
+    return out

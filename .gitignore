@@ -15,3 +15,7 @@ results/phase0/prior_ai_rerun_work/
 # Published sources without redistribution rights (kept local; hash + URL in sources/SOURCES.md)
 sources/published/arxiv-2403.17350/
 sources/published/doranchak-zodiac-cipher-key-visualizer/
+
+# Brown corpus (NLTK data, "May be used for non-commercial purposes"): kept local, hash recorded in corpora/README.md
+corpora/brown_raw/
+corpora/models/

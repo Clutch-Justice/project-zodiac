@@ -1,0 +1,24 @@
+experiment: phase2_corpus_lm
+output: phase2/corpus_lm.json
+budget_seconds: 900
+# Primary language model (CLAUDE.md section 5). Corpus: Brown Corpus (W. N. Francis and H. Kucera,
+# Brown University; 500 samples of American English printed in 1961), NLTK data distribution.
+corpus:
+  name: brown
+  file: corpora/brown_raw/brown.zip
+  url: https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip
+  index_url: https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/index.xml
+  retrieved_utc: "2026-12-11T03:30:15Z"
+  expected_sha256: 9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6   # equals sha256_checksum in the NLTK index
+  license: "May be used for non-commercial purposes (NLTK data index)"
+  period: "texts printed in 1961 (pre-1970)"
+  suspect_free: "general-purpose reference corpus; not built from suspect lists, forums or solution pages"
+# Held-out split by sample: file ids ending in '0' (the count is computed) are never used for training.
+heldout_rule: file_id_ends_with_0
+candidate_orders: [3, 4, 5]     # order 6 needs 26^6 float64 cells (> 2 GB) per table: not feasible here
+selection: lowest_heldout_cross_entropy
+model_dir: corpora/models        # git-ignored; rebuilt deterministically by this script
+# Distribution of the chosen model's per-character score on held-out English windows
+# (used to define 'confident' in the blind test).
+window_lengths: [13, 32]
+windows_per_length: 5000

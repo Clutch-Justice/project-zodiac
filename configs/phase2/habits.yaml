@@ -1,0 +1,13 @@
+experiment: phase2_habits
+output: phase2/habits.json
+budget_seconds: 900
+# Quantitative profile of construction habits in Z408 and Z340 (published solutions).
+reproduce_result: results/phase2/reproduce.json
+corpus_result: results/phase2/corpus_lm.json        # English letter frequencies (Brown training split)
+keyviz_dir: sources/published/doranchak-zodiac-cipher-key-visualizer
+azdecrypt_dir: sources/published/azdecrypt-repo-zodiac-ciphers
+z408: {ct: z408.txt, pt: z408-pt.txt, az_ct: Zodiac_408.txt, az_pt: Zodiac_408_solved.txt, solved_length: 390}
+z340: {ct: z340.txt, pt: z340-pt.txt}
+null_samples: 2000
+repeat_window: 17          # row width of both ciphers
+cycle_min_homophones: 2

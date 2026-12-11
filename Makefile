@@ -4,7 +4,7 @@ PY := .venv/bin/python
 BASE_PY ?= $(firstword $(wildcard /opt/homebrew/bin/python3.13 /usr/local/bin/python3.13) python3.13)
 UV := $(shell command -v uv 2>/dev/null)
 
-.PHONY: setup test env phase0 phase1 report check-python
+.PHONY: setup test env phase0 phase1 phase2 report check-python
 
 setup:
 	rm -rf .venv
@@ -45,3 +45,12 @@ phase1: test
 	$(PY) experiments/phase1_control_verify.py --seed 0 --config configs/phase1/control_verify.yaml
 	$(PY) experiments/phase1_build_transcriptions.py --seed 0 --config configs/phase1/symbols.yaml
 	$(PY) experiments/phase1_report.py --seed 0 --config configs/phase1/report.yaml
+
+# Phase 2: positive controls (requires git-ignored corpora/brown_raw/brown.zip and the published files).
+phase2: test
+	$(PY) experiments/phase2_corpus_lm.py --seed 20261211 --config configs/phase2/corpus_lm.yaml
+	$(PY) experiments/phase2_reproduce.py --seed 0 --config configs/phase2/reproduce.yaml
+	$(PY) experiments/phase2_habits.py --seed 20261212 --config configs/phase2/habits.yaml
+	$(PY) experiments/phase2_solver_calibration.py --seed 20261213 --config configs/phase2/solver_calibration.yaml
+	$(PY) experiments/phase2_blind_windows.py --seed 20261214 --config configs/phase2/blind_windows.yaml
+	$(PY) experiments/phase2_report.py --seed 0 --config configs/phase2/report.yaml

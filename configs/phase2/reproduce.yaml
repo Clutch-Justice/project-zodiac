@@ -1,0 +1,21 @@
+experiment: phase2_reproduce
+output: phase2/reproduce.json
+budget_seconds: 300
+# Reproduce the published Z408 and Z340 decryptions end to end from published keys and methods.
+keyviz_dir: sources/published/doranchak-zodiac-cipher-key-visualizer
+azdecrypt_dir: sources/published/azdecrypt-repo-zodiac-ciphers
+files:
+  Z408: {ct: z408.txt, pt_written: z408-pt.txt, az_ct: Zodiac_408.txt, az_pt: Zodiac_408_solved.txt}
+  Z340: {ct: z340.txt, pt_written: z340-pt.txt, ct_reading: z340-untransposed.txt, pt_reading: z340-untransposed-pt.txt,
+         az_ct: Zodiac_340.txt, az_pt_written: Zodiac_340_solved_transposed.txt, az_pt_reading: Zodiac_340_solved.txt}
+key_js: assets_data.js
+z408_unsolved_tail_start: 391   # 1-based (frozen in Phase 1)
+z340_method:
+  citation: "Oranchak, Blake, Van Eycke, arXiv:2403.17350v1, sections 4-5 (text, not figures)"
+  sections: "Section 1: the first 9 rows; Section 2: the second 9 rows; Section 3: row 19; Section 4: row 20"
+  decimation: {n: 1, m: 2}   # 'Move down one position ... Move right two positions', wrapping
+  shift_line_pt: IERRATENYRNOSRVSH          # quoted in the paper
+  shift_segment_pt: RATENYRNOSRVSH          # 'circularly right-shifting the segment ...'
+  ignored_pt: LIFEIS                        # 'LIFE IS needed to be ignored during the transposition step in the 2nd section'
+  ignored_placement: end_of_section_2       # paper footnote 9: placement 'remains subjective'
+  rows19_20: "reversed words (paper Figure 41); segments recovered from the published reading order"
