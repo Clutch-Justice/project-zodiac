@@ -11,3 +11,7 @@ venv/
 # Verbatim re-run of the git-ignored prior AI package (Phase 0)
 results/phase0/prior_ai_rerun_work/
 .pytest_cache/
+
+# Published sources without redistribution rights (kept local; hash + URL in sources/SOURCES.md)
+sources/published/arxiv-2403.17350/
+sources/published/doranchak-zodiac-cipher-key-visualizer/

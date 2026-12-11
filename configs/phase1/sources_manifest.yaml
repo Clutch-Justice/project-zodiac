@@ -1,0 +1,92 @@
+experiment: phase1_sources_manifest
+output: phase1/sources_manifest.json
+budget_seconds: 120
+manifest_path: sources/SOURCES.md
+# Hand-entered provenance. sha256, size and image dimensions are computed by the script.
+# "retrieved" for published files is the UTC time recorded at download (by the Phase 1 retrieval agent
+# or by the curl command logged in STATE.md); "n/a" for files the PI supplied.
+entries:
+  - path: sources/Z32-highres.jpeg
+    what: "June 26, 1970 letter, full page including the 32-glyph cipher"
+    generation: "Scan (resolution in table) of a colour photograph of the letter mounted on a red board; evidence labels visible at the bottom. Not the original paper; at least two generations removed (photo, then scan)."
+    origin: "Supplied by the PI on 2026-12-10. Original URL/archive not recorded (source gap G-001)."
+    rights: "Public domain per PI statement, 2026-12-10."
+    quality: "Good (glyph height: glyph_height_px_median in results/phase1/glyph_extract.json); blue ink well separated from paper. Primary source for Z32 in this project."
+    known_issues: "Small non-ink ring below cipher glyph 4 (see results/phase1/glyph_extract.json aux_marks)."
+    in_git: true
+  - path: sources/z13-highres.gif
+    what: "April 20, 1970 letter, upper portion including the 13-glyph cipher line"
+    generation: "Processed reproduction: black-and-white (thresholded), palette image. Generation and processing history unknown."
+    origin: "The PI's own file, supplied 2026-12-10."
+    rights: "PI's own file (PI statement, 2026-12-10)."
+    quality: "Poor for glyph detail: very small cipher glyphs (glyph_height_px_median in results/phase1/glyph_extract.json), thresholded, no greyscale. Primary Z13 source only because nothing better is available."
+    known_issues: "Internal strokes of the circled glyphs may be distorted by thresholding."
+    in_git: true
+  - path: "sources/Z13-April 20, 1970-Zodiac-name-cipher.png"
+    what: "Z13 cipher line only"
+    generation: "Modern redraw (clean vector-like rendering), not a reproduction of the letter."
+    origin: "Supplied by the PI on 2026-12-10. Original URL not recorded (G-001)."
+    rights: "Public domain per PI statement, 2026-12-10."
+    quality: "Not usable as evidence of glyph form; reference only."
+    known_issues: "A redraw embeds someone's transcription decisions."
+    in_git: true
+  - path: "sources/Z32-June 26, 1970-Zodiac-Colour-SFC-Cipher-Blue-Clean.png"
+    what: "Z32 cipher lines only"
+    generation: "Modern redraw/cleaned rendering."
+    origin: "Supplied by the PI on 2026-12-10. Original URL not recorded (G-001)."
+    rights: "Public domain per PI statement, 2026-12-10."
+    quality: "Reference only; superseded by Z32-highres.jpeg."
+    known_issues: "A redraw embeds someone's transcription decisions."
+    in_git: true
+  - path: sources/published/arxiv-2403.17350/arxiv-2403.17350.pdf
+    what: "D. Oranchak, S. Blake, J. Van Eycke, 'The Solution of the Zodiac Killer's 340-Character Cipher', arXiv:2403.17350v1 (2024)."
+    generation: "Published paper (PDF)."
+    origin: "https://arxiv.org/pdf/2403.17350 (resolves to v1), retrieved 2026-12-11T01:00:27Z."
+    rights: "arXiv non-exclusive distribution licence; not redistributed here (git-ignored)."
+    quality: "Keys and transcriptions only as figures (Z408 key Fig. 4 p.4; Z340 key Fig. 39 p.29 and Fig. 44 p.31; transposition Sec. 5.3-5.5, Fig. 43 p.31)."
+    known_issues: "Pages 8-10 and Figs 7, 8, 56, 57 concern other people's claims and Z13/Z32; not read (suspect-blind protocol)."
+    in_git: false
+  - path: sources/published/arxiv-2403.17350/abs.html
+    what: "arXiv abstract page for 2403.17350"
+    generation: "Web page."
+    origin: "https://arxiv.org/abs/2403.17350, retrieved 2026-12-11T01:00:28Z."
+    rights: "arXiv site content; not redistributed (git-ignored)."
+    quality: "-"
+    known_issues: "-"
+    in_git: false
+  - path: sources/published/arxiv-2403.17350/pdf_headers.txt
+    what: "HTTP response headers for the PDF download"
+    generation: "Retrieval log."
+    origin: "Same request as the PDF."
+    rights: "-"
+    quality: "-"
+    known_issues: "-"
+    in_git: false
+  - glob: "sources/published/doranchak-zodiac-cipher-key-visualizer/*"
+    what: "Z408/Z340 ciphertexts, aligned plaintexts, un-transposed Z340, explicit keys (assets_data.js) and the author's generator script"
+    generation: "Machine-readable files published by D. Oranchak (GitHub account doranchak), repository zodiac-cipher-key-visualizer, commit ba32d6f9be937fdb06ca26bedd38661ab012c634."
+    origin: "https://raw.githubusercontent.com/doranchak/zodiac-cipher-key-visualizer/ba32d6f9be937fdb06ca26bedd38661ab012c634/<path>, retrieved 2026-12-11T01:01:31Z to 01:01:33Z."
+    rights: "Repository has no licence; not redistributed here (git-ignored)."
+    quality: "Machine-readable; internally consistent (results/phase1/control_verify.json)."
+    known_issues: "Z408 differs from AZdecrypt at ciphertext position 106 and in the key letter for symbol '7'."
+    in_git: false
+  - glob: "sources/published/azdecrypt-repo-zodiac-ciphers/*"
+    what: "Z13, Z32, Z408, Z340 ciphertext transcriptions and Z408/Z340 plaintexts"
+    generation: "Cipher files distributed with AZdecrypt (author J. Van Eycke) in GitHub repository doranchak/azdecrypt, commit 3f3e1f18195bb471eae548c69a2a7cc1fe4d2223, folder AZdecrypt/Ciphers/Zodiac ciphers (spaces replaced by underscores locally)."
+    origin: "https://raw.githubusercontent.com/doranchak/azdecrypt/3f3e1f18195bb471eae548c69a2a7cc1fe4d2223/AZdecrypt/Ciphers/Zodiac%20ciphers/<name>; Z408/Z340 files retrieved 2026-12-11T01:01:58Z, Z13/Z32 files 2026-12-11T01:05:41Z."
+    rights: "GPL-3.0 (repository licence)."
+    quality: "Machine-readable, CRLF line endings."
+    known_issues: "See Z408 note above."
+    in_git: true
+  - glob: "sources/prior_ai/Research/*"
+    what: "Prior AI package (OpenAI GPT first pass, 2026-12-10): script and outputs"
+    generation: "AI-generated, UNVERIFIED (audited in Phase 0, reports/prior_ai_audit.md)."
+    origin: "Supplied by the PI."
+    rights: "-"
+    quality: "-"
+    known_issues: "Transcriptions unsourced; Z13/Z32 strings later found identical to AZdecrypt's."
+    in_git: false
+not_obtained:
+  - "FBI Vault PDF of the Zodiac file: referenced by the PI on 2026-12-10 but not present in sources/; Phase 1 proceeded without it at the PI's instruction."
+  - "Original-generation or greyscale scan of the April 20, 1970 letter (G-001)."
+  - "The July 26, 1970 letter with the 'Radians' / 'inches' postscript (G-002)."

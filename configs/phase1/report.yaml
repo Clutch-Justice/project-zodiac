@@ -1,0 +1,9 @@
+experiment: phase1_report
+output: phase1/report_build.json
+budget_seconds: 60
+inputs:
+  glyph_extract: results/phase1/glyph_extract.json
+  control_verify: results/phase1/control_verify.json
+  build: results/phase1/build_transcriptions.json
+  sources_manifest: results/phase1/sources_manifest.json
+report_path: reports/phase1_evidence_transcriptions.md

@@ -4,7 +4,7 @@ PY := .venv/bin/python
 BASE_PY ?= $(firstword $(wildcard /opt/homebrew/bin/python3.13 /usr/local/bin/python3.13) python3.13)
 UV := $(shell command -v uv 2>/dev/null)
 
-.PHONY: setup test env phase0 report check-python
+.PHONY: setup test env phase0 phase1 report check-python
 
 setup:
 	rm -rf .venv
@@ -37,3 +37,11 @@ phase0: test env
 report:
 	$(PY) experiments/phase0_env_migration_diff.py --seed 0 --config configs/phase0/env_migration_diff.yaml
 	$(PY) experiments/phase0_report.py --seed 0 --config configs/phase0/report.yaml
+
+# Phase 1: sources manifest, glyph measurement, control verification, symbol DB and frozen variants.
+phase1: test
+	$(PY) experiments/phase1_sources_manifest.py --seed 0 --config configs/phase1/sources_manifest.yaml
+	$(PY) experiments/phase1_glyph_extract.py --seed 0 --config configs/phase1/glyph_extract.yaml
+	$(PY) experiments/phase1_control_verify.py --seed 0 --config configs/phase1/control_verify.yaml
+	$(PY) experiments/phase1_build_transcriptions.py --seed 0 --config configs/phase1/symbols.yaml
+	$(PY) experiments/phase1_report.py --seed 0 --config configs/phase1/report.yaml

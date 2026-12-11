@@ -1,0 +1,24 @@
+experiment: phase1_control_verify
+output: phase1/control_verify.json
+budget_seconds: 300
+# P1-T01: verify Z408/Z340 ciphertexts and keys against named publications (source gap G-003).
+published:
+  keyviz:
+    citation: "D. Oranchak, GitHub repository doranchak/zodiac-cipher-key-visualizer, commit ba32d6f9be937fdb06ca26bedd38661ab012c634, retrieved 2026-12-11"
+    dir: sources/published/doranchak-zodiac-cipher-key-visualizer
+    Z408: {ct: z408.txt, pt_ct_order: z408-pt.txt}
+    Z340: {ct: z340.txt, pt_ct_order: z340-pt.txt, ct_reading_order: z340-untransposed.txt, pt_reading_order: z340-untransposed-pt.txt}
+    key_js: assets_data.js
+  azdecrypt:
+    citation: "J. Van Eycke (author), AZdecrypt cipher files in GitHub repository doranchak/azdecrypt, commit 3f3e1f18195bb471eae548c69a2a7cc1fe4d2223, retrieved 2026-12-11"
+    dir: sources/published/azdecrypt-repo-zodiac-ciphers
+    Z408: {ct: Zodiac_408.txt, pt_ct_order: Zodiac_408_solved.txt}
+    Z340: {ct: Zodiac_340.txt, pt_ct_order: Zodiac_340_solved_transposed.txt, pt_reading_order: Zodiac_340_solved.txt}
+paper:
+  citation: "D. Oranchak, S. Blake, J. Van Eycke, The Solution of the Zodiac Killer's 340-Character Cipher, arXiv:2403.17350v1 (2024)"
+  file: sources/published/arxiv-2403.17350/arxiv-2403.17350.pdf
+  note: "Keys and transcriptions appear only as figures (Z408 key Fig. 4 p.4; Z340 refined key Fig. 44 p.31); not machine-comparable. Used as citation for method; figure-level check is a Phase 2 task."
+prior_ai:
+  ciphertexts: results/phase0/prior_ai_rerun_work/ciphertexts.json
+  script: sources/prior_ai/Research/analysis.py
+z408_unsolved_tail_start: 391   # 1-based; Z408's last 18 symbols have no accepted plaintext

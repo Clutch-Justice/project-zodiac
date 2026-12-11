@@ -132,10 +132,8 @@ def _json_default(o: Any):
     try:
         import numpy as np
 
-        if isinstance(o, np.integer):
-            return int(o)
-        if isinstance(o, np.floating):
-            return float(o)
+        if isinstance(o, np.generic):  # numpy scalars: int, float, bool
+            return o.item()
         if isinstance(o, np.ndarray):
             return o.tolist()
     except ImportError:  # pragma: no cover

@@ -1,0 +1,38 @@
+experiment: phase1_glyph_extract
+output: phase1/glyph_extract.json
+budget_seconds: 600
+glyph_dir: results/phase1/glyphs
+# Row boxes are in source-image pixel coordinates (x0, y0, x1, y1), located from ink-density
+# profiles (see STATE.md, Phase 1). Expected counts come from the documented 13- and 32-glyph lengths.
+sources:
+  Z13:
+    file: sources/z13-highres.gif
+    sha256: 13996b1f1f4c1e0a02c97795458749361e76e08578741c105c1298a2d70ec115
+    ink: luminance_below_otsu
+    rows:
+      - {box: [0, 160, 520, 200], expected: 13}
+  Z32:
+    file: sources/Z32-highres.jpeg
+    sha256: 822a02311d720f733db69c977177ff68fbc890be20c5d32a710a9e5f5fab412a
+    ink: luminance_below_otsu
+    rows:
+      - {box: [1000, 5360, 4000, 5510], expected: 17}
+      - {box: [1000, 5550, 3700, 5700], expected: 15}
+segmentation:
+  min_component_pixels_fraction: 0.002   # ignore specks smaller than this fraction of the row's ink
+  max_merge_gap_px: 40                   # gaps searched from 0 upward until the expected count is met
+normalised_size: 48
+# Repeats that nobody disputes (same ordinary letter or simple shape), used as POSITIVE controls for
+# the same-glyph similarity scale. Positions are 1-based.
+positive_control_pairs:
+  Z13: [[1, 12], [3, 11], [8, 13]]
+  Z32: [[1, 26], [2, 32]]
+# Repeats whose identity is the question (not used to calibrate).
+questioned_pairs:
+  Z13: [[5, 7], [5, 9], [7, 9]]
+  Z32: [[6, 14], [5, 24]]
+# Non-glyph marks to characterise by colour (source pixel boxes). Ink in this photo is blue
+# (B well above R); a mark whose darkest pixels are not blue-shifted is unlikely to be ink.
+aux_marks:
+  Z32:
+    - {name: ring_below_glyph_4, box: [1605, 5488, 1645, 5525]}
