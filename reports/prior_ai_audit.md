@@ -7,7 +7,7 @@
 
 ## Summary
 
-**OBSERVATION.** The prior package's script ran unmodified in this repository and reproduced its shipped outputs: `simulation_results.csv` byte-identical = True; `symbol_inventory.csv` byte-identical = True; `results.json` has 0 differing fields, all floating-point values differing by at most 0 (last-digit rounding in entropy). Every integer count matched.
+**OBSERVATION.** The prior package's script ran unmodified in this repository and reproduced its shipped outputs: `simulation_results.csv` byte-identical = True; `symbol_inventory.csv` byte-identical = True; `results.json` byte-identical = True. Every integer count matched.
 
 **OBSERVATION.** An independent re-implementation (exact formulas where possible, fresh Monte Carlo with a different seed and larger N otherwise) found 0 numeric discrepancies across the equality pattern, combinatorial counts, window profiles, simulation ratios, homophone controls and held-out test.
 

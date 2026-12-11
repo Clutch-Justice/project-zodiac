@@ -5,13 +5,13 @@
     "config_hash": "354824cfa3ab4d41d048eb966d8bc7655ed1242dff9e1bce35738ed2dfdd0b25",
     "seed": 0,
     "git": {
-      "commit": "7b56e94c9e8c7953784ffeaf3f7505ad516a33aa",
+      "commit": "cb573cbd67ce76f22625189524fdf4ac52aa58d7",
       "dirty": false
     },
-    "start_utc": "2026-12-11T00:52:04+00:00",
+    "start_utc": "2026-12-11T00:52:15+00:00",
     "budget_seconds": 60.0,
-    "end_utc": "2026-12-11T00:52:04+00:00",
-    "wall_clock_seconds": 0.091,
+    "end_utc": "2026-12-11T00:52:15+00:00",
+    "wall_clock_seconds": 0.106,
     "status": "complete"
   },
   "config": {
@@ -28,12 +28,12 @@
   },
   "result": {
     "report_path": "reports/prior_ai_audit.md",
-    "report_sha256": "926bedbc183b3674732e9ec060378bc2f146d8e74a8111b8539d08526b3120c7",
+    "report_sha256": "83b1766fc1e83262476eedf02bf2b42b190f40175e391120912ff5f0e7f9a52a",
     "input_sha256": {
       "rerun": "ef6993b7c2f478cba43f00eaf4e94e1e9f2ece7ac8496379aebbc9c1c727ff47",
       "checks": "4dc932cee113d7092310363c00150d8bbba21806bfab3addf402d3705a174bc2",
       "environment": "fe0e2eccdaee5146a9934421f91243e606f48a248d3b8ba6b3fb51614265faa0",
-      "env_migration": "cd7f9fb0c7b422888a784ddc95223278cb97e6510599db38531badeca7fd5911"
+      "env_migration": "d8c48e5de8e8cb0354b56c70b8c6c9d81181eb9dc75b00b76df4675c2b4d51a6"
     }
   }
 }
