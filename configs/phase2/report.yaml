@@ -1,0 +1,10 @@
+experiment: phase2_report
+output: phase2/report_build.json
+budget_seconds: 120
+inputs:
+  corpus: results/phase2/corpus_lm.json
+  reproduce: results/phase2/reproduce.json
+  habits: results/phase2/habits.json
+  calibration: results/phase2/solver_calibration.json
+  blind: results/phase2/blind_windows.json
+report: reports/phase2_positive_controls.md
