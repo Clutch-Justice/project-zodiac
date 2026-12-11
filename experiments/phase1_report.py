@@ -35,9 +35,11 @@ def main() -> None:
         cc = bt["canonical_checks"]
         w(f"- **OBSERVATION.** Glyph segmentation of the best available images found {ge['Z13']['n_glyphs']} glyphs for Z13 "
           f"and {ge['Z32']['n_glyphs']} for Z32, matching the documented lengths.")
-        w(f"- **OBSERVATION.** The canonical readings, transcribed glyph by glyph from the images, match the published AZdecrypt "
-          f"transcriptions exactly: Z13 {cc['Z13']['canonical_matches_published_exactly']}, Z32 {cc['Z32']['canonical_matches_published_exactly']}. "
-          "The prior AI package's unsourced Z13/Z32 strings are identical to these published strings.")
+        w(f"- **OBSERVATION.** The canonical readings (glyph identities read from the images, written in the published AZdecrypt "
+          f"ASCII convention) match the published AZdecrypt transcriptions exactly: Z13 {cc['Z13']['canonical_matches_published_exactly']}, "
+          f"Z32 {cc['Z32']['canonical_matches_published_exactly']}. The prior AI package's unsourced Z13/Z32 strings are identical to "
+          "these published strings. **Limitation:** the examiner had already seen the published strings, so this is a check "
+          "that the images support that transcription, not a blind re-transcription.")
         nv = {c: len(v) for c, v in bt["variants"].items()}
         w(f"- **Frozen variants:** {nv['Z13']} for Z13 and {nv['Z32']} for Z32 (canonical plus every combination of the "
           "image-justified disputes). Adding a variant later needs a logged justification and counts as a new trial family.")
@@ -119,13 +121,16 @@ def main() -> None:
           "contexts, which is consistent with an encipherment error in Z408. Both readings are kept as variants; nothing corrected.")
         w(f"- Explicit key file vs aligned plaintext (key-visualizer): Z408 differences {len(cv['comparison']['Z408']['keyjs_decrypt_vs_keyviz_pt'])}, "
           f"Z340 differences {len(cv['comparison']['Z340']['keyjs_decrypt_vs_keyviz_pt'])}.")
-        w("- The unsolved final 18 symbols of Z408 carry the same plaintext string in all three sources and are excluded from key checks.\n")
+        tail_n = 408 - CV["config"]["z408_unsolved_tail_start"] + 1
+        w(f"- The unsolved final {tail_n} symbols of Z408 carry the same plaintext string in all three sources and are excluded from key checks.\n")
 
         w("## 6. What this phase does not show\n")
         w("- It does not show which reading of any disputed glyph is correct; it fixes the set of defensible readings.")
         w("- It says nothing about any plaintext. No decryption or search was run against Z13 or Z32.")
         w("- It does not establish that glyphs with the same ASCII code across Z13, Z32, Z408 and Z340 are the same drawn symbol.")
-        w("- Matching a published transcription shows agreement with that transcriber, not independent confirmation from an original.\n")
+        w("- Matching a published transcription shows agreement with that transcriber, not independent confirmation from an original.")
+        w("- The visual reading was not blind to the published transcription. A blind re-transcription by a second examiner from the "
+          "images alone would be a stronger check (proposed for Phase 8 replication).\n")
         text = "\n".join(L) + "\n"
         out = ROOT / cfg["report_path"]
         out.write_text(text)
