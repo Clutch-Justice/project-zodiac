@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "experiment": "phase0_report",
+    "config_file": "configs/phase0/report.yaml",
+    "config_hash": "a916762456985517f49d4653f4a08c7d1c33b28caf7e7df821cfbbc0142c07b7",
+    "seed": 0,
+    "git": {
+      "commit": "3b54a739cab062d567a74db54d6cce471f52903c",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T00:37:05+00:00",
+    "budget_seconds": 60.0,
+    "end_utc": "2026-12-11T00:37:05+00:00",
+    "wall_clock_seconds": 0.039,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase0_report",
+    "output": "phase0/report_build.json",
+    "budget_seconds": 60,
+    "inputs": {
+      "rerun": "results/phase0/prior_rerun.json",
+      "checks": "results/phase0/independent_checks.json",
+      "environment": "results/environment.json"
+    },
+    "report_path": "reports/prior_ai_audit.md"
+  },
+  "result": {
+    "report_path": "reports/prior_ai_audit.md",
+    "report_sha256": "db296a67414e6c9906705d17da6a306f8d66df58102ca6ffccc258408991b2a5",
+    "input_sha256": {
+      "rerun": "88fe3f352bf8e2edd6533d5cc61073142516224a1172b70a5dc74292bc9dde6e",
+      "checks": "463b57416114a503ca13935497167f983e71c189ac533ccc6122e68d6d71d52c",
+      "environment": "80d22aeca280d7d0ffda6ba42620473d20e45548dca00ab25fd68cc5ea70ae7d"
+    }
+  }
+}

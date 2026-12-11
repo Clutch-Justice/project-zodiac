@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "experiment": "phase0_prior_rerun",
+    "config_file": "configs/phase0/prior_rerun.yaml",
+    "config_hash": "4931f3a9cba23078537dec66fba5b0a0e599d0501aa66ad29ec0e56b1da9c5ad",
+    "seed": 0,
+    "git": {
+      "commit": "3b54a739cab062d567a74db54d6cce471f52903c",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T00:36:29+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-11T00:36:34+00:00",
+    "wall_clock_seconds": 5.152,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase0_prior_rerun",
+    "output": "phase0/prior_rerun.json",
+    "budget_seconds": 1800,
+    "prior_dir": "sources/prior_ai/Research",
+    "prior_script": "analysis.py",
+    "prior_hardcoded_seed": 20261210,
+    "work_dir": "results/phase0/prior_ai_rerun_work",
+    "compare_files": [
+      "results.json",
+      "simulation_results.csv",
+      "symbol_inventory.csv"
+    ],
+    "ledger": {
+      "log_prior_original_runs": true,
+      "log_rerun": true
+    }
+  },
+  "result": {
+    "label": "OBSERVATION (audit of UNVERIFIED prior AI work)",
+    "prior_package_files": {
+      "analysis.py": "4d1b863519e3322e9ec0c193d9f7eb2657a57411c721d1f35990ca147007c598",
+      "results.json": "2b818617eeb355af25fc9098e0439c736f8dd3b7e001678472c68a0b27f0b5d7",
+      "simulation_results.csv": "a5eb89283891446049c29dd6fe197c0743b39d28afe0ed19c8fb694c06afcb3e",
+      "symbol_inventory.csv": "02226f3cc6ecbf73b676542511aebc92f8bedc6d30b03ecbfe40e7b536bd6c68"
+    },
+    "files_referenced_but_absent": [
+      "ciphertexts.json"
+    ],
+    "rerun_returncode": 0,
+    "rerun_stderr_tail": "",
+    "comparisons": {
+      "results.json": {
+        "shipped_sha256": "2b818617eeb355af25fc9098e0439c736f8dd3b7e001678472c68a0b27f0b5d7",
+        "rerun_sha256": "906b3bfc4622fece31290027f2b5e580d587909cc2710c51a6b762cbbb915020",
+        "byte_identical": false,
+        "differences": [
+          {
+            "path": "$.statistics.Z13.entropy",
+            "shipped": 2.873140679513133,
+            "rerun": 2.8731406795131336
+          },
+          {
+            "path": "$.statistics.Z340.entropy",
+            "shipped": 5.745320461939978,
+            "rerun": 5.745320461939975
+          },
+          {
+            "path": "$.statistics.Z408.entropy",
+            "shipped": 5.66221176837879,
+            "rerun": 5.662211768378792
+          },
+          {
+            "path": "$.variants.anchor_as_plain_t.entropy",
+            "shipped": 2.873140679513133,
+            "rerun": 2.8731406795131336
+          },
+          {
+            "path": "$.variants.canonical.entropy",
+            "shipped": 2.873140679513133,
+            "rerun": 2.8731406795131336
+          }
+        ],
+        "n_differences": 5
+      },
+      "simulation_results.csv": {
+        "shipped_sha256": "a5eb89283891446049c29dd6fe197c0743b39d28afe0ed19c8fb694c06afcb3e",
+        "rerun_sha256": "a5eb89283891446049c29dd6fe197c0743b39d28afe0ed19c8fb694c06afcb3e",
+        "byte_identical": true,
+        "differences": [],
+        "n_differences": 0
+      },
+      "symbol_inventory.csv": {
+        "shipped_sha256": "02226f3cc6ecbf73b676542511aebc92f8bedc6d30b03ecbfe40e7b536bd6c68",
+        "rerun_sha256": "02226f3cc6ecbf73b676542511aebc92f8bedc6d30b03ecbfe40e7b536bd6c68",
+        "byte_identical": true,
+        "differences": [],
+        "n_differences": 0
+      }
+    },
+    "rerun_ciphertexts_sha256": "3f6106e5d8c5df5539b421ef02c3179a7ea0b23de52ac9d2f7077652dd2e87a6",
+    "ledger_rows_written": 26,
+    "distinct_configurations_against_targets": 13
+  }
+}

@@ -1,0 +1,1091 @@
+{
+  "meta": {
+    "experiment": "phase0_independent_checks",
+    "config_file": "configs/phase0/independent_checks.yaml",
+    "config_hash": "05aa144be885011b5e60da11946f6556534f64735e357731708b587b38335155",
+    "seed": 20261211,
+    "git": {
+      "commit": "3b54a739cab062d567a74db54d6cce471f52903c",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T00:36:34+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-11T00:37:05+00:00",
+    "wall_clock_seconds": 30.898,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase0_independent_checks",
+    "output": "phase0/independent_checks.json",
+    "budget_seconds": 1800,
+    "prior_dir": "sources/prior_ai/Research",
+    "prior_script": "analysis.py",
+    "rerun_ciphertexts": "results/phase0/prior_ai_rerun_work/ciphertexts.json",
+    "prior_results": "sources/prior_ai/Research/results.json",
+    "provisional_image_equality_classes": {
+      "Z13": [
+        [
+          1,
+          12
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          5,
+          7,
+          9
+        ],
+        [
+          8,
+          13
+        ]
+      ],
+      "Z32": [
+        [
+          1,
+          26
+        ],
+        [
+          2,
+          32
+        ],
+        [
+          6,
+          14
+        ]
+      ]
+    },
+    "prior_z13_variants": {
+      "canonical": "AENz0K0M0[NAM",
+      "split_circles": "AENz0K{M}[NAM",
+      "crosshair_null": "AEN0K0M0[NAM",
+      "anchor_as_plain_t": "AENz0K0M0tNAM",
+      "reverse": "MAN[0M0K0zNEA"
+    },
+    "monte_carlo": {
+      "n_replicates": 200000,
+      "homophone_replicates": 100000,
+      "z408_plaintext_cutoff": 390
+    },
+    "z_flag": 3.9
+  },
+  "result": {
+    "label": "OBSERVATION (independent re-check of UNVERIFIED prior AI claims)",
+    "inputs": {
+      "ciphertext_lengths": {
+        "Z13": 13,
+        "Z32": 32,
+        "Z408": 408,
+        "Z340": 340
+      },
+      "keys_extracted": {
+        "Z408": 54,
+        "Z340": 63
+      },
+      "plaintexts_extracted": {
+        "Z408": 408,
+        "Z340": 340
+      }
+    },
+    "control_key_consistency": {
+      "Z408": true,
+      "Z340": true
+    },
+    "A_equality_pattern": {
+      "Z13": {
+        "describe": {
+          "length": 13,
+          "distinct": 8,
+          "profile": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "equal_pairs": 6,
+          "equality_classes_1based": [
+            [
+              1,
+              12
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              5,
+              7,
+              9
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "ic": 0.07692307692307693,
+          "entropy_bits": 2.8731406795131336,
+          "pattern": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            4,
+            6,
+            4,
+            7,
+            2,
+            0,
+            6
+          ]
+        },
+        "matches_provisional_image_reading": true,
+        "matches_prior": {
+          "profile": true,
+          "pairs": true,
+          "ic": true,
+          "entropy": true,
+          "pattern": true
+        }
+      },
+      "Z32": {
+        "describe": {
+          "length": 32,
+          "distinct": 29,
+          "profile": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "equal_pairs": 3,
+          "equality_classes_1based": [
+            [
+              1,
+              26
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              6,
+              14
+            ]
+          ],
+          "ic": 0.006048387096774193,
+          "entropy_bits": 4.8125,
+          "pattern": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            5,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            0,
+            24,
+            25,
+            26,
+            27,
+            28,
+            1
+          ]
+        },
+        "matches_provisional_image_reading": true,
+        "matches_prior": {
+          "profile": true,
+          "pairs": true,
+          "ic": true,
+          "entropy": true,
+          "pattern": true
+        }
+      },
+      "Z13_variants": {
+        "canonical": {
+          "describe": {
+            "length": 13,
+            "distinct": 8,
+            "profile": [
+              3,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "equal_pairs": 6,
+            "equality_classes_1based": [
+              [
+                1,
+                12
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                5,
+                7,
+                9
+              ],
+              [
+                8,
+                13
+              ]
+            ],
+            "ic": 0.07692307692307693,
+            "entropy_bits": 2.8731406795131336,
+            "pattern": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              4,
+              6,
+              4,
+              7,
+              2,
+              0,
+              6
+            ]
+          },
+          "matches_prior": true
+        },
+        "split_circles": {
+          "describe": {
+            "length": 13,
+            "distinct": 10,
+            "profile": [
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "equal_pairs": 3,
+            "equality_classes_1based": [
+              [
+                1,
+                12
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                8,
+                13
+              ]
+            ],
+            "ic": 0.038461538461538464,
+            "entropy_bits": 3.238901256602631,
+            "pattern": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              2,
+              0,
+              7
+            ]
+          },
+          "matches_prior": true
+        },
+        "crosshair_null": {
+          "describe": {
+            "length": 12,
+            "distinct": 7,
+            "profile": [
+              3,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "equal_pairs": 6,
+            "equality_classes_1based": [
+              [
+                1,
+                11
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                4,
+                6,
+                8
+              ],
+              [
+                7,
+                12
+              ]
+            ],
+            "ic": 0.09090909090909091,
+            "entropy_bits": 2.688721875540867,
+            "pattern": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              3,
+              5,
+              3,
+              6,
+              2,
+              0,
+              5
+            ]
+          },
+          "matches_prior": true
+        },
+        "anchor_as_plain_t": {
+          "describe": {
+            "length": 13,
+            "distinct": 8,
+            "profile": [
+              3,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "equal_pairs": 6,
+            "equality_classes_1based": [
+              [
+                1,
+                12
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                5,
+                7,
+                9
+              ],
+              [
+                8,
+                13
+              ]
+            ],
+            "ic": 0.07692307692307693,
+            "entropy_bits": 2.8731406795131336,
+            "pattern": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              4,
+              6,
+              4,
+              7,
+              2,
+              0,
+              6
+            ]
+          },
+          "matches_prior": true
+        },
+        "reverse": {
+          "describe": {
+            "length": 13,
+            "distinct": 8,
+            "profile": [
+              3,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "equal_pairs": 6,
+            "equality_classes_1based": [
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                13
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                5,
+                7,
+                9
+              ]
+            ],
+            "ic": 0.07692307692307693,
+            "entropy_bits": 2.873140679513133,
+            "pattern": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              0,
+              4,
+              5,
+              4,
+              6,
+              2,
+              7,
+              1
+            ]
+          },
+          "matches_prior": true
+        },
+        "reverse_matches_prior_definition": true
+      },
+      "shared_symbols_Z13_Z32": [
+        "A",
+        "E",
+        "M",
+        "[",
+        "z"
+      ]
+    },
+    "B_combinatorics": {
+      "Z13": {
+        "mine": {
+          "pattern_arrangements": 900900,
+          "unrestricted_homophonic_plaintexts": 208827064576,
+          "strict_plaintexts": 62990928000,
+          "conditional_pattern_probability": 1.11000111000111e-06
+        },
+        "agree": {
+          "pattern_arrangements": true,
+          "unrestricted_homophonic_plaintexts": true,
+          "strict_plaintexts": true,
+          "conditional_pattern_probability": true
+        }
+      },
+      "Z32": {
+        "mine": {
+          "pattern_arrangements": 13592880,
+          "unrestricted_homophonic_plaintexts": "108199957741720996894562347292921981566976",
+          "strict_plaintexts": 0,
+          "conditional_pattern_probability": 7.356792673811584e-08
+        },
+        "agree": {
+          "pattern_arrangements": true,
+          "unrestricted_homophonic_plaintexts": true,
+          "strict_plaintexts": true,
+          "conditional_pattern_probability": true
+        }
+      }
+    },
+    "C_window_profiles": [
+      {
+        "target": "Z13",
+        "control": "Z408",
+        "windows": 396,
+        "exact_profile": 0,
+        "distinct_tail": 0,
+        "mean_distinct": 12.33838383838384,
+        "agrees_with_prior": true,
+        "note": "Overlapping windows are not independent samples; counts are descriptive only."
+      },
+      {
+        "target": "Z13",
+        "control": "Z340",
+        "windows": 328,
+        "exact_profile": 0,
+        "distinct_tail": 0,
+        "mean_distinct": 12.423780487804878,
+        "agrees_with_prior": true,
+        "note": "Overlapping windows are not independent samples; counts are descriptive only."
+      },
+      {
+        "target": "Z32",
+        "control": "Z408",
+        "windows": 377,
+        "exact_profile": 29,
+        "distinct_tail": 122,
+        "mean_distinct": 27.546419098143236,
+        "agrees_with_prior": true,
+        "note": "Overlapping windows are not independent samples; counts are descriptive only."
+      },
+      {
+        "target": "Z32",
+        "control": "Z340",
+        "windows": 309,
+        "exact_profile": 23,
+        "distinct_tail": 48,
+        "mean_distinct": 26.77346278317152,
+        "agrees_with_prior": true,
+        "note": "Overlapping windows are not independent samples; counts are descriptive only."
+      }
+    ],
+    "D_simulations": [
+      {
+        "target": "Z13",
+        "control": "Z408",
+        "model": "uniform",
+        "alphabet": 54,
+        "exact_p_profile": 0.0011384292300150127,
+        "exact_p_tail": 0.0025594337244354485,
+        "exact_mean_distinct": 11.649242084564627,
+        "prior_exact_profile": 108,
+        "prior_distinct_tail": 243,
+        "prior_N": 100000,
+        "prior_mean_distinct": 11.65086,
+        "prior_rate_profile": 0.00108,
+        "prior_rate_profile_wilson95": [
+          0.0008946934181870481,
+          0.001303636722072812
+        ],
+        "z_prior_vs_exact_profile": -0.5479292586182617,
+        "z_prior_vs_exact_tail": -0.8100876111492532,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "control": "Z408",
+        "model": "empirical_symbol_iid",
+        "alphabet": 54,
+        "N": 200000,
+        "exact_profile": 398,
+        "distinct_tail": 955,
+        "mean_distinct": 11.500925,
+        "rate_profile": 0.00199,
+        "rate_profile_wilson95": [
+          0.0018040218604190856,
+          0.0021951086212090667
+        ],
+        "prior_exact_profile": 180,
+        "prior_distinct_tail": 488,
+        "prior_N": 100000,
+        "prior_mean_distinct": 11.50474,
+        "z_mine_vs_prior_profile": 1.1187252837756445,
+        "z_mine_vs_prior_tail": -0.3918484467799712,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "control": "Z340",
+        "model": "uniform",
+        "alphabet": 63,
+        "exact_p_profile": 0.0005712229611834537,
+        "exact_p_tail": 0.0012710545575104703,
+        "exact_mean_distinct": 11.83118374946485,
+        "prior_exact_profile": 54,
+        "prior_distinct_tail": 122,
+        "prior_N": 100000,
+        "prior_mean_distinct": 11.83072,
+        "prior_rate_profile": 0.00054,
+        "prior_rate_profile_wilson95": [
+          0.0004139275089394407,
+          0.0007044441174820094
+        ],
+        "z_prior_vs_exact_profile": -0.413233323302396,
+        "z_prior_vs_exact_tail": -0.4531360368431144,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "control": "Z340",
+        "model": "empirical_symbol_iid",
+        "alphabet": 63,
+        "N": 200000,
+        "exact_profile": 466,
+        "distinct_tail": 1486,
+        "mean_distinct": 11.4465,
+        "rate_profile": 0.00233,
+        "rate_profile_wilson95": [
+          0.002128042204807737,
+          0.002551075216111286
+        ],
+        "prior_exact_profile": 214,
+        "prior_distinct_tail": 715,
+        "prior_N": 100000,
+        "prior_mean_distinct": 11.45257,
+        "z_mine_vs_prior_profile": 1.0315894726358643,
+        "z_mine_vs_prior_tail": 0.8471533210506285,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "control": "Z408",
+        "model": "uniform",
+        "alphabet": 54,
+        "exact_p_profile": 0.0074025868492418444,
+        "exact_p_tail": 0.01022473295537926,
+        "exact_mean_distinct": 24.30924285378808,
+        "prior_exact_profile": 694,
+        "prior_distinct_tail": 967,
+        "prior_N": 100000,
+        "prior_mean_distinct": 24.31588,
+        "prior_rate_profile": 0.00694,
+        "prior_rate_profile_wilson95": [
+          0.006444065605999688,
+          0.0074738143325807005
+        ],
+        "z_prior_vs_exact_profile": -1.7065340457420355,
+        "z_prior_vs_exact_tail": -1.743771925742265,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "control": "Z408",
+        "model": "empirical_symbol_iid",
+        "alphabet": 54,
+        "N": 200000,
+        "exact_profile": 674,
+        "distinct_tail": 910,
+        "mean_distinct": 23.668355,
+        "rate_profile": 0.00337,
+        "rate_profile_wilson95": [
+          0.0031253730526144856,
+          0.0036337044179001413
+        ],
+        "prior_exact_profile": 319,
+        "prior_distinct_tail": 442,
+        "prior_N": 100000,
+        "prior_mean_distinct": 23.672,
+        "z_mine_vs_prior_profile": 0.8091570608816213,
+        "z_mine_vs_prior_tail": 0.5011304891582818,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "control": "Z340",
+        "model": "uniform",
+        "alphabet": 63,
+        "exact_p_profile": 0.024070561413953927,
+        "exact_p_tail": 0.035543174278213574,
+        "exact_mean_distinct": 25.244777771527186,
+        "prior_exact_profile": 2363,
+        "prior_distinct_tail": 3523,
+        "prior_N": 100000,
+        "prior_mean_distinct": 25.24461,
+        "prior_rate_profile": 0.02363,
+        "prior_rate_profile_wilson95": [
+          0.02270671099147373,
+          0.02458988671740864
+        ],
+        "z_prior_vs_exact_profile": -0.9089796033579424,
+        "z_prior_vs_exact_tail": -0.5348925931626513,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "control": "Z340",
+        "model": "empirical_symbol_iid",
+        "alphabet": 63,
+        "N": 200000,
+        "exact_profile": 830,
+        "distinct_tail": 1199,
+        "mean_distinct": 23.665445,
+        "rate_profile": 0.00415,
+        "rate_profile_wilson95": [
+          0.003877621908954623,
+          0.004441425598756708
+        ],
+        "prior_exact_profile": 429,
+        "prior_distinct_tail": 594,
+        "prior_N": 100000,
+        "prior_mean_distinct": 23.65641,
+        "z_mine_vs_prior_profile": -0.5591693788390888,
+        "z_mine_vs_prior_tail": 0.1842422603433069,
+        "consistent": true
+      }
+    ],
+    "E_homophone_controls": [
+      {
+        "target": "Z13",
+        "key": "Z408",
+        "model": "mono",
+        "N": 100000,
+        "eligible_windows": 378,
+        "exact_profile": 5307,
+        "distinct_tail": 25036,
+        "mean_distinct": 9.30139,
+        "rate_profile_wilson95": [
+          0.05169767490754708,
+          0.05447666103726641
+        ],
+        "prior_exact_profile": 1069,
+        "prior_distinct_tail": 4912,
+        "prior_N": 20000,
+        "prior_eligible_windows": 378,
+        "prior_mean_distinct": 9.3057,
+        "z_mine_vs_prior_profile": -0.21871573388228707,
+        "z_mine_vs_prior_tail": 1.4199791907448314,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "key": "Z408",
+        "model": "random_homophones",
+        "N": 100000,
+        "eligible_windows": 378,
+        "exact_profile": 59,
+        "distinct_tail": 135,
+        "mean_distinct": 11.61592,
+        "rate_profile_wilson95": [
+          0.0004574657771137661,
+          0.0007609020079964257
+        ],
+        "prior_exact_profile": 8,
+        "prior_distinct_tail": 19,
+        "prior_N": 20000,
+        "prior_eligible_windows": 378,
+        "prior_mean_distinct": 11.61995,
+        "z_mine_vs_prior_profile": 1.038370811937333,
+        "z_mine_vs_prior_tail": 1.442425794004136,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "key": "Z408",
+        "model": "cycled_homophones",
+        "N": 100000,
+        "eligible_windows": 378,
+        "exact_profile": 0,
+        "distinct_tail": 0,
+        "mean_distinct": 12.59023,
+        "rate_profile_wilson95": [
+          0.0,
+          3.841311258303963e-05
+        ],
+        "prior_exact_profile": 0,
+        "prior_distinct_tail": 0,
+        "prior_N": 20000,
+        "prior_eligible_windows": 378,
+        "prior_mean_distinct": 12.592,
+        "z_mine_vs_prior_profile": 0.0,
+        "z_mine_vs_prior_tail": 0.0,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "key": "Z340",
+        "model": "mono",
+        "N": 100000,
+        "eligible_windows": 307,
+        "exact_profile": 3500,
+        "distinct_tail": 21152,
+        "mean_distinct": 9.37539,
+        "rate_profile_wilson95": [
+          0.03387868610918513,
+          0.0361570380855171
+        ],
+        "prior_exact_profile": 711,
+        "prior_distinct_tail": 4304,
+        "prior_N": 20000,
+        "prior_eligible_windows": 307,
+        "prior_mean_distinct": 9.36805,
+        "z_mine_vs_prior_profile": -0.3858709089186111,
+        "z_mine_vs_prior_tail": -1.1620943028254163,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "key": "Z340",
+        "model": "random_homophones",
+        "N": 100000,
+        "eligible_windows": 307,
+        "exact_profile": 33,
+        "distinct_tail": 53,
+        "mean_distinct": 11.76126,
+        "rate_profile_wilson95": [
+          0.00023499865680451132,
+          0.0004633891031242235
+        ],
+        "prior_exact_profile": 4,
+        "prior_distinct_tail": 7,
+        "prior_N": 20000,
+        "prior_eligible_windows": 307,
+        "prior_mean_distinct": 11.7586,
+        "z_mine_vs_prior_profile": 0.9559263920690696,
+        "z_mine_vs_prior_tail": 1.039490389630932,
+        "consistent": true
+      },
+      {
+        "target": "Z13",
+        "key": "Z340",
+        "model": "cycled_homophones",
+        "N": 100000,
+        "eligible_windows": 307,
+        "exact_profile": 0,
+        "distinct_tail": 0,
+        "mean_distinct": 12.62,
+        "rate_profile_wilson95": [
+          0.0,
+          3.841311258303963e-05
+        ],
+        "prior_exact_profile": 0,
+        "prior_distinct_tail": 0,
+        "prior_N": 20000,
+        "prior_eligible_windows": 307,
+        "prior_mean_distinct": 12.6177,
+        "z_mine_vs_prior_profile": 0.0,
+        "z_mine_vs_prior_tail": 0.0,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "key": "Z408",
+        "model": "mono",
+        "N": 100000,
+        "eligible_windows": 359,
+        "exact_profile": 0,
+        "distinct_tail": 0,
+        "mean_distinct": 15.39893,
+        "rate_profile_wilson95": [
+          0.0,
+          3.841311258303963e-05
+        ],
+        "prior_exact_profile": 0,
+        "prior_distinct_tail": 0,
+        "prior_N": 20000,
+        "prior_eligible_windows": 359,
+        "prior_mean_distinct": 15.39785,
+        "z_mine_vs_prior_profile": 0.0,
+        "z_mine_vs_prior_tail": 0.0,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "key": "Z408",
+        "model": "random_homophones",
+        "N": 100000,
+        "eligible_windows": 359,
+        "exact_profile": 637,
+        "distinct_tail": 826,
+        "mean_distinct": 24.09448,
+        "rate_profile_wilson95": [
+          0.005895512379567215,
+          0.006882411349961518
+        ],
+        "prior_exact_profile": 140,
+        "prior_distinct_tail": 190,
+        "prior_N": 20000,
+        "prior_eligible_windows": 359,
+        "prior_mean_distinct": 24.0888,
+        "z_mine_vs_prior_profile": -1.0140412875677693,
+        "z_mine_vs_prior_tail": -1.7471740455301357,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "key": "Z408",
+        "model": "cycled_homophones",
+        "N": 100000,
+        "eligible_windows": 359,
+        "exact_profile": 11710,
+        "distinct_tail": 41097,
+        "mean_distinct": 28.41575,
+        "rate_profile_wilson95": [
+          0.11512180711109468,
+          0.11910760965052142
+        ],
+        "prior_exact_profile": 2334,
+        "prior_distinct_tail": 8232,
+        "prior_N": 20000,
+        "prior_eligible_windows": 359,
+        "prior_mean_distinct": 28.4192,
+        "z_mine_vs_prior_profile": 0.160641379313016,
+        "z_mine_vs_prior_tail": -0.16530058716155907,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "key": "Z340",
+        "model": "mono",
+        "N": 100000,
+        "eligible_windows": 193,
+        "exact_profile": 0,
+        "distinct_tail": 0,
+        "mean_distinct": 15.14723,
+        "rate_profile_wilson95": [
+          0.0,
+          3.841311258303963e-05
+        ],
+        "prior_exact_profile": 0,
+        "prior_distinct_tail": 0,
+        "prior_N": 20000,
+        "prior_eligible_windows": 193,
+        "prior_mean_distinct": 15.1497,
+        "z_mine_vs_prior_profile": 0.0,
+        "z_mine_vs_prior_tail": 0.0,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "key": "Z340",
+        "model": "random_homophones",
+        "N": 100000,
+        "eligible_windows": 193,
+        "exact_profile": 1196,
+        "distinct_tail": 1538,
+        "mean_distinct": 24.78183,
+        "rate_profile_wilson95": [
+          0.011304745942219467,
+          0.012652748328710588
+        ],
+        "prior_exact_profile": 233,
+        "prior_distinct_tail": 310,
+        "prior_N": 20000,
+        "prior_eligible_windows": 193,
+        "prior_mean_distinct": 24.77385,
+        "z_mine_vs_prior_profile": 0.3689452802507662,
+        "z_mine_vs_prior_tail": -0.1258100528299266,
+        "consistent": true
+      },
+      {
+        "target": "Z32",
+        "key": "Z340",
+        "model": "cycled_homophones",
+        "N": 100000,
+        "eligible_windows": 193,
+        "exact_profile": 10961,
+        "distinct_tail": 66141,
+        "mean_distinct": 29.1924,
+        "rate_profile_wilson95": [
+          0.10768871680389017,
+          0.11156127538615243
+        ],
+        "prior_exact_profile": 2150,
+        "prior_distinct_tail": 13257,
+        "prior_N": 20000,
+        "prior_eligible_windows": 193,
+        "prior_mean_distinct": 29.1927,
+        "z_mine_vs_prior_profile": 0.8731797601498797,
+        "z_mine_vs_prior_tail": -0.3929068659592297,
+        "consistent": true
+      }
+    ],
+    "F_heldout_known_key": [
+      {
+        "length": 13,
+        "control": "Z408",
+        "windows": 396,
+        "full": 383,
+        "hits": 5135,
+        "covered": 5135,
+        "total": 5148,
+        "windows_with_unseen_symbol": 13,
+        "agrees_with_prior": true
+      },
+      {
+        "length": 13,
+        "control": "Z340",
+        "windows": 328,
+        "full": 315,
+        "hits": 4251,
+        "covered": 4251,
+        "total": 4264,
+        "windows_with_unseen_symbol": 13,
+        "agrees_with_prior": true
+      },
+      {
+        "length": 32,
+        "control": "Z408",
+        "windows": 377,
+        "full": 345,
+        "hits": 12032,
+        "covered": 12032,
+        "total": 12064,
+        "windows_with_unseen_symbol": 32,
+        "agrees_with_prior": true
+      },
+      {
+        "length": 32,
+        "control": "Z340",
+        "windows": 309,
+        "full": 277,
+        "hits": 9856,
+        "covered": 9856,
+        "total": 9888,
+        "windows_with_unseen_symbol": 32,
+        "agrees_with_prior": true
+      }
+    ],
+    "discrepancies": [],
+    "n_discrepancies": 0
+  }
+}
