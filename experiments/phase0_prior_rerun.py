@@ -114,7 +114,7 @@ def main() -> None:
                                  result_file="sources/prior_ai/Research/results.json (git-ignored)",
                                  status="external_unpreregistered"))
             if cfg["ledger"]["log_rerun"]:
-                rows.append(dict(trial_id=f"P0-RERUN-{i:03d}", timestamp=ts, phase="0", cipher="Z13",
+                rows.append(dict(trial_id=f"P0-RERUN-{commit[:7]}-{i:03d}", timestamp=ts, phase="0", cipher="Z13",
                                  method=method, parameters_hash=ph, transcription_variant=f"prior_ai:{variant}",
                                  corpus=corpus, seed=str(cfg["prior_hardcoded_seed"]), git_commit=commit,
                                  result_file=rel, status="audit_rerun_identical_config_unpreregistered"))
@@ -122,6 +122,11 @@ def main() -> None:
         new = [r for r in rows if r["trial_id"] not in existing]
         ledger.append(new)
         R["ledger_rows_written"] = len(new)
+        all_rows = ledger.read_rows()
+        ledger.validate(all_rows)
+        R["ledger_total_rows"] = len(all_rows)
+        R["ledger_denominator"] = ledger.denominator(all_rows)
+        R["ledger_rows_by_status"] = dict(sorted(__import__("collections").Counter(r["status"] for r in all_rows).items()))
         R["distinct_configurations_against_targets"] = len({t[3] for t in trials})
 
 

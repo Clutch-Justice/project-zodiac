@@ -1,0 +1,4 @@
+experiment: ledger_migrate_denominator
+output: phase0/ledger_migrate_denominator.json
+budget_seconds: 60
+reason: "PI instruction 2026-12-10: an identical re-run is not a new comparison; keep all rows, count each configuration once."

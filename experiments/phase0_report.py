@@ -24,6 +24,7 @@ def main() -> None:
     RR = json.loads(inp["rerun"].read_text())
     CK = json.loads(inp["checks"].read_text())
     EN = json.loads(inp["environment"].read_text())
+    MG = json.loads(inp["env_migration"].read_text())["result"]
     rr, ck = RR["result"], CK["result"]
     L = []
     w = L.append
@@ -154,8 +155,13 @@ def main() -> None:
         w("## 7. Searches against Z13 in the prior package\n")
         w(f"The prior script runs a dictionary search (one- and two-word phrases) and applies the Z408 and Z340 keys to Z13 variants: "
           f"{rr['distinct_configurations_against_targets']} distinct configurations against a target, run before any preregistration. "
-          f"Each is entered in `registers/trial_ledger.csv` twice (the original external run and this audit re-run, same parameter hash; "
-          f"{rr['ledger_rows_written']} rows written). They count toward the multiple-comparison denominator.\n")
+          f"Every execution is logged in `registers/trial_ledger.csv` for traceability: {rr['ledger_total_rows']} rows "
+          f"({', '.join(f'{v} {k}' for k, v in rr['ledger_rows_by_status'].items())}). The original external run and each "
+          "audit re-run share a parameter hash. An identical re-run is not a new comparison, so only the first row of each "
+          "configuration has `counts_toward_denominator = 1`. "
+          f"**Multiple-comparison denominator after Phase 0: {rr['ledger_denominator']} configurations**, not {rr['ledger_total_rows']}. "
+          "(Correction 2026-12-10: the first version of this report implied the 26 rows then in the ledger all counted; the "
+          "column was added by `experiments/ledger_migrate_denominator.py`, result in `results/phase0/ledger_migrate_denominator.json`.)\n")
         w("- The lexicon is TextBlob's bundled `en-spelling.txt`. Its provenance, date range and licence are not documented in the "
           "package; it is not a frozen, provenance-checked, pre-1970 corpus and is not suitable for confirmatory work here.")
         w("- The package exports only match *counts* plus three hand-picked \"illustrative\" phrases selected by a hard-coded "
@@ -163,7 +169,22 @@ def main() -> None:
           "(a method admitting many readable phrases has not solved anything).")
         w("- The candidate list was not viewed or exported in this audit.\n")
 
-        w("## 8. What this audit does not show\n")
+        w("## 8. Environment migration (CPython 3.9.6 to 3.13)\n")
+        be, ce = MG["baseline_environment"], MG["current_environment"]
+        w(f"All Phase 0 experiments were re-run after moving from Python {be['python'].split()[0]} / numpy {be['numpy']} "
+          f"to Python {ce['python'].split()[0]} / numpy {ce['numpy']}. Results were compared with those committed at "
+          f"`{MG['baseline_ref']}`, excluding run metadata (times, commit, durations).\n")
+        w(f"**OBSERVATION.** Differences in results beyond ledger bookkeeping: {MG['n_unexpected_differences']}.\n")
+        for rel, fd in MG["files"].items():
+            w(f"- `{rel}`: {fd['n_differences']} result differences; {fd['n_expected_bookkeeping_changes']} ledger-bookkeeping fields changed.")
+            for d in fd["differences"][:40]:
+                w(f"  - `{d['path']}`: 3.9 run {d['shipped']!r}, 3.13 run {d['rerun']!r}")
+            if fd["n_differences"] > 40:
+                w(f"  - ... {fd['n_differences'] - 40} more in `results/phase0/env_migration_diff.json`")
+            for d in fd["expected_bookkeeping_changes"]:
+                w(f"  - (bookkeeping) `{d['path']}`: {d['shipped']!r} -> {d['rerun']!r}")
+        w("")
+        w("## 9. What this audit does not show\n")
         w("- It does not show the transcriptions are correct; Phase 1 does that from images.")
         w("- It does not show any reading of Z13 or Z32 is more or less likely; no confirmatory test has been run.")
         w("- It does not validate the prior's choice of null models; Phase 4 sets the control design.\n")

@@ -5,4 +5,5 @@ inputs:
   rerun: results/phase0/prior_rerun.json
   checks: results/phase0/independent_checks.json
   environment: results/environment.json
+  env_migration: results/phase0/env_migration_diff.json
 report_path: reports/prior_ai_audit.md

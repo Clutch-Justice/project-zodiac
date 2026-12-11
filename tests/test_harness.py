@@ -43,16 +43,53 @@ def test_run_flags_over_budget(tmp_path):
     assert json.loads(out.read_text())["meta"]["status"] == "incomplete_over_budget"
 
 
-def _row(i):
-    return {k: f"{k}{i}" for k in ledger.FIELDS}
+def _row(i, cipher="Z13", ph="h1"):
+    r = {k: f"{k}{i}" for k in ledger.FIELDS if k != "counts_toward_denominator"}
+    r.update(cipher=cipher, parameters_hash=ph)
+    return r
+
+
+def _empty(tmp_path):
+    p = tmp_path / "l.csv"
+    p.write_text(",".join(ledger.FIELDS) + "\n")
+    return p
 
 
 def test_ledger_is_append_only(tmp_path):
-    p = tmp_path / "l.csv"
-    p.write_text(",".join(ledger.FIELDS) + "\n")
+    p = _empty(tmp_path)
     ledger.append([_row(1)], p)
     with pytest.raises(ValueError):
         ledger.append([_row(1)], p)
     with pytest.raises(ValueError):
         ledger.append([{"trial_id": "x"}], p)
     assert len(ledger.read_rows(p)) == 1
+
+
+def test_identical_rerun_counted_once(tmp_path):
+    p = _empty(tmp_path)
+    ledger.append([_row(1, ph="a"), _row(2, ph="a"), _row(3, ph="b"), _row(4, cipher="Z32", ph="a")], p)
+    ledger.append([_row(5, ph="a")], p)
+    rows = ledger.read_rows(p)
+    assert [r["counts_toward_denominator"] for r in rows] == ["1", "0", "1", "1", "0"]
+    assert ledger.denominator(rows) == 3
+    ledger.validate(rows)
+
+
+def test_wrong_explicit_flag_rejected(tmp_path):
+    p = _empty(tmp_path)
+    ledger.append([_row(1, ph="a")], p)
+    bad = _row(2, ph="a"); bad["counts_toward_denominator"] = "1"
+    with pytest.raises(ValueError):
+        ledger.append([bad], p)
+
+
+def test_migration_adds_column_once(tmp_path):
+    p = tmp_path / "l.csv"
+    old = [f for f in ledger.FIELDS if f != "counts_toward_denominator"]
+    lines = [",".join(old)] + [",".join(_row(i, ph=ph)[k] for k in old) for i, ph in [(1, "a"), (2, "a"), (3, "b")]]
+    p.write_text("\n".join(lines) + "\n")
+    assert ledger.add_denominator_column(p) == 3
+    rows = ledger.read_rows(p)
+    assert [r["counts_toward_denominator"] for r in rows] == ["1", "0", "1"]
+    with pytest.raises(ValueError):
+        ledger.add_denominator_column(p)

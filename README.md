@@ -37,11 +37,15 @@ The full protocol is in [CLAUDE.md](CLAUDE.md) (it doubles as the instruction fi
 
 ## Reproduce
 
+Requires Python 3.12 or newer (the project runs on CPython 3.13). On macOS: `brew install python@3.13`, or install [uv](https://docs.astral.sh/uv/), which `make setup` uses if present. Dependencies are pinned in `requirements.txt`; pins are limited to releases at least 14 days old.
+
 ```
 make setup
 make test
 make phase0
 ```
+
+`make phase0` also needs the git-ignored `sources/prior_ai/` folder (the audited prior AI package).
 
 (Targets are added as each phase is built.)
 

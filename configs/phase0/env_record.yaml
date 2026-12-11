@@ -2,4 +2,5 @@ experiment: env_record
 output: environment.json
 budget_seconds: 60
 notes:
-  - "Python is the macOS system interpreter (/usr/bin/python3, CPython 3.9.6). CPython 3.9 reached end of life in Oct 2025; numerics are unaffected, but a later phase may migrate to a supported interpreter. Any migration must re-run make test and all prior experiments and log divergences."
+  - "2026-12-10: migrated from the macOS system interpreter (CPython 3.9.6, end of life) to Homebrew CPython 3.13 in .venv/. All Phase 0 experiments were re-run after the migration; see reports/prior_ai_audit.md, Environment migration section."
+  - "Dependency pin policy: every pinned release is at least 14 days old at the time of pinning (regex was pinned back from a same-day release to 2026.11.25)."

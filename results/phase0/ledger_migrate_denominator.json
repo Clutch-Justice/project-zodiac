@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "experiment": "ledger_migrate_denominator",
+    "config_file": "configs/phase0/ledger_migrate_denominator.yaml",
+    "config_hash": "a2ed86e54a8061a60d03189bf46ffb040957ef62b0e7310d647af4616b8eace3",
+    "seed": 0,
+    "git": {
+      "commit": "6c91cd8d4b7bbd0431448f8637e9ac4a9b58e200",
+      "dirty": true
+    },
+    "start_utc": "2026-12-11T00:48:13+00:00",
+    "budget_seconds": 60.0,
+    "end_utc": "2026-12-11T00:48:13+00:00",
+    "wall_clock_seconds": 0.037,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "ledger_migrate_denominator",
+    "output": "phase0/ledger_migrate_denominator.json",
+    "budget_seconds": 60,
+    "reason": "PI instruction 2026-12-10: an identical re-run is not a new comparison; keep all rows, count each configuration once."
+  },
+  "result": {
+    "ledger_sha256_before": "ed16a362d99749b94633f87191ff37d7e31523da97021e9d5ba4c52dc5b07aa4",
+    "rows_migrated": 26,
+    "ledger_sha256_after": "6c148fb95013d45a534b8d26390c506dd757d5357256fd6f7a962bb55b3e2b22",
+    "denominator_after": 13,
+    "flags_by_status": {
+      "audit_rerun_identical_config_unpreregistered|0": 13,
+      "external_unpreregistered|1": 13
+    }
+  }
+}

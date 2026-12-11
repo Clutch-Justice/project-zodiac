@@ -1,0 +1,14 @@
+experiment: phase0_env_migration_diff
+output: phase0/env_migration_diff.json
+budget_seconds: 60
+# Last commit whose results were produced under CPython 3.9.6 / numpy 2.0.2.
+baseline_ref: 6c91cd8
+files:
+  - results/phase0/prior_rerun.json
+  - results/phase0/independent_checks.json
+# Floats within this absolute tolerance are treated as equal (last-digit rounding).
+float_tolerance: 1.0e-12
+# Ledger bookkeeping fields that change because the ledger gained a column and re-runs are now logged
+# under commit-tagged IDs. Listed separately in the result, not hidden.
+expected_changes:
+  - "$.ledger_"

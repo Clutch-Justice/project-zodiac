@@ -25,5 +25,10 @@
 ## Next
 - Phase 1 (evidence and transcriptions), when the PI approves. Needs better source images (G-001, G-002).
 
+## Phase 1 task list (queued, not started)
+- **P1-T01 Verify Z408 and Z340 ciphertexts and keys against named publications (source gap G-003).** Retrieve the Oranchak, Blake and Van Eycke paper (arXiv:2403.17350, 2024) and David Oranchak's published Z408/Z340 transcriptions; record URL, retrieval date and sha256 in `sources/SOURCES.md`. Build our own machine-readable Z408/Z340 transcriptions and keys from those sources, then diff them glyph by glyph against the prior AI package's versions and log every difference. Phase 2 may not use any key that has not passed this check.
+- P1-T02 Build `sources/SOURCES.md` and the symbol database (CLAUDE.md, Phase 1).
+- P1-T03 Produce Z13 and Z32 transcription variants with image-based justifications; freeze at end of Phase 1.
+
 ## Reproduce Phase 0
 `make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder).
