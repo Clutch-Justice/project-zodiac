@@ -1,0 +1,64 @@
+{
+  "cipher": "Z408",
+  "status": "FROZEN at end of Phase 1",
+  "provenance": {
+    "built_by": "experiments/phase1_build_transcriptions.py",
+    "config": "configs/phase1/symbols.yaml",
+    "config_hash": "79e08c33db814fae655802f4f56f9d51db7dc33f57cb5014101eb2ca0e334e12",
+    "git_commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+    "built_utc": "2026-12-11T01:09:47+00:00",
+    "glyph_extract_result": "results/phase1/glyph_extract.json"
+  },
+  "sources": {
+    "keyviz": "D. Oranchak, GitHub repository doranchak/zodiac-cipher-key-visualizer, commit ba32d6f9be937fdb06ca26bedd38661ab012c634, retrieved 2026-12-11",
+    "azdecrypt": "J. Van Eycke (author), AZdecrypt cipher files in GitHub repository doranchak/azdecrypt, commit 3f3e1f18195bb471eae548c69a2a7cc1fe4d2223, retrieved 2026-12-11",
+    "paper": "D. Oranchak, S. Blake, J. Van Eycke, The Solution of the Zodiac Killer's 340-Character Cipher, arXiv:2403.17350v1 (2024)"
+  },
+  "comparison_summary": {
+    "ct_sources_agree": false,
+    "ct_prior_matches": [
+      "keyviz"
+    ],
+    "pt_sources_agree": false,
+    "pt_prior_matches": [
+      "keyviz"
+    ],
+    "prior_key_matches_keyjs": true
+  },
+  "ciphertext_azdecrypt": "9%P/Z/UB%kOR=pX=BWV+eGYF69HP@K!qYeMJY^UIk7qTtNQYD5)S(/9#BPORAU%fRlqEk^LMZJdr\\pFHVWe8Y@+qGD9KI)6qX85zS(RNtIYElO8qGBTQS#BLd/P#B@XqEHMU^RRkcZKqpI)Wq!85LMr9#BPDR+j=6\\N(eEUHkFZcpOVWI5+tL)l^R6HI9DR_TYr\\de/@XJQAP5M8RUt%L)NVEKH=GrI!Jk598LMlNA)Z(PzUpkA9#BVW\\+VTtOP^=SrlfUe67DzG%%IMNk)ScE/9%%ZfAP#BVpeXqWq_F#8c+@9A9B%OT5RUc+_dYq_^SqWVZeGYKE_TYA9%#Lt_H!FBX9zXADd\\7L!=q_ed##6e5PORXQF%GcZ@JTtq_8JI+rBPQW6VEXr9WI6qEHM)=UIk",
+  "variants": [
+    {
+      "variant_id": "Z408.keyviz",
+      "basis": "Oranchak key-visualizer transcription and key",
+      "ct_differs_from_azdecrypt_at": [
+        106
+      ],
+      "key_symbol_7": "S"
+    },
+    {
+      "variant_id": "Z408.azdecrypt",
+      "basis": "AZdecrypt transcription and plaintext",
+      "key_symbol_7": "A"
+    }
+  ],
+  "unresolved": [
+    {
+      "issue": "ciphertext glyph at position 106 (row 7, col 4)",
+      "readings": {
+        "keyviz": "!",
+        "azdecrypt": "I",
+        "prior": "!"
+      },
+      "resolve_by": "image of Z408 (Phase 2 positive-control task P2-T00)"
+    },
+    {
+      "issue": "key letter for symbol '7' (3 occurrences)",
+      "readings": {
+        "keyviz": "S",
+        "azdecrypt": "A"
+      },
+      "note": "No single letter fits all three plaintext contexts; consistent with an encipherment error in Z408. Not corrected."
+    }
+  ],
+  "unsolved_tail_from_position": 391
+}

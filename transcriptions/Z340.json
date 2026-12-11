@@ -1,0 +1,37 @@
+{
+  "cipher": "Z340",
+  "status": "FROZEN at end of Phase 1",
+  "provenance": {
+    "built_by": "experiments/phase1_build_transcriptions.py",
+    "config": "configs/phase1/symbols.yaml",
+    "config_hash": "79e08c33db814fae655802f4f56f9d51db7dc33f57cb5014101eb2ca0e334e12",
+    "git_commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+    "built_utc": "2026-12-11T01:09:47+00:00",
+    "glyph_extract_result": "results/phase1/glyph_extract.json"
+  },
+  "sources": {
+    "keyviz": "D. Oranchak, GitHub repository doranchak/zodiac-cipher-key-visualizer, commit ba32d6f9be937fdb06ca26bedd38661ab012c634, retrieved 2026-12-11",
+    "azdecrypt": "J. Van Eycke (author), AZdecrypt cipher files in GitHub repository doranchak/azdecrypt, commit 3f3e1f18195bb471eae548c69a2a7cc1fe4d2223, retrieved 2026-12-11",
+    "paper": "D. Oranchak, S. Blake, J. Van Eycke, The Solution of the Zodiac Killer's 340-Character Cipher, arXiv:2403.17350v1 (2024)"
+  },
+  "comparison_summary": {
+    "ct_sources_agree": true,
+    "ct_prior_matches": [
+      "keyviz",
+      "azdecrypt"
+    ],
+    "pt_sources_agree": true,
+    "pt_prior_matches": [
+      "keyviz",
+      "azdecrypt"
+    ],
+    "prior_key_matches_keyjs": true
+  },
+  "ciphertext_azdecrypt": "HER>pl^VPk|1LTG2dNp+B(#O%DWY.<*Kf)By:cM+UZGW()L#zHJSpp7^l8*V3pO++RK2_9M+ztjd|5FP+&4k/p8R^FlO-*dCkF>2D(#5+Kq%;2UcXGV.zL|(G2Jfj#O+_NYz+@L9d<M+b+ZR2FBcyA64K-zlUV+^J+Op7<FBy-U+R/5tE|DYBpbTMKO2<clRJ|*5T4M.+&BFz69Sy#+N|5FBc(;8RlGFN^f524b.cV4t++yBX1*:49CE>VUZ5-+|c.3zBK(Op^.fMqG2RcT+L16C<+FlWB|)L++)WCzWcPOSHT/()p|FkdW<7tB_YOB*-Cc>MDHNpkSzZO8A|K;+",
+  "variants": [
+    {
+      "variant_id": "Z340.published",
+      "basis": "keyviz and azdecrypt agree exactly"
+    }
+  ]
+}

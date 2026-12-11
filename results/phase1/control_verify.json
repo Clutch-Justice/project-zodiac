@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "experiment": "phase1_control_verify",
+    "config_file": "configs/phase1/control_verify.yaml",
+    "config_hash": "6fbafb74ae9f25062afe0f0dc5d899931fafa06912da2cabf6c275758614456c",
+    "seed": 0,
+    "git": {
+      "commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T01:09:46+00:00",
+    "budget_seconds": 300.0,
+    "end_utc": "2026-12-11T01:09:46+00:00",
+    "wall_clock_seconds": 0.079,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase1_control_verify",
+    "output": "phase1/control_verify.json",
+    "budget_seconds": 300,
+    "published": {
+      "keyviz": {
+        "citation": "D. Oranchak, GitHub repository doranchak/zodiac-cipher-key-visualizer, commit ba32d6f9be937fdb06ca26bedd38661ab012c634, retrieved 2026-12-11",
+        "dir": "sources/published/doranchak-zodiac-cipher-key-visualizer",
+        "Z408": {
+          "ct": "z408.txt",
+          "pt_ct_order": "z408-pt.txt"
+        },
+        "Z340": {
+          "ct": "z340.txt",
+          "pt_ct_order": "z340-pt.txt",
+          "ct_reading_order": "z340-untransposed.txt",
+          "pt_reading_order": "z340-untransposed-pt.txt"
+        },
+        "key_js": "assets_data.js"
+      },
+      "azdecrypt": {
+        "citation": "J. Van Eycke (author), AZdecrypt cipher files in GitHub repository doranchak/azdecrypt, commit 3f3e1f18195bb471eae548c69a2a7cc1fe4d2223, retrieved 2026-12-11",
+        "dir": "sources/published/azdecrypt-repo-zodiac-ciphers",
+        "Z408": {
+          "ct": "Zodiac_408.txt",
+          "pt_ct_order": "Zodiac_408_solved.txt"
+        },
+        "Z340": {
+          "ct": "Zodiac_340.txt",
+          "pt_ct_order": "Zodiac_340_solved_transposed.txt",
+          "pt_reading_order": "Zodiac_340_solved.txt"
+        }
+      }
+    },
+    "paper": {
+      "citation": "D. Oranchak, S. Blake, J. Van Eycke, The Solution of the Zodiac Killer's 340-Character Cipher, arXiv:2403.17350v1 (2024)",
+      "file": "sources/published/arxiv-2403.17350/arxiv-2403.17350.pdf",
+      "note": "Keys and transcriptions appear only as figures (Z408 key Fig. 4 p.4; Z340 refined key Fig. 44 p.31); not machine-comparable. Used as citation for method; figure-level check is a Phase 2 task."
+    },
+    "prior_ai": {
+      "ciphertexts": "results/phase0/prior_ai_rerun_work/ciphertexts.json",
+      "script": "sources/prior_ai/Research/analysis.py"
+    },
+    "z408_unsolved_tail_start": 391
+  },
+  "result": {
+    "label": "OBSERVATION (comparison of published sources; no corrections applied)",
+    "files": {
+      "keyviz": {
+        "README.md": "14c0c3210c967814006095abba4d7ac62557bc134d5fe146984ee678d821a8f5",
+        "assets_data.js": "892041ce32d2eff57407bf1a5bd5a82d1ff1883f0904c982969149c2ea11835e",
+        "assets_manifest.json": "21dba5d504d5f97e8ebe27ac637c2185ae534f4086efaf52251a4346b3dd36d2",
+        "scripts_build_data.py": "1fcda3a7b005d5784ea856e6de62f4df91cbae243a3885e59494c6f61ce74f47",
+        "z340-pt.txt": "4edc77b582a4c8f5c2c302245a1b28535fa9d151a49c9966394c9fd1c9db199b",
+        "z340-untransposed-pt.txt": "01584b5d8fd7a11a42072b62dc7b0ffd368d0804004456905f16ad5428df991f",
+        "z340-untransposed.txt": "432533e97e3fe56715b75354924bce5c5f5e24e20e3684e6772d48d30a286603",
+        "z340.txt": "b24166107fea9e2077bc98b4166f1cad2650987c72fe10574e355bf678252af5",
+        "z408-pt.txt": "dd97ea028eefa09b7016bfce514445159eacc6ae92039a52a5b4b9b50e690faa",
+        "z408.txt": "70d8fea34659b969cc0531335dce22fc06d56905ded162e72b9e6c88d55c8824"
+      },
+      "azdecrypt": {
+        "README.md": "f1d1e147e745cc44bc0e5a628370e25be687a53429393508916272034a74a2d9",
+        "Zodiac_13.txt": "bb3e10abe3749701670f06c7090a21fe54a03d0cd0c608d5f27a83d6c1ef4c6d",
+        "Zodiac_32.txt": "bbb5403988b7a58493615c5db1773f1a7dae88d26a4200f35008e076c1482e9a",
+        "Zodiac_340.txt": "57f30eb681bfadebec81a03d7af2e0f8ecdfff2ae60138389ae1c5d44d9f00f8",
+        "Zodiac_340_solved.txt": "506c59d4aed9954851e1ac78599cc75cd5f63d5f8d033e08049845d5ebcb1f74",
+        "Zodiac_340_solved_transposed.txt": "769193f4b876efdf030336b161f25051a40b1b38a66a9563ad483aff6288dce0",
+        "Zodiac_408.txt": "dc7fc0390193d385515ab767133d8ee226f46ea58ba82acdb078bcc6d566be37",
+        "Zodiac_408_solved.txt": "c543b998bea7faf0f3706250b6b46014d6e1e1803f9a07d956b6af0c7ea6b5d6"
+      }
+    },
+    "comparison": {
+      "Z408": {
+        "lengths": {
+          "keyviz.ct": 408,
+          "keyviz.pt_ct_order": 408,
+          "azdecrypt.ct": 408,
+          "azdecrypt.pt_ct_order": 408
+        },
+        "distinct_symbols": {
+          "keyviz": 54,
+          "azdecrypt": 54
+        },
+        "ct_keyviz_vs_azdecrypt": [
+          {
+            "pos_1based": 106,
+            "a": "!",
+            "b": "I"
+          }
+        ],
+        "pt_ct_order_keyviz_vs_azdecrypt": [
+          {
+            "pos_1based": 42,
+            "a": "S",
+            "b": "A"
+          },
+          {
+            "pos_1based": 106,
+            "a": "O",
+            "b": "T"
+          },
+          {
+            "pos_1based": 265,
+            "a": "S",
+            "b": "A"
+          },
+          {
+            "pos_1based": 353,
+            "a": "S",
+            "b": "A"
+          }
+        ],
+        "ct_prior_vs_keyviz": [],
+        "ct_prior_vs_azdecrypt": [
+          {
+            "pos_1based": 106,
+            "a": "!",
+            "b": "I"
+          }
+        ],
+        "isomorph_pattern_equal": {
+          "prior_vs_keyviz": true,
+          "prior_vs_azdecrypt": false,
+          "keyviz_vs_azdecrypt": false
+        },
+        "pt_prior_vs_keyviz_ct_order": [],
+        "pt_prior_vs_azdecrypt_ct_order": [
+          {
+            "pos_1based": 42,
+            "a": "S",
+            "b": "A"
+          },
+          {
+            "pos_1based": 106,
+            "a": "O",
+            "b": "T"
+          },
+          {
+            "pos_1based": 265,
+            "a": "S",
+            "b": "A"
+          },
+          {
+            "pos_1based": 353,
+            "a": "S",
+            "b": "A"
+          }
+        ],
+        "key_conflicts_keyviz": {},
+        "key_conflicts_azdecrypt": {},
+        "keyjs_symbols": 54,
+        "keyjs_covers_all_ct_symbols": true,
+        "keyjs_decrypt_vs_keyviz_pt": [],
+        "keyjs_decrypt_vs_azdecrypt_pt": [
+          {
+            "pos_1based": 42,
+            "a": "S",
+            "b": "A"
+          },
+          {
+            "pos_1based": 106,
+            "a": "O",
+            "b": "T"
+          },
+          {
+            "pos_1based": 265,
+            "a": "S",
+            "b": "A"
+          },
+          {
+            "pos_1based": 353,
+            "a": "S",
+            "b": "A"
+          }
+        ],
+        "prior_key_vs_keyjs": {},
+        "z408_unsolved_tail": {
+          "keyviz": "EBEORIETEMETHHPITI",
+          "azdecrypt": "EBEORIETEMETHHPITI",
+          "prior": "EBEORIETEMETHHPITI"
+        }
+      },
+      "Z340": {
+        "lengths": {
+          "keyviz.ct": 340,
+          "keyviz.pt_ct_order": 340,
+          "keyviz.ct_reading_order": 340,
+          "keyviz.pt_reading_order": 340,
+          "azdecrypt.ct": 340,
+          "azdecrypt.pt_ct_order": 340,
+          "azdecrypt.pt_reading_order": 340
+        },
+        "distinct_symbols": {
+          "keyviz": 63,
+          "azdecrypt": 63
+        },
+        "ct_keyviz_vs_azdecrypt": [],
+        "pt_ct_order_keyviz_vs_azdecrypt": [],
+        "pt_reading_order_keyviz_vs_azdecrypt": [],
+        "ct_prior_vs_keyviz": [],
+        "ct_prior_vs_azdecrypt": [],
+        "isomorph_pattern_equal": {
+          "prior_vs_keyviz": true,
+          "prior_vs_azdecrypt": true,
+          "keyviz_vs_azdecrypt": true
+        },
+        "pt_prior_vs_keyviz_ct_order": [],
+        "pt_prior_vs_azdecrypt_ct_order": [],
+        "key_conflicts_keyviz": {},
+        "key_conflicts_azdecrypt": {},
+        "keyjs_symbols": 63,
+        "keyjs_covers_all_ct_symbols": true,
+        "keyjs_decrypt_vs_keyviz_pt": [],
+        "keyjs_decrypt_vs_azdecrypt_pt": [],
+        "prior_key_vs_keyjs": {}
+      }
+    },
+    "z408_ct_disagreements": [
+      {
+        "pos_1based": 106,
+        "row": 7,
+        "col": 4,
+        "keyviz_symbol": "!",
+        "azdecrypt_symbol": "I",
+        "prior_symbol": "!",
+        "keyviz_pt": "O",
+        "azdecrypt_pt": "T"
+      }
+    ],
+    "summary": {
+      "Z408": {
+        "ct_sources_agree": false,
+        "ct_prior_matches": [
+          "keyviz"
+        ],
+        "pt_sources_agree": false,
+        "pt_prior_matches": [
+          "keyviz"
+        ],
+        "prior_key_matches_keyjs": true
+      },
+      "Z340": {
+        "ct_sources_agree": true,
+        "ct_prior_matches": [
+          "keyviz",
+          "azdecrypt"
+        ],
+        "pt_sources_agree": true,
+        "pt_prior_matches": [
+          "keyviz",
+          "azdecrypt"
+        ],
+        "prior_key_matches_keyjs": true
+      }
+    }
+  }
+}

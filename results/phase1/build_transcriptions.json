@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "experiment": "phase1_build_transcriptions",
+    "config_file": "configs/phase1/symbols.yaml",
+    "config_hash": "79e08c33db814fae655802f4f56f9d51db7dc33f57cb5014101eb2ca0e334e12",
+    "seed": 0,
+    "git": {
+      "commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T01:09:47+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-11T01:09:47+00:00",
+    "wall_clock_seconds": 0.045,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase1_build_transcriptions",
+    "output": "phase1/build_transcriptions.json",
+    "budget_seconds": 120,
+    "glyph_extract": "results/phase1/glyph_extract.json",
+    "control_verify": "results/phase1/control_verify.json",
+    "published_transcriptions": {
+      "citation": "AZdecrypt cipher files (J. Van Eycke), GitHub doranchak/azdecrypt, commit 3f3e1f18195bb471eae548c69a2a7cc1fe4d2223, retrieved 2026-12-11",
+      "Z13": "sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_13.txt",
+      "Z32": "sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_32.txt",
+      "Z408": "sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_408.txt",
+      "Z340": "sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_340.txt"
+    },
+    "glyphs": {
+      "g_A": {
+        "ascii": "A",
+        "shape": "Latin capital A",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_E": {
+        "ascii": "E",
+        "shape": "Latin capital E",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_N": {
+        "ascii": "N",
+        "shape": "Latin capital N",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_K": {
+        "ascii": "K",
+        "shape": "Latin capital K",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_M": {
+        "ascii": "M",
+        "shape": "Latin capital M",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_crosshair_circle": {
+        "ascii": "z",
+        "shape": "circle crossed by a vertical and a horizontal line that both extend beyond the circle",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "cross lines meet at centre",
+        "other_correspondence": "The same crosshair-circle form appears three more times in the June 26, 1970 letter outside the cipher: inline in the text, as the large signature, and after the final sentence (visible in sources/Z32-highres.jpeg). Not visible outside the cipher in the portion of the April 20, 1970 letter in sources/z13-highres.gif."
+      },
+      "g_circle_marked": {
+        "ascii": "0",
+        "shape": "circle (heavier stroke than letters) with internal strokes",
+        "orientation": "n/a",
+        "fill": "outline with internal marks",
+        "internal": "internal strokes divide the interior into about four openings; in z13-highres.gif the internal pattern looks different at each occurrence (X-like at position 5, slanted 8-like at 7, horizontal 8-like or face-like at 9). The source is thresholded and the glyphs are small, so these differences may be reproduction artefacts."
+      },
+      "g_anchor": {
+        "ascii": "[",
+        "shape": "vertical stroke on a horizontal base whose right end turns up (anchor-like, inverted-T family)",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none",
+        "cross_cipher_note": "Z13 position 10 and Z32 position 8 share this general form; Z32 position 8 also has a small hook at the top-left of the stem. Whether they are the same symbol cannot be settled at Z13's resolution (ASSUMPTION in the canonical reading)."
+      },
+      "g_C": {
+        "ascii": "C",
+        "shape": "Latin capital C",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_triangle_open": {
+        "ascii": "9",
+        "shape": "triangle, apex up",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_J": {
+        "ascii": "J",
+        "shape": "Latin capital J",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_I": {
+        "ascii": "|",
+        "shape": "single vertical stroke",
+        "orientation": "vertical",
+        "fill": "stroke",
+        "internal": "none",
+        "ambiguity": "A small hollow ring sits just below this stroke. Its colour is not consistent with the cipher ink (see aux_marks in results/phase1/glyph_extract.json), so it is treated as a paper/photograph mark, not part of the glyph."
+      },
+      "g_square_filled": {
+        "ascii": "#",
+        "shape": "square",
+        "orientation": "normal",
+        "fill": "solid",
+        "internal": "none"
+      },
+      "g_O": {
+        "ascii": "O",
+        "shape": "Latin capital O / oval, slightly slanted",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_K_reversed": {
+        "ascii": "k",
+        "shape": "Latin capital K, mirror-reversed",
+        "orientation": "mirrored",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_F_reversed": {
+        "ascii": "f",
+        "shape": "Latin capital F, mirror-reversed",
+        "orientation": "mirrored",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_triangle_filled": {
+        "ascii": "8",
+        "shape": "triangle, apex up",
+        "orientation": "normal",
+        "fill": "solid",
+        "internal": "none"
+      },
+      "g_omega": {
+        "ascii": "?",
+        "shape": "Greek capital omega",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_R": {
+        "ascii": "R",
+        "shape": "Latin capital R",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_T": {
+        "ascii": "T",
+        "shape": "Latin capital T",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_G": {
+        "ascii": "G",
+        "shape": "Latin capital G",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_X": {
+        "ascii": "X",
+        "shape": "Latin capital X",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_circle_dot": {
+        "ascii": "6",
+        "shape": "circle with a central dot",
+        "orientation": "n/a",
+        "fill": "outline",
+        "internal": "separate central dot"
+      },
+      "g_F": {
+        "ascii": "F",
+        "shape": "Latin capital F",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_D": {
+        "ascii": "D",
+        "shape": "Latin capital D",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_V": {
+        "ascii": "V",
+        "shape": "Latin capital V",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_t_curl": {
+        "ascii": "j",
+        "shape": "short vertical stroke with a cross-bar at the top and a curl to the right at the bottom (t-like)",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_square_part_filled": {
+        "ascii": "%",
+        "shape": "square",
+        "orientation": "normal",
+        "fill": "filled except for a lighter triangular area at upper left",
+        "internal": "unfilled triangle, upper-left",
+        "ambiguity": "Could be a deliberate half-filled variant (distinct symbol) or an incompletely filled solid square (same symbol as g_square_filled)."
+      },
+      "g_H": {
+        "ascii": "H",
+        "shape": "Latin capital H",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_L": {
+        "ascii": "L",
+        "shape": "Latin capital L",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_P": {
+        "ascii": "P",
+        "shape": "Latin capital P",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      },
+      "g_W": {
+        "ascii": "W",
+        "shape": "Latin capital W",
+        "orientation": "normal",
+        "fill": "outline",
+        "internal": "none"
+      }
+    },
+    "canonical": {
+      "Z13": [
+        "g_A",
+        "g_E",
+        "g_N",
+        "g_crosshair_circle",
+        "g_circle_marked",
+        "g_K",
+        "g_circle_marked",
+        "g_M",
+        "g_circle_marked",
+        "g_anchor",
+        "g_N",
+        "g_A",
+        "g_M"
+      ],
+      "Z32": [
+        "g_C",
+        "g_triangle_open",
+        "g_J",
+        "g_I",
+        "g_square_filled",
+        "g_O",
+        "g_K_reversed",
+        "g_anchor",
+        "g_A",
+        "g_M",
+        "g_F_reversed",
+        "g_triangle_filled",
+        "g_omega",
+        "g_O",
+        "g_R",
+        "g_T",
+        "g_G",
+        "g_X",
+        "g_circle_dot",
+        "g_F",
+        "g_D",
+        "g_V",
+        "g_t_curl",
+        "g_square_part_filled",
+        "g_H",
+        "g_C",
+        "g_E",
+        "g_L",
+        "g_crosshair_circle",
+        "g_P",
+        "g_W",
+        "g_triangle_open"
+      ]
+    },
+    "disputes": {
+      "Z13": {
+        "circles_distinct": {
+          "op": "split",
+          "positions": [
+            5,
+            7,
+            9
+          ],
+          "new_ids": [
+            "g_circle_marked_p5",
+            "g_circle_marked_p7",
+            "g_circle_marked_p9"
+          ],
+          "justification": "In sources/z13-highres.gif the internal strokes of the three circled glyphs look different (X-like, slanted 8-like, horizontal 8-like). Measured hole sizes and ink fractions also differ between position 5 and positions 7/9 (results/phase1/glyph_extract.json). Required by CLAUDE.md Phase 1. Limitation: the only usable source is thresholded and low-resolution."
+        },
+        "crosshair_null": {
+          "op": "delete",
+          "positions": [
+            4
+          ],
+          "justification": "The crosshair-circle is the writer's signature mark and is used as a free-standing symbol in the body text of the June 26, 1970 letter (sources/Z32-highres.jpeg), so it may be a signature/null rather than a cipher symbol. Required by CLAUDE.md Phase 1."
+        }
+      },
+      "Z32": {
+        "squares_merged": {
+          "op": "merge",
+          "positions": [
+            24
+          ],
+          "into": "g_square_filled",
+          "justification": "Position 24 is a square filled except for a lighter triangle at upper left; it may be an incompletely filled solid square (same symbol as position 5). Its silhouette is close to position 5's (similarity in glyph_extract.json), but its ink is lighter and it has an unfilled region."
+        },
+        "crosshair_null": {
+          "op": "delete",
+          "positions": [
+            29
+          ],
+          "justification": "Same reason as Z13 crosshair_null: the crosshair-circle is used as signature and free-standing symbol in the same letter."
+        }
+      }
+    },
+    "not_adopted": {
+      "Z13": [
+        {
+          "reading": "positions 7 and 9 the same symbol, position 5 different",
+          "reason": "Silhouette similarity is highest for 7-9, but the internal strokes of 7 and 9 also look different; with one thresholded low-resolution source there is no image basis to single out this partition. Covered by circles_distinct."
+        },
+        {
+          "reading": "anchor glyph read as plain letter T",
+          "reason": "Proposed in the prior AI package without image-based justification; the glyph has a stem on a base with an upturned end, not a T."
+        },
+        {
+          "reading": "reverse reading order",
+          "reason": "Reading order is a method assumption, not a transcription reading; belongs in Phase 4 method families."
+        }
+      ],
+      "Z32": [
+        {
+          "reading": "positions 6 and 14 different symbols",
+          "reason": "Same shape by eye; their silhouette similarity is the highest of any pair in Z32 (glyph_extract.json)."
+        },
+        {
+          "reading": "ring under position 4 is part of the glyph (e.g. inverted !)",
+          "reason": "Ring colour is not consistent with the ink of any of the 32 glyphs (aux_marks in glyph_extract.json)."
+        },
+        {
+          "reading": "position 19 (circle with dot) same as O",
+          "reason": "The central dot is a separate, clearly inked component."
+        },
+        {
+          "reading": "position 2/32 (open triangle) same as 12 (filled triangle)",
+          "reason": "Position 12 is solidly filled and 2/32 are clean outlines; there is no partial fill or other image basis for confusing them."
+        }
+      ]
+    }
+  },
+  "result": {
+    "canonical_checks": {
+      "Z13": {
+        "canonical_ascii": "AENz0K0M0[NAM",
+        "published_ascii": "AENz0K0M0[NAM",
+        "canonical_matches_published_exactly": true,
+        "isomorph_pattern_matches_published": true,
+        "n_glyphs_measured": 13,
+        "length": 13
+      },
+      "Z32": {
+        "canonical_ascii": "C9J|#Ok[AMf8?ORTGX6FDVj%HCELzPW9",
+        "published_ascii": "C9J|#Ok[AMf8?ORTGX6FDVj%HCELzPW9",
+        "canonical_matches_published_exactly": true,
+        "isomorph_pattern_matches_published": true,
+        "n_glyphs_measured": 32,
+        "length": 32
+      }
+    },
+    "variants": {
+      "Z13": [
+        {
+          "variant_id": "Z13.canonical",
+          "length": 13,
+          "distinct": 8,
+          "profile": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "variant_id": "Z13.circles_distinct",
+          "length": 13,
+          "distinct": 10,
+          "profile": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "variant_id": "Z13.crosshair_null",
+          "length": 12,
+          "distinct": 7,
+          "profile": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "variant_id": "Z13.circles_distinct+crosshair_null",
+          "length": 12,
+          "distinct": 9,
+          "profile": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "Z32": [
+        {
+          "variant_id": "Z32.canonical",
+          "length": 32,
+          "distinct": 29,
+          "profile": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "variant_id": "Z32.crosshair_null",
+          "length": 31,
+          "distinct": 28,
+          "profile": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "variant_id": "Z32.squares_merged",
+          "length": 32,
+          "distinct": 28,
+          "profile": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "variant_id": "Z32.crosshair_null+squares_merged",
+          "length": 31,
+          "distinct": 27,
+          "profile": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "n_glyph_ids": 35,
+    "transcription_file_sha256": {
+      "Z13.json": "9e4158b0fc1a6337f480a4bddebb290b1393351891735795b3bc4db7055a6de4",
+      "Z32.json": "98cffc54fa25e77acea752dda9e86342fb61322d106631ab333121adc325e550",
+      "Z340.json": "2ed08fbfe5508eb94561ea143b0a9294f46775d6e7f9b7559ae134d820e0719c",
+      "Z408.json": "6241c3fa312a78e10e18ca66480c864747acb42221c466e3561c53a04ec64948",
+      "symbols.json": "cfcafd6a1fba1142185bddc0a76d03885771fc61173cc655772bc6192412efbb"
+    }
+  }
+}

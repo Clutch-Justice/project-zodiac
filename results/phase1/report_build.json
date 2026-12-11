@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "experiment": "phase1_report",
+    "config_file": "configs/phase1/report.yaml",
+    "config_hash": "659421ee258fefd17b808c2fae794b698e1c66632ba4b09aab7f8b74e2113f00",
+    "seed": 0,
+    "git": {
+      "commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+      "dirty": false
+    },
+    "start_utc": "2026-12-11T01:09:47+00:00",
+    "budget_seconds": 60.0,
+    "end_utc": "2026-12-11T01:09:47+00:00",
+    "wall_clock_seconds": 0.042,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase1_report",
+    "output": "phase1/report_build.json",
+    "budget_seconds": 60,
+    "inputs": {
+      "glyph_extract": "results/phase1/glyph_extract.json",
+      "control_verify": "results/phase1/control_verify.json",
+      "build": "results/phase1/build_transcriptions.json",
+      "sources_manifest": "results/phase1/sources_manifest.json"
+    },
+    "report_path": "reports/phase1_evidence_transcriptions.md"
+  },
+  "result": {
+    "report_path": "reports/phase1_evidence_transcriptions.md",
+    "report_sha256": "29c65e34c6a3e4de817ed63a49c4fe3f845caae43d6d611d64f501572faab64a",
+    "input_sha256": {
+      "glyph_extract": "178a8beaae9050058ad81de9140a18b643b196c47a1e00196555485aaf2434ca",
+      "control_verify": "db070c2fc4c403f61a8d5f9f86b0da745a30f998aa6d83ff444b784ea532a185",
+      "build": "41422c38f8aa55f870e152192df0d16eb0b23cb51dae7bb831ab78c83d15910b",
+      "sources_manifest": "ab518322131dc207ddd9ba0326c0738c76d52c26d6f1375572d6e384f256b73d"
+    }
+  }
+}

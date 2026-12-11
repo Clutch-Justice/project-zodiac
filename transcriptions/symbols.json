@@ -1,0 +1,2190 @@
+{
+  "provenance": {
+    "built_by": "experiments/phase1_build_transcriptions.py",
+    "config": "configs/phase1/symbols.yaml",
+    "config_hash": "79e08c33db814fae655802f4f56f9d51db7dc33f57cb5014101eb2ca0e334e12",
+    "git_commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+    "built_utc": "2026-12-11T01:09:47+00:00",
+    "glyph_extract_result": "results/phase1/glyph_extract.json"
+  },
+  "label_note": "Descriptions (shape, orientation, fill, internal, ambiguity, other_correspondence) are visual examination by the examiner; numbers are computed.",
+  "glyphs": {
+    "g_A": {
+      "ascii": "A",
+      "shape": "Latin capital A",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_A",
+      "canonical_positions_1based": {
+        "Z13": [
+          1,
+          12
+        ],
+        "Z32": [
+          9
+        ]
+      },
+      "frequency": {
+        "Z13": 2,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 1,
+            "bbox_in_source": [
+              15,
+              168,
+              37,
+              189
+            ],
+            "bbox_w": 22,
+            "bbox_h": 21,
+            "ink_fraction_of_bbox": 0.29004329004329005,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              61
+            ],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          },
+          {
+            "position": 12,
+            "bbox_in_source": [
+              406,
+              175,
+              424,
+              192
+            ],
+            "bbox_w": 18,
+            "bbox_h": 17,
+            "ink_fraction_of_bbox": 0.39215686274509803,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              43
+            ],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": [
+          {
+            "position": 9,
+            "bbox_in_source": [
+              2455,
+              5377,
+              2553,
+              5491
+            ],
+            "bbox_w": 98,
+            "bbox_h": 114,
+            "ink_fraction_of_bbox": 0.48800572860723235,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              360
+            ],
+            "mean_ink_luminance": 122.94534115920763,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                96.02458649977649,
+                97.72597228430935,
+                124.18015198927135
+              ],
+              "blue_minus_red": 28.15556548949486,
+              "luminance": 105.97690359111905
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 8,
+        "Z340": 2
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_E": {
+      "ascii": "E",
+      "shape": "Latin capital E",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_E",
+      "canonical_positions_1based": {
+        "Z13": [
+          2
+        ],
+        "Z32": [
+          27
+        ]
+      },
+      "frequency": {
+        "Z13": 1,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 2,
+            "bbox_in_source": [
+              57,
+              171,
+              73,
+              191
+            ],
+            "bbox_w": 16,
+            "bbox_h": 20,
+            "ink_fraction_of_bbox": 0.409375,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": [
+          {
+            "position": 27,
+            "bbox_in_source": [
+              2650,
+              5580,
+              2719,
+              5665
+            ],
+            "bbox_w": 69,
+            "bbox_h": 85,
+            "ink_fraction_of_bbox": 0.7800511508951407,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 117.43628415300546,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                86.96898575020955,
+                88.72338642078793,
+                116.86085498742665
+              ],
+              "blue_minus_red": 29.891869237217094,
+              "luminance": 97.51774238614138
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 9,
+        "Z340": 3
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_N": {
+      "ascii": "N",
+      "shape": "Latin capital N",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_N",
+      "canonical_positions_1based": {
+        "Z13": [
+          3,
+          11
+        ],
+        "Z32": []
+      },
+      "frequency": {
+        "Z13": 2,
+        "Z32": 0
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 3,
+            "bbox_in_source": [
+              95,
+              172,
+              114,
+              191
+            ],
+            "bbox_w": 19,
+            "bbox_h": 19,
+            "ink_fraction_of_bbox": 0.3850415512465374,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          },
+          {
+            "position": 11,
+            "bbox_in_source": [
+              376,
+              176,
+              391,
+              191
+            ],
+            "bbox_w": 15,
+            "bbox_h": 15,
+            "ink_fraction_of_bbox": 0.5333333333333333,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": []
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 6,
+        "Z340": 5
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_K": {
+      "ascii": "K",
+      "shape": "Latin capital K",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_K",
+      "canonical_positions_1based": {
+        "Z13": [
+          6
+        ],
+        "Z32": []
+      },
+      "frequency": {
+        "Z13": 1,
+        "Z32": 0
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 6,
+            "bbox_in_source": [
+              199,
+              173,
+              217,
+              191
+            ],
+            "bbox_w": 18,
+            "bbox_h": 18,
+            "ink_fraction_of_bbox": 0.3888888888888889,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": []
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 5,
+        "Z340": 7
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_M": {
+      "ascii": "M",
+      "shape": "Latin capital M",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_M",
+      "canonical_positions_1based": {
+        "Z13": [
+          8,
+          13
+        ],
+        "Z32": [
+          10
+        ]
+      },
+      "frequency": {
+        "Z13": 2,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 8,
+            "bbox_in_source": [
+              269,
+              175,
+              288,
+              193
+            ],
+            "bbox_w": 19,
+            "bbox_h": 18,
+            "ink_fraction_of_bbox": 0.4298245614035088,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          },
+          {
+            "position": 13,
+            "bbox_in_source": [
+              443,
+              175,
+              464,
+              193
+            ],
+            "bbox_w": 21,
+            "bbox_h": 18,
+            "ink_fraction_of_bbox": 0.373015873015873,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": [
+          {
+            "position": 10,
+            "bbox_in_source": [
+              2633,
+              5388,
+              2740,
+              5490
+            ],
+            "bbox_w": 107,
+            "bbox_h": 102,
+            "ink_fraction_of_bbox": 0.5821880153930731,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 119.6009337949848,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                92.36856368563686,
+                94.00767841011744,
+                121.26738934056007
+              ],
+              "blue_minus_red": 28.898825654923215,
+              "luminance": 102.54787714543812
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 8,
+        "Z340": 7
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_crosshair_circle": {
+      "ascii": "z",
+      "shape": "circle crossed by a vertical and a horizontal line that both extend beyond the circle",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "cross lines meet at centre",
+      "other_correspondence": "The same crosshair-circle form appears three more times in the June 26, 1970 letter outside the cipher: inline in the text, as the large signature, and after the final sentence (visible in sources/Z32-highres.jpeg). Not visible outside the cipher in the portion of the April 20, 1970 letter in sources/z13-highres.gif.",
+      "glyph_id": "g_crosshair_circle",
+      "canonical_positions_1based": {
+        "Z13": [
+          4
+        ],
+        "Z32": [
+          29
+        ]
+      },
+      "frequency": {
+        "Z13": 1,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 4,
+            "bbox_in_source": [
+              122,
+              166,
+              151,
+              192
+            ],
+            "bbox_w": 29,
+            "bbox_h": 26,
+            "ink_fraction_of_bbox": 0.27851458885941643,
+            "n_components": 1,
+            "n_holes": 3,
+            "hole_sizes": [
+              22,
+              19,
+              8
+            ],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": [
+          {
+            "position": 29,
+            "bbox_in_source": [
+              2948,
+              5555,
+              3106,
+              5692
+            ],
+            "bbox_w": 158,
+            "bbox_h": 137,
+            "ink_fraction_of_bbox": 0.3951769380024023,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 111.06764866339334,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                84.25039799863544,
+                85.60564020923357,
+                115.14055037525586
+              ],
+              "blue_minus_red": 30.89015237662042,
+              "luminance": 94.99886286104162
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 4,
+        "Z340": 9
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_circle_marked": {
+      "ascii": "0",
+      "shape": "circle (heavier stroke than letters) with internal strokes",
+      "orientation": "n/a",
+      "fill": "outline with internal marks",
+      "internal": "internal strokes divide the interior into about four openings; in z13-highres.gif the internal pattern looks different at each occurrence (X-like at position 5, slanted 8-like at 7, horizontal 8-like or face-like at 9). The source is thresholded and the glyphs are small, so these differences may be reproduction artefacts.",
+      "glyph_id": "g_circle_marked",
+      "canonical_positions_1based": {
+        "Z13": [
+          5,
+          7,
+          9
+        ],
+        "Z32": []
+      },
+      "frequency": {
+        "Z13": 3,
+        "Z32": 0
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 5,
+            "bbox_in_source": [
+              161,
+              172,
+              182,
+              191
+            ],
+            "bbox_w": 21,
+            "bbox_h": 19,
+            "ink_fraction_of_bbox": 0.5488721804511278,
+            "n_components": 1,
+            "n_holes": 4,
+            "hole_sizes": [
+              28,
+              26,
+              18,
+              18
+            ],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          },
+          {
+            "position": 7,
+            "bbox_in_source": [
+              232,
+              175,
+              251,
+              192
+            ],
+            "bbox_w": 19,
+            "bbox_h": 17,
+            "ink_fraction_of_bbox": 0.628482972136223,
+            "n_components": 1,
+            "n_holes": 4,
+            "hole_sizes": [
+              14,
+              12,
+              11,
+              10
+            ],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          },
+          {
+            "position": 9,
+            "bbox_in_source": [
+              305,
+              177,
+              324,
+              194
+            ],
+            "bbox_w": 19,
+            "bbox_h": 17,
+            "ink_fraction_of_bbox": 0.5975232198142415,
+            "n_components": 1,
+            "n_holes": 4,
+            "hole_sizes": [
+              15,
+              11,
+              10,
+              10
+            ],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": []
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 0,
+        "Z340": 0
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_anchor": {
+      "ascii": "[",
+      "shape": "vertical stroke on a horizontal base whose right end turns up (anchor-like, inverted-T family)",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "cross_cipher_note": "Z13 position 10 and Z32 position 8 share this general form; Z32 position 8 also has a small hook at the top-left of the stem. Whether they are the same symbol cannot be settled at Z13's resolution (ASSUMPTION in the canonical reading).",
+      "glyph_id": "g_anchor",
+      "canonical_positions_1based": {
+        "Z13": [
+          10
+        ],
+        "Z32": [
+          8
+        ]
+      },
+      "frequency": {
+        "Z13": 1,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [
+          {
+            "position": 10,
+            "bbox_in_source": [
+              337,
+              176,
+              357,
+              190
+            ],
+            "bbox_w": 20,
+            "bbox_h": 14,
+            "ink_fraction_of_bbox": 0.325,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 0.0,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "blue_minus_red": 0.0,
+              "luminance": 0.0
+            }
+          }
+        ],
+        "Z32": [
+          {
+            "position": 8,
+            "bbox_in_source": [
+              2282,
+              5410,
+              2374,
+              5487
+            ],
+            "bbox_w": 92,
+            "bbox_h": 77,
+            "ink_fraction_of_bbox": 0.4361942405420666,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 120.97583603020497,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                95.19203910614524,
+                96.63128491620111,
+                122.44413407821229
+              ],
+              "blue_minus_red": 27.25209497206704,
+              "luminance": 104.75581936685289
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 0,
+        "Z340": 0
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_C": {
+      "ascii": "C",
+      "shape": "Latin capital C",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_C",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          1,
+          26
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 2
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 1,
+            "bbox_in_source": [
+              1066,
+              5371,
+              1161,
+              5490
+            ],
+            "bbox_w": 95,
+            "bbox_h": 119,
+            "ink_fraction_of_bbox": 0.3923042901371075,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 123.96865839909809,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                101.95456550507278,
+                103.37626819585356,
+                126.47551830613145
+              ],
+              "blue_minus_red": 24.52095280105867,
+              "luminance": 110.60211733568593
+            }
+          },
+          {
+            "position": 26,
+            "bbox_in_source": [
+              2451,
+              5584,
+              2529,
+              5672
+            ],
+            "bbox_w": 78,
+            "bbox_h": 88,
+            "ink_fraction_of_bbox": 0.5572552447552448,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 125.29106753812637,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                100.38053740014524,
+                102.16848220769789,
+                127.4320987654321
+              ],
+              "blue_minus_red": 27.051561365286858,
+              "luminance": 109.99370612442507
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 0,
+        "Z340": 5
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_triangle_open": {
+      "ascii": "9",
+      "shape": "triangle, apex up",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_triangle_open",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          2,
+          32
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 2
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 2,
+            "bbox_in_source": [
+              1243,
+              5373,
+              1355,
+              5491
+            ],
+            "bbox_w": 112,
+            "bbox_h": 118,
+            "ink_fraction_of_bbox": 0.48849878934624696,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              1863
+            ],
+            "mean_ink_luminance": 121.0285006195787,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                94.12379540400296,
+                96.10600444773907,
+                123.84951816160118
+              ],
+              "blue_minus_red": 29.72572275759822,
+              "luminance": 104.69310600444774
+            }
+          },
+          {
+            "position": 32,
+            "bbox_in_source": [
+              3499,
+              5573,
+              3605,
+              5681
+            ],
+            "bbox_w": 106,
+            "bbox_h": 108,
+            "ink_fraction_of_bbox": 0.5125786163522013,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              1193
+            ],
+            "mean_ink_luminance": 118.05209043399226,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                92.29426860564585,
+                93.26946107784431,
+                118.39478186484175
+              ],
+              "blue_minus_red": 26.100513259195893,
+              "luminance": 101.31950384944398
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 14,
+        "Z340": 4
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_J": {
+      "ascii": "J",
+      "shape": "Latin capital J",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_J",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          3
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 3,
+            "bbox_in_source": [
+              1425,
+              5380,
+              1514,
+              5484
+            ],
+            "bbox_w": 89,
+            "bbox_h": 104,
+            "ink_fraction_of_bbox": 0.43528522039757994,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 124.34582609415074,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                99.09544235924933,
+                100.92975871313674,
+                126.60053619302948
+              ],
+              "blue_minus_red": 27.50509383378015,
+              "luminance": 108.87524575513852
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 6,
+        "Z340": 4
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_I": {
+      "ascii": "|",
+      "shape": "single vertical stroke",
+      "orientation": "vertical",
+      "fill": "stroke",
+      "internal": "none",
+      "ambiguity": "A small hollow ring sits just below this stroke. Its colour is not consistent with the cipher ink (see aux_marks in results/phase1/glyph_extract.json), so it is treated as a paper/photograph mark, not part of the glyph.",
+      "glyph_id": "g_I",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          4
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 4,
+            "bbox_in_source": [
+              1628,
+              5388,
+              1651,
+              5482
+            ],
+            "bbox_w": 23,
+            "bbox_h": 94,
+            "ink_fraction_of_bbox": 0.7913968547641073,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 129.6154295733489,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                104.08520179372198,
+                106.6457399103139,
+                129.19955156950672
+              ],
+              "blue_minus_red": 25.114349775784746,
+              "luminance": 113.3101644245142
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 0,
+        "Z340": 10
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_square_filled": {
+      "ascii": "#",
+      "shape": "square",
+      "orientation": "normal",
+      "fill": "solid",
+      "internal": "none",
+      "glyph_id": "g_square_filled",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          5
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 5,
+            "bbox_in_source": [
+              1768,
+              5382,
+              1872,
+              5486
+            ],
+            "bbox_w": 104,
+            "bbox_h": 104,
+            "ink_fraction_of_bbox": 0.8670488165680473,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 98.46726380891448,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                70.7319408181027,
+                70.91253263707571,
+                98.09573542210617
+              ],
+              "blue_minus_red": 27.363794604003473,
+              "luminance": 79.91340295909487
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 10,
+        "Z340": 5
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_O": {
+      "ascii": "O",
+      "shape": "Latin capital O / oval, slightly slanted",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_O",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          6,
+          14
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 2
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 6,
+            "bbox_in_source": [
+              1947,
+              5392,
+              2048,
+              5492
+            ],
+            "bbox_w": 101,
+            "bbox_h": 100,
+            "ink_fraction_of_bbox": 0.5018811881188119,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              2677
+            ],
+            "mean_ink_luminance": 125.69619254290787,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                100.19380226266601,
+                102.11411706837187,
+                127.94835218888342
+              ],
+              "blue_minus_red": 27.754549926217408,
+              "luminance": 110.08542383997377
+            }
+          },
+          {
+            "position": 14,
+            "bbox_in_source": [
+              3321,
+              5381,
+              3424,
+              5482
+            ],
+            "bbox_w": 103,
+            "bbox_h": 101,
+            "ink_fraction_of_bbox": 0.5204267999615495,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              2564
+            ],
+            "mean_ink_luminance": 121.66900628001477,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                98.7109338338808,
+                97.56780854059127,
+                120.91647114030971
+              ],
+              "blue_minus_red": 22.20553730642891,
+              "luminance": 105.7317378382606
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 7,
+        "Z340": 10
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_K_reversed": {
+      "ascii": "k",
+      "shape": "Latin capital K, mirror-reversed",
+      "orientation": "mirrored",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_K_reversed",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          7
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 7,
+            "bbox_in_source": [
+              2119,
+              5389,
+              2191,
+              5494
+            ],
+            "bbox_w": 72,
+            "bbox_h": 105,
+            "ink_fraction_of_bbox": 0.5667989417989417,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 120.64130688448074,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                91.4323258869908,
+                93.19119579500656,
+                121.26806833114323
+              ],
+              "blue_minus_red": 29.83574244415243,
+              "luminance": 101.96386333771353
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 9,
+        "Z340": 5
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_F_reversed": {
+      "ascii": "f",
+      "shape": "Latin capital F, mirror-reversed",
+      "orientation": "mirrored",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_F_reversed",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          11
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 11,
+            "bbox_in_source": [
+              2809,
+              5399,
+              2894,
+              5496
+            ],
+            "bbox_w": 85,
+            "bbox_h": 97,
+            "ink_fraction_of_bbox": 0.4949666464523954,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 120.48623703340685,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                94.0921686746988,
+                94.24216867469879,
+                118.8801204819277
+              ],
+              "blue_minus_red": 24.787951807228907,
+              "luminance": 102.40481927710843
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 3,
+        "Z340": 4
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_triangle_filled": {
+      "ascii": "8",
+      "shape": "triangle, apex up",
+      "orientation": "normal",
+      "fill": "solid",
+      "internal": "none",
+      "glyph_id": "g_triangle_filled",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          12
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 12,
+            "bbox_in_source": [
+              2974,
+              5382,
+              3088,
+              5480
+            ],
+            "bbox_w": 114,
+            "bbox_h": 98,
+            "ink_fraction_of_bbox": 0.6380236305048335,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 103.23265057987281,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                74.83807439824945,
+                75.33654266958425,
+                102.13304157549234
+              ],
+              "blue_minus_red": 27.294967177242896,
+              "luminance": 84.10255288110868
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 8,
+        "Z340": 4
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_omega": {
+      "ascii": "?",
+      "shape": "Greek capital omega",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_omega",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          13
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 13,
+            "bbox_in_source": [
+              3142,
+              5365,
+              3271,
+              5471
+            ],
+            "bbox_w": 129,
+            "bbox_h": 106,
+            "ink_fraction_of_bbox": 0.45721807810443177,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 122.28246960972488,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                98.28868940754039,
+                98.80179533213645,
+                123.82441651705565
+              ],
+              "blue_minus_red": 25.535727109515264,
+              "luminance": 106.97163375224416
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 0,
+        "Z340": 0
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_R": {
+      "ascii": "R",
+      "shape": "Latin capital R",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_R",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          15
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 15,
+            "bbox_in_source": [
+              3521,
+              5389,
+              3601,
+              5501
+            ],
+            "bbox_w": 80,
+            "bbox_h": 112,
+            "ink_fraction_of_bbox": 0.6125,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              769
+            ],
+            "mean_ink_luminance": 119.22060252672499,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                91.82349696635411,
+                91.08273579702151,
+                115.36293436293437
+              ],
+              "blue_minus_red": 23.539437396580254,
+              "luminance": 99.42305570877
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 12,
+        "Z340": 8
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_T": {
+      "ascii": "T",
+      "shape": "Latin capital T",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_T",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          16
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 16,
+            "bbox_in_source": [
+              3676,
+              5407,
+              3761,
+              5503
+            ],
+            "bbox_w": 85,
+            "bbox_h": 96,
+            "ink_fraction_of_bbox": 0.3832107843137255,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 122.60057563159577,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                100.63100303951367,
+                100.209726443769,
+                121.561094224924
+              ],
+              "blue_minus_red": 20.930091185410333,
+              "luminance": 107.46727456940224
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 7,
+        "Z340": 5
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_G": {
+      "ascii": "G",
+      "shape": "Latin capital G",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_G",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          17
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 17,
+            "bbox_in_source": [
+              3861,
+              5412,
+              3954,
+              5497
+            ],
+            "bbox_w": 93,
+            "bbox_h": 85,
+            "ink_fraction_of_bbox": 0.6234029095509172,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              700
+            ],
+            "mean_ink_luminance": 123.65036525974025,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                96.51659361302443,
+                96.84596117720726,
+                122.08766437069505
+              ],
+              "blue_minus_red": 25.571070757670626,
+              "luminance": 105.15007305364225
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 7,
+        "Z340": 6
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_X": {
+      "ascii": "X",
+      "shape": "Latin capital X",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_X",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          18
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 18,
+            "bbox_in_source": [
+              1062,
+              5565,
+              1162,
+              5669
+            ],
+            "bbox_w": 100,
+            "bbox_h": 104,
+            "ink_fraction_of_bbox": 0.4595192307692308,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 120.99079305293995,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                93.2412970910825,
+                95.57415355269433,
+                120.65188364329995
+              ],
+              "blue_minus_red": 27.410586552217453,
+              "luminance": 103.15577809569226
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 9,
+        "Z340": 2
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_circle_dot": {
+      "ascii": "6",
+      "shape": "circle with a central dot",
+      "orientation": "n/a",
+      "fill": "outline",
+      "internal": "separate central dot",
+      "glyph_id": "g_circle_dot",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          19
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 19,
+            "bbox_in_source": [
+              1243,
+              5569,
+              1350,
+              5669
+            ],
+            "bbox_w": 107,
+            "bbox_h": 100,
+            "ink_fraction_of_bbox": 0.5417757009345794,
+            "n_components": 2,
+            "n_holes": 1,
+            "hole_sizes": [
+              2561
+            ],
+            "mean_ink_luminance": 124.19510091426599,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                98.6883763003166,
+                100.5427408412483,
+                124.91316146540026
+              ],
+              "blue_minus_red": 26.22478516508366,
+              "luminance": 108.04809286898839
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 8,
+        "Z340": 3
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_F": {
+      "ascii": "F",
+      "shape": "Latin capital F",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_F",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          20
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 20,
+            "bbox_in_source": [
+              1449,
+              5564,
+              1532,
+              5664
+            ],
+            "bbox_w": 83,
+            "bbox_h": 100,
+            "ink_fraction_of_bbox": 0.5015662650602409,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 119.49779806229483,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                92.57822724568709,
+                94.22010707911957,
+                120.94289113622844
+              ],
+              "blue_minus_red": 28.36466389054135,
+              "luminance": 102.5804084870117
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 6,
+        "Z340": 10
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_D": {
+      "ascii": "D",
+      "shape": "Latin capital D",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_D",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          21
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 21,
+            "bbox_in_source": [
+              1614,
+              5562,
+              1706,
+              5656
+            ],
+            "bbox_w": 92,
+            "bbox_h": 94,
+            "ink_fraction_of_bbox": 0.5989824236817761,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              1685
+            ],
+            "mean_ink_luminance": 121.40585585585585,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                93.70925610448609,
+                94.1550255536627,
+                120.66212379329926
+              ],
+              "blue_minus_red": 26.95286768881317,
+              "luminance": 102.84213515048268
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 6,
+        "Z340": 4
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_V": {
+      "ascii": "V",
+      "shape": "Latin capital V",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_V",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          22
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 22,
+            "bbox_in_source": [
+              1762,
+              5565,
+              1864,
+              5661
+            ],
+            "bbox_w": 102,
+            "bbox_h": 96,
+            "ink_fraction_of_bbox": 0.39644607843137253,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 124.44916709599863,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                102.29331306990882,
+                103.01722391084093,
+                128.725937183384
+              ],
+              "blue_minus_red": 26.43262411347517,
+              "luminance": 111.34549138804458
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 9,
+        "Z340": 6
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_t_curl": {
+      "ascii": "j",
+      "shape": "short vertical stroke with a cross-bar at the top and a curl to the right at the bottom (t-like)",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_t_curl",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          23
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 23,
+            "bbox_in_source": [
+              1952,
+              5566,
+              2029,
+              5651
+            ],
+            "bbox_w": 77,
+            "bbox_h": 85,
+            "ink_fraction_of_bbox": 0.5501909854851031,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 118.27196149217811,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                90.04984894259819,
+                91.54909365558912,
+                118.90861027190333
+              ],
+              "blue_minus_red": 28.85876132930514,
+              "luminance": 100.16918429003022
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 1,
+        "Z340": 2
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_square_part_filled": {
+      "ascii": "%",
+      "shape": "square",
+      "orientation": "normal",
+      "fill": "filled except for a lighter triangular area at upper left",
+      "internal": "unfilled triangle, upper-left",
+      "ambiguity": "Could be a deliberate half-filled variant (distinct symbol) or an incompletely filled solid square (same symbol as g_square_filled).",
+      "glyph_id": "g_square_part_filled",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          24
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 24,
+            "bbox_in_source": [
+              2107,
+              5565,
+              2214,
+              5662
+            ],
+            "bbox_w": 107,
+            "bbox_h": 97,
+            "ink_fraction_of_bbox": 0.8026784854032181,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              405
+            ],
+            "mean_ink_luminance": 109.13267714960188,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                75.62241462241462,
+                77.21933621933621,
+                106.07888407888407
+              ],
+              "blue_minus_red": 30.45646945646945,
+              "luminance": 86.3068783068783
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 11,
+        "Z340": 2
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_H": {
+      "ascii": "H",
+      "shape": "Latin capital H",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_H",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          25
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 25,
+            "bbox_in_source": [
+              2284,
+              5577,
+              2383,
+              5669
+            ],
+            "bbox_w": 99,
+            "bbox_h": 92,
+            "ink_fraction_of_bbox": 0.5349143610013175,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 119.02914614121511,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                89.73519913885899,
+                90.92303552206674,
+                118.28525296017223
+              ],
+              "blue_minus_red": 28.55005382131324,
+              "luminance": 99.64782920703266
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 8,
+        "Z340": 4
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_L": {
+      "ascii": "L",
+      "shape": "Latin capital L",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_L",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          28
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 28,
+            "bbox_in_source": [
+              2819,
+              5578,
+              2886,
+              5680
+            ],
+            "bbox_w": 67,
+            "bbox_h": 102,
+            "ink_fraction_of_bbox": 0.43137254901960786,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 124.85515603799186,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                102.72463768115942,
+                103.22826086956522,
+                125.91231884057972
+              ],
+              "blue_minus_red": 23.187681159420293,
+              "luminance": 110.62173913043478
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 8,
+        "Z340": 6
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_P": {
+      "ascii": "P",
+      "shape": "Latin capital P",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_P",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          30
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 30,
+            "bbox_in_source": [
+              3173,
+              5572,
+              3255,
+              5672
+            ],
+            "bbox_w": 82,
+            "bbox_h": 100,
+            "ink_fraction_of_bbox": 0.5709756097560975,
+            "n_components": 1,
+            "n_holes": 1,
+            "hole_sizes": [
+              398
+            ],
+            "mean_ink_luminance": 115.79289477431298,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                88.72135102533173,
+                89.25211097708082,
+                113.74125452352231
+              ],
+              "blue_minus_red": 25.019903498190587,
+              "luminance": 97.23823884197829
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 11,
+        "Z340": 3
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_W": {
+      "ascii": "W",
+      "shape": "Latin capital W",
+      "orientation": "normal",
+      "fill": "outline",
+      "internal": "none",
+      "glyph_id": "g_W",
+      "canonical_positions_1based": {
+        "Z13": [],
+        "Z32": [
+          31
+        ]
+      },
+      "frequency": {
+        "Z13": 0,
+        "Z32": 1
+      },
+      "measurements": {
+        "Z13": [],
+        "Z32": [
+          {
+            "position": 31,
+            "bbox_in_source": [
+              3318,
+              5584,
+              3451,
+              5680
+            ],
+            "bbox_w": 133,
+            "bbox_h": 96,
+            "ink_fraction_of_bbox": 0.4454104010025063,
+            "n_components": 1,
+            "n_holes": 0,
+            "hole_sizes": [],
+            "mean_ink_luminance": 114.65564738292012,
+            "ink_colour": {
+              "mean_rgb_darkest20": [
+                89.3901397515528,
+                89.20419254658385,
+                114.7014751552795
+              ],
+              "blue_minus_red": 25.3113354037267,
+              "luminance": 97.76526915113871
+            }
+          }
+        ]
+      },
+      "ascii_code_count_in_controls": {
+        "Z408": 9,
+        "Z340": 6
+      },
+      "ascii_code_count_note": "Counts of the same ASCII code in the published AZdecrypt Z408/Z340 transcriptions. Same code is the transcriber's convention, NOT a verified same glyph shape (ASSUMPTION; glyph-image check pending, Phase 1 task P1-T04)."
+    },
+    "g_circle_marked_p5": {
+      "glyph_id": "g_circle_marked_p5",
+      "variant_only": "Z13.circles_distinct",
+      "split_from": "g_circle_marked",
+      "canonical_positions_1based": {
+        "Z13": [
+          5
+        ]
+      },
+      "ascii": null,
+      "measurements": {
+        "Z13": [
+          {
+            "position": 5,
+            "bbox_w": 21,
+            "bbox_h": 19,
+            "ink_fraction_of_bbox": 0.5488721804511278,
+            "n_holes": 4,
+            "hole_sizes": [
+              28,
+              26,
+              18,
+              18
+            ]
+          }
+        ]
+      }
+    },
+    "g_circle_marked_p7": {
+      "glyph_id": "g_circle_marked_p7",
+      "variant_only": "Z13.circles_distinct",
+      "split_from": "g_circle_marked",
+      "canonical_positions_1based": {
+        "Z13": [
+          7
+        ]
+      },
+      "ascii": null,
+      "measurements": {
+        "Z13": [
+          {
+            "position": 7,
+            "bbox_w": 19,
+            "bbox_h": 17,
+            "ink_fraction_of_bbox": 0.628482972136223,
+            "n_holes": 4,
+            "hole_sizes": [
+              14,
+              12,
+              11,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    "g_circle_marked_p9": {
+      "glyph_id": "g_circle_marked_p9",
+      "variant_only": "Z13.circles_distinct",
+      "split_from": "g_circle_marked",
+      "canonical_positions_1based": {
+        "Z13": [
+          9
+        ]
+      },
+      "ascii": null,
+      "measurements": {
+        "Z13": [
+          {
+            "position": 9,
+            "bbox_w": 19,
+            "bbox_h": 17,
+            "ink_fraction_of_bbox": 0.5975232198142415,
+            "n_holes": 4,
+            "hole_sizes": [
+              15,
+              11,
+              10,
+              10
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

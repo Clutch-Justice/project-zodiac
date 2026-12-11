@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 0 complete; awaiting principal investigator review. Phase 1 not started.
-**Last updated:** 2026-12-10
+**Current phase:** Phase 1 complete; awaiting principal investigator review. Phase 2 not started.
+**Last updated:** 2026-12-10 (Phase 1 finished 2026-12-11 UTC)
 **Preregistration:** not yet written (Phase 4).
 
 ## Phase 0: done
@@ -23,13 +23,24 @@
 - Transcriptions in Phase 0 are the prior AI's, checked only against low-resolution redraws. Not adopted.
 - Source images in `sources/` are untracked in git pending a rights decision by the PI.
 
+## Phase 1: done (report: `reports/phase1_evidence_transcriptions.md`)
+- `sources/SOURCES.md` generated from `configs/phase1/sources_manifest.yaml` (hashes computed). Published Z408/Z340/Z13/Z32 machine-readable files and the arXiv paper retrieved by a background agent under suspect-blind instructions; the agent's reported hashes were re-checked. Files without redistribution rights (arXiv PDF, unlicensed key-visualizer repo) are git-ignored; GPL-3.0 AZdecrypt files are committed with a notice.
+- Glyphs segmented and measured (`results/phase1/glyph_extract.json`, crops in `results/phase1/glyphs/`). Symbol database: `transcriptions/symbols.json`.
+- **Variants FROZEN:** `transcriptions/Z13.json` and `transcriptions/Z32.json`, 4 variants each (canonical; circles_distinct / squares_merged; crosshair_null; both). File hashes in `results/phase1/build_transcriptions.json`. Any new variant needs a logged justification and counts as a new trial family.
+- Canonical Z13/Z32 readings match the published AZdecrypt transcriptions exactly (non-blind check; see report section 6).
+- Control ciphers: `transcriptions/Z408.json`, `transcriptions/Z340.json`. Z340 verified; Z408 has two unresolved source disagreements kept as variants.
+- No searches against Z13/Z32; trial ledger unchanged (denominator still 13). No new hypotheses. Source gaps G-001 and G-003 updated, G-006 added.
+- Harness fix: numpy scalar types (including bool) now serialise in result JSON. Pillow 13.0.0 added (14-day pin rule).
+
+### Phase 1 task list (final status)
+- P1-T01 Verify Z408/Z340 against named publications: **done** for Z340; Z408 has two documented disagreements (G-006).
+- P1-T02 SOURCES.md and symbol database: **done**.
+- P1-T03 Z13/Z32 variants with image-based justifications, frozen: **done**.
+- P1-T04 Check that shared ASCII codes across ciphers are the same drawn glyph: **not done, carried to Phase 2** (needs glyph images, G-006).
+
 ## Next
-- Phase 1 (evidence and transcriptions), when the PI approves. Needs better source images (G-001, G-002).
+- Phase 2 (positive controls on Z408/Z340), when the PI approves. First tasks: P2-T00 resolve or carry the Z408 position-106 reading using a Z408 image (G-006); P1-T04 glyph-shape check.
+- A better Z13 source (G-001) would strengthen the circled-glyph variants; adding it later does not change the frozen variants unless a new variant is justified and logged.
 
-## Phase 1 task list (queued, not started)
-- **P1-T01 Verify Z408 and Z340 ciphertexts and keys against named publications (source gap G-003).** Retrieve the Oranchak, Blake and Van Eycke paper (arXiv:2403.17350, 2024) and David Oranchak's published Z408/Z340 transcriptions; record URL, retrieval date and sha256 in `sources/SOURCES.md`. Build our own machine-readable Z408/Z340 transcriptions and keys from those sources, then diff them glyph by glyph against the prior AI package's versions and log every difference. Phase 2 may not use any key that has not passed this check.
-- P1-T02 Build `sources/SOURCES.md` and the symbol database (CLAUDE.md, Phase 1).
-- P1-T03 Produce Z13 and Z32 transcription variants with image-based justifications; freeze at end of Phase 1.
-
-## Reproduce Phase 0
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder).
+## Reproduce
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`).

@@ -1,0 +1,310 @@
+{
+  "cipher": "Z13",
+  "status": "FROZEN at end of Phase 1",
+  "source_image": "sources/z13-highres.gif",
+  "source_sha256": "13996b1f1f4c1e0a02c97795458749361e76e08578741c105c1298a2d70ec115",
+  "provenance": {
+    "built_by": "experiments/phase1_build_transcriptions.py",
+    "config": "configs/phase1/symbols.yaml",
+    "config_hash": "79e08c33db814fae655802f4f56f9d51db7dc33f57cb5014101eb2ca0e334e12",
+    "git_commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+    "built_utc": "2026-12-11T01:09:47+00:00",
+    "glyph_extract_result": "results/phase1/glyph_extract.json"
+  },
+  "published_comparison": {
+    "canonical_ascii": "AENz0K0M0[NAM",
+    "published_ascii": "AENz0K0M0[NAM",
+    "canonical_matches_published_exactly": true,
+    "isomorph_pattern_matches_published": true,
+    "n_glyphs_measured": 13,
+    "length": 13
+  },
+  "variants": [
+    {
+      "variant_id": "Z13.canonical",
+      "disputes_applied": [],
+      "justification": [
+        "Reading of each glyph as drawn; matches published AZdecrypt transcription (AZdecrypt cipher files (J. Van Eycke), GitHub doranchak/azdecrypt, commit 3f3e1f18195bb471eae548c69a2a7cc1fe4d2223, retrieved 2026-12-11) and the visual examination in configs/phase1/symbols.yaml."
+      ],
+      "glyph_ids": [
+        "g_A",
+        "g_E",
+        "g_N",
+        "g_crosshair_circle",
+        "g_circle_marked",
+        "g_K",
+        "g_circle_marked",
+        "g_M",
+        "g_circle_marked",
+        "g_anchor",
+        "g_N",
+        "g_A",
+        "g_M"
+      ],
+      "source_positions_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ascii": "AENz0K0M0[NAM",
+      "length": 13,
+      "distinct": 8,
+      "profile": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "equality_classes_1based": [
+        [
+          1,
+          12
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          5,
+          7,
+          9
+        ],
+        [
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "variant_id": "Z13.circles_distinct",
+      "disputes_applied": [
+        "circles_distinct"
+      ],
+      "justification": [
+        "In sources/z13-highres.gif the internal strokes of the three circled glyphs look different (X-like, slanted 8-like, horizontal 8-like). Measured hole sizes and ink fractions also differ between position 5 and positions 7/9 (results/phase1/glyph_extract.json). Required by CLAUDE.md Phase 1. Limitation: the only usable source is thresholded and low-resolution."
+      ],
+      "glyph_ids": [
+        "g_A",
+        "g_E",
+        "g_N",
+        "g_crosshair_circle",
+        "g_circle_marked_p5",
+        "g_K",
+        "g_circle_marked_p7",
+        "g_M",
+        "g_circle_marked_p9",
+        "g_anchor",
+        "g_N",
+        "g_A",
+        "g_M"
+      ],
+      "source_positions_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ascii": null,
+      "length": 13,
+      "distinct": 10,
+      "profile": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "equality_classes_1based": [
+        [
+          1,
+          12
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "variant_id": "Z13.crosshair_null",
+      "disputes_applied": [
+        "crosshair_null"
+      ],
+      "justification": [
+        "The crosshair-circle is the writer's signature mark and is used as a free-standing symbol in the body text of the June 26, 1970 letter (sources/Z32-highres.jpeg), so it may be a signature/null rather than a cipher symbol. Required by CLAUDE.md Phase 1."
+      ],
+      "glyph_ids": [
+        "g_A",
+        "g_E",
+        "g_N",
+        "g_circle_marked",
+        "g_K",
+        "g_circle_marked",
+        "g_M",
+        "g_circle_marked",
+        "g_anchor",
+        "g_N",
+        "g_A",
+        "g_M"
+      ],
+      "source_positions_1based": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ascii": "AEN0K0M0[NAM",
+      "length": 12,
+      "distinct": 7,
+      "profile": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "equality_classes_1based": [
+        [
+          1,
+          11
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          6,
+          8
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "variant_id": "Z13.circles_distinct+crosshair_null",
+      "disputes_applied": [
+        "circles_distinct",
+        "crosshair_null"
+      ],
+      "justification": [
+        "In sources/z13-highres.gif the internal strokes of the three circled glyphs look different (X-like, slanted 8-like, horizontal 8-like). Measured hole sizes and ink fractions also differ between position 5 and positions 7/9 (results/phase1/glyph_extract.json). Required by CLAUDE.md Phase 1. Limitation: the only usable source is thresholded and low-resolution.",
+        "The crosshair-circle is the writer's signature mark and is used as a free-standing symbol in the body text of the June 26, 1970 letter (sources/Z32-highres.jpeg), so it may be a signature/null rather than a cipher symbol. Required by CLAUDE.md Phase 1."
+      ],
+      "glyph_ids": [
+        "g_A",
+        "g_E",
+        "g_N",
+        "g_circle_marked_p5",
+        "g_K",
+        "g_circle_marked_p7",
+        "g_M",
+        "g_circle_marked_p9",
+        "g_anchor",
+        "g_N",
+        "g_A",
+        "g_M"
+      ],
+      "source_positions_1based": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ascii": null,
+      "length": 12,
+      "distinct": 9,
+      "profile": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "equality_classes_1based": [
+        [
+          1,
+          11
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    }
+  ],
+  "not_adopted": [
+    {
+      "reading": "positions 7 and 9 the same symbol, position 5 different",
+      "reason": "Silhouette similarity is highest for 7-9, but the internal strokes of 7 and 9 also look different; with one thresholded low-resolution source there is no image basis to single out this partition. Covered by circles_distinct."
+    },
+    {
+      "reading": "anchor glyph read as plain letter T",
+      "reason": "Proposed in the prior AI package without image-based justification; the glyph has a stem on a base with an upturned end, not a T."
+    },
+    {
+      "reading": "reverse reading order",
+      "reason": "Reading order is a method assumption, not a transcription reading; belongs in Phase 4 method families."
+    }
+  ]
+}
