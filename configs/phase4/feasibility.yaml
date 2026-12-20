@@ -1,0 +1,17 @@
+experiment: phase4_feasibility
+output: phase4/feasibility.json
+budget_seconds: 600
+# Phase 4 design checks. CONTROLS ONLY: no Z13 or Z32 symbol sequence is solved or scored here.
+# Uses only (N, S) pairs from the frozen variants, the held-out Brown split and random sequences.
+brown_zip: corpora/brown_raw/brown.zip
+lm_model: corpora/models/brown_order5.npz
+corpus_result: results/phase2/corpus_lm.json
+targets_NS: [[13, 8], [13, 10], [12, 7], [12, 9], [32, 29], [31, 28], [32, 28], [31, 27]]
+acceptance_draws: 20000
+homophonic_K_range: [26, 100]
+timing_solves: 20
+timing_restarts: 3
+timing_sweeps: 40
+tau_start_per_letter: 0.05
+tau_end_per_letter: 0.0025
+periodic_periods: [2, 3]
