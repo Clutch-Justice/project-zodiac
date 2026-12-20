@@ -14,3 +14,6 @@ options:
     base: {sweeps: 100, tau_start_per_letter: 0.5, tau_end_per_letter: 0.0025, implementation: batched}
     Z13: {restarts: 100}
     Z32: {restarts: 100}
+scoring_override:   # the float32-rounded model that runners can rebuild exactly (see configs/ci/prepare_inputs.yaml)
+  model_file: corpora/models/brown_order5_f32.npz
+  model_sha256: 64395308eff606c2917a9c6d73eb206761e768efb0c0f4734e2b35400ade5ff3

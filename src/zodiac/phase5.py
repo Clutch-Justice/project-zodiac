@@ -63,7 +63,10 @@ def load_prereg(apply_amendments: bool = True) -> Dict:
 
 
 def verify_model(pr: Dict) -> str:
-    want = json.loads((ROOT / pr["scoring"]["model_sha256_from"]).read_text())["result"]["model_sha256"]
+    """Check the scoring model file against its recorded sha256: `scoring.model_sha256` if set (amendment 1),
+    else the Phase 2 value in `scoring.model_sha256_from`."""
+    want = pr["scoring"].get("model_sha256") or json.loads(
+        (ROOT / pr["scoring"]["model_sha256_from"]).read_text())["result"]["model_sha256"]
     got = sha256_file(ROOT / pr["scoring"]["model_file"])
     if got != want:
         raise RuntimeError(f"language model hash {got} != {want}")

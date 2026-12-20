@@ -9,3 +9,8 @@ order: 5
 keyviz_origin: "https://raw.githubusercontent.com/doranchak/zodiac-cipher-key-visualizer/ba32d6f9be937fdb06ca26bedd38661ab012c634/{path}"
 keyviz_files: [z408.txt, z340.txt]
 fingerprint_samples_per_table: 2000
+# Amendment 1: float64 builds differ in the last bit between macOS arm64 and Linux x86-64 (results/ci/, runner
+# run 50651778228); the float32-rounded model is the scoring model and must match exactly.
+require_exact_phase2_model: false
+model_v2_file: corpora/models/brown_order5_f32.npz
+model_v2_sha256: 64395308eff606c2917a9c6d73eb206761e768efb0c0f4734e2b35400ade5ff3

@@ -39,7 +39,8 @@ def work(t):
 def main() -> None:
     args = parse_args()
     cfg = load_config(args.config)
-    pr = P.load_prereg()
+    pr = P.load_prereg(apply_amendments=False)
+    pr["scoring"] = {**pr["scoring"], **cfg["scoring_override"]}  # timing only; the model's last bits do not matter
     with Run("phase5_benchmark", args, cfg) as run:
         P.verify_model(pr)
         ctx = P.control_context(pr)

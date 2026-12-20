@@ -80,8 +80,18 @@ def main() -> None:
         run.result["model_sha256"] = got
         run.result["model_fingerprint"] = fingerprint(path, cfg["fingerprint_samples_per_table"])
         run.result["model_matches_phase2"] = got == want
-        if got != want:
+        # Amendment 1: the scoring model is the Phase 2 model rounded to float32 precision, which is
+        # byte-identical across platforms. Its sha256 is the hard check; the float64 build may differ in
+        # the last bit between platforms and is only recorded.
+        v2 = ROOT / cfg["model_v2_file"]
+        NgramLM.load(path).rounded_float32().save(v2)
+        got2 = sha256_file(v2)
+        run.result["model_v2_sha256"] = got2
+        run.result["model_v2_matches_amendment"] = got2 == cfg["model_v2_sha256"]
+        if cfg.get("require_exact_phase2_model") and got != want:
             raise RuntimeError(f"rebuilt model sha256 {got} != Phase 2 {want}; runs must not proceed")
+        if cfg["model_v2_sha256"] and got2 != cfg["model_v2_sha256"]:
+            raise RuntimeError(f"float32-rounded model sha256 {got2} != amendment value {cfg['model_v2_sha256']}")
 
 
 if __name__ == "__main__":

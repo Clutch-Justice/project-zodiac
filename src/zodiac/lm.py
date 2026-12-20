@@ -109,6 +109,14 @@ class NgramLM:
     def save(self, path: Path) -> None:
         np.savez_compressed(path, order=self.order, **{f"t{k}": t for k, t in enumerate(self.tables)})
 
+    def rounded_float32(self) -> "NgramLM":
+        """Copy whose tables are rounded to float32 precision (stored as float64). Builds on different
+        platforms can differ in the last bit of float64 log10 values; rounding makes them identical
+        (amendment 1, Phase 5)."""
+        m = NgramLM(self.order)
+        m.tables = [t.astype(np.float32).astype(np.float64) for t in self.tables]
+        return m
+
     @classmethod
     def load(cls, path: Path) -> "NgramLM":
         z = np.load(path)
