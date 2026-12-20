@@ -19,6 +19,24 @@ from zodiac.lm import NgramLM, brown_letters  # noqa: E402
 from zodiac.runmeta import ROOT, Run, load_config, parse_args, sha256_file  # noqa: E402
 
 
+def fingerprint(path: Path, sample_per_table: int) -> dict:
+    """Content fingerprint of a model: exact and float32-rounded table hashes, plus fixed-index samples
+    (same indices on every machine) so two builds can be compared without shipping the model."""
+    import hashlib
+
+    import numpy as np
+
+    m = NgramLM.load(path)
+    exact, f32, samples = hashlib.sha256(), hashlib.sha256(), {}
+    for k, t in enumerate(m.tables):
+        a = np.ascontiguousarray(t, dtype="<f8")
+        exact.update(a.tobytes())
+        f32.update(a.astype("<f4").tobytes())
+        idx = np.random.default_rng(k).integers(0, len(a), sample_per_table)
+        samples[f"t{k}"] = {"indices": idx.tolist(), "values": [float(x) for x in a[idx]]}
+    return {"tables_sha256": exact.hexdigest(), "tables_float32_sha256": f32.hexdigest(), "samples": samples}
+
+
 def fetch(url: str, dest: Path, want: str) -> str:
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -60,6 +78,7 @@ def main() -> None:
             run.result["model"] = "present"
         got = sha256_file(path)
         run.result["model_sha256"] = got
+        run.result["model_fingerprint"] = fingerprint(path, cfg["fingerprint_samples_per_table"])
         run.result["model_matches_phase2"] = got == want
         if got != want:
             raise RuntimeError(f"rebuilt model sha256 {got} != Phase 2 {want}; runs must not proceed")

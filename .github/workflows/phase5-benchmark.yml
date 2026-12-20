@@ -22,16 +22,18 @@ jobs:
       - run: python -m pytest -q tests
       - run: python experiments/phase5_benchmark.py --seed 2026122160 --config configs/phase5/benchmark.yaml
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: benchmark
           path: |
             results/phase5/benchmark_actions.json
             results/ci/prepare_inputs.json
-      - name: Push results branch
+      - name: Push results branch (also on failure, so the error and fingerprint are readable)
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B results/phase5-benchmark
-          git add -f results/phase5/benchmark_actions.json results/ci/prepare_inputs.json
+          git add -f results/phase5/benchmark_actions.json results/ci/prepare_inputs.json || git add -f results/ci/prepare_inputs.json
           git commit -m "Actions: phase5 benchmark results (run ${{ github.run_id }}, commit ${{ github.sha }})"
           git push -f origin results/phase5-benchmark

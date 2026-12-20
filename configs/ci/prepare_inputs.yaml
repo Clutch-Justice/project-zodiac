@@ -7,3 +7,4 @@ model_file: corpora/models/brown_order5.npz
 order: 5
 keyviz_origin: "https://raw.githubusercontent.com/doranchak/zodiac-cipher-key-visualizer/ba32d6f9be937fdb06ca26bedd38661ab012c634/{path}"
 keyviz_files: [z408.txt, z340.txt]
+fingerprint_samples_per_table: 2000
