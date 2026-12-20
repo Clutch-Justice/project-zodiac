@@ -1,0 +1,66 @@
+experiment: phase3_limits
+output: phase3/limits.json
+budget_seconds: 900
+# Phase 3: information-theoretic limits. Arithmetic on cipher length, equality pattern, alphabet
+# size and entropy figures. No candidate plaintext is generated or scored for Z13/Z32.
+transcriptions: {Z13: transcriptions/Z13.json, Z32: transcriptions/Z32.json}
+corpus_result: results/phase2/corpus_lm.json
+corpus_file: corpora/brown_raw/brown.zip
+reproduce_result: results/phase2/reproduce.json
+blind_result: results/phase2/blind_windows.json
+keyviz_dir: sources/published/doranchak-zodiac-cipher-key-visualizer
+z408: {ct: z408.txt, solved_length: 390}
+z340: {ct: z340.txt}
+sources:
+  shannon1949: "C. E. Shannon, Communication Theory of Secrecy Systems, Bell System Technical Journal 28(4):656-715, 1949. Defines unicity distance. Bibliographic details checked by web search 2026-12-19 (https://en.wikipedia.org/wiki/Communication_Theory_of_Secrecy_Systems); full text not stored in sources/."
+  shannon1951: "C. E. Shannon, Prediction and Entropy of Printed English, Bell System Technical Journal 30:50-64, 1951 (https://www.nokia.com/bell-labs/publications-and-media/publications/prediction-and-entropy-of-printed-english/). Entropy of English with long-range context (up to 100 letters): between 0.6 and 1.3 bits per letter, of the order of 1 bit. Checked by web search 2026-12-19; full text not stored in sources/. Note: 27-letter alphabet including space, long context."
+# Entropy scenarios, bits per letter (letters only, no spaces).
+entropy:
+  literature:   # Shannon 1951 long-range bounds: valid for long context, NOT for 13 letters with no context (lower bound here)
+    shannon_low: 0.6
+    shannon_mid: 1.0
+    shannon_high: 1.3
+  model_fragment_lengths: [12, 13, 31, 32]   # measured: held-out Brown cross-entropy of N-letter fragments (upper bound on entropy)
+  fragment_windows: 5000
+  sensitivity_grid: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5]
+families:
+  - {family: monoalphabetic}
+  - {family: homophonic}
+  - {family: homophonic_k, param: 2}
+  - {family: homophonic_k, param: 3}
+  - {family: homophonic_k, param: 4}
+  - {family: homophonic_k, param: 7}   # largest homophone set in Z408 (Phase 2)
+  - {family: periodic_poly, param: 2}
+  - {family: periodic_poly, param: 3}
+  - {family: periodic_poly, param: 5}
+  - {family: periodic_poly, param: 8}
+transposition_add_on:    # combined with substitution: log2|C| <= log2(#transposition keys) + log2|C_substitution|
+  columnar_max_width: 8
+classic_unicity:         # key entropy H(K) in bits for U = H(K)/D (26-letter plaintext)
+  monoalphabetic: "log2(26!)"
+  homophonic_key_sizes: [54, 63]          # Z408 and Z340 key sizes (Phase 2)
+  vigenere_periods: [3, 5, 8, 10]          # known alphabet: p*log2(26); unknown glyph order: log2(26!) + p*log2(26)
+  columnar_widths: [5, 8, 10]              # with monoalphabetic: log2(w!) + log2(26!)
+# Larger plaintext alphabets for Z32 (the July 26, 1970 postscript mentions 'Radians' and 'inches';
+# source gap G-002: the letter itself is not in sources/).
+z32_alphabets:
+  - {m: 26, n_other: 0, label: letters}
+  - {m: 36, n_other: 10, label: letters+digits}   # only with other-fraction > 0 (f = 0 is the 26-letter case)
+  - {m: 40, n_other: 14, label: letters+digits+4 marks}
+z32_other_fractions: [0.0, 0.1, 0.25, 0.5]
+z32_alphabet_families:
+  - {family: monoalphabetic}
+  - {family: homophonic}
+  - {family: homophonic_k, param: 2}
+# ADDED AFTER THE FIRST RUN (2026-12-19; disclosed in the report): the Shannon long-range figures
+# assume up to 100 letters of preceding context and are not a valid lower bound for a 13- or 32-letter
+# fragment read cold. Context-aware lower bound per fragment length N:
+#   (H(X1) + H(X2|X1) + ... + H(Xk|X<k) + (N - k) * shannon_low) / N
+# with plug-in conditional entropies from the Brown training split up to order k below. The original
+# rule's verdicts are kept and reported unchanged next to the context-aware ones.
+context_bound_max_order: 4
+# Decision rule for each row (fixed here, before computing):
+#   'not unique (robust)'     E > 1 even at the lowest literature entropy (most favourable to uniqueness)
+#   'unique expected (robust)' E < 1 even at the measured model fragment entropy (least favourable)
+#   'depends on entropy'      otherwise
+validation_window_lengths: [13, 32]

@@ -1,0 +1,5 @@
+experiment: phase3_report
+output: phase3/report_build.json
+budget_seconds: 120
+input: results/phase3/limits.json
+report: reports/phase3_information_limits.md

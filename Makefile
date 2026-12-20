@@ -4,7 +4,7 @@ PY := .venv/bin/python
 BASE_PY ?= $(firstword $(wildcard /opt/homebrew/bin/python3.13 /usr/local/bin/python3.13) python3.13)
 UV := $(shell command -v uv 2>/dev/null)
 
-.PHONY: setup test env phase0 phase1 phase2 report check-python
+.PHONY: setup test env phase0 phase1 phase2 phase3 report check-python
 
 setup:
 	rm -rf .venv
@@ -54,3 +54,8 @@ phase2: test
 	$(PY) experiments/phase2_solver_calibration.py --seed 20261213 --config configs/phase2/solver_calibration.yaml
 	$(PY) experiments/phase2_blind_windows.py --seed 20261214 --config configs/phase2/blind_windows.yaml
 	$(PY) experiments/phase2_report.py --seed 0 --config configs/phase2/report.yaml
+
+# Phase 3: information-theoretic limits (requires Phase 2 results and corpora/brown_raw/brown.zip).
+phase3: test
+	$(PY) experiments/phase3_limits.py --seed 20261219 --config configs/phase3/limits.yaml
+	$(PY) experiments/phase3_report.py --seed 0 --config configs/phase3/report.yaml
