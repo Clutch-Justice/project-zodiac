@@ -81,21 +81,37 @@ class RestartResult:
 
 
 def gibbs_anneal(ids: np.ndarray, lm: NgramLM, rng: np.random.Generator, restarts: int, sweeps: int,
-                 t_start: float, t_end: float) -> List[RestartResult]:
+                 t_start: float, t_end: float, sym_class: np.ndarray | None = None) -> List[RestartResult]:
     """Annealed Gibbs sampling over keys.
 
     One sweep visits every symbol once in random order; for the visited symbol all 26 letters are
     scored and one is drawn with probability proportional to 10 ** (score / T). T falls
     geometrically from t_start to t_end over the sweeps (scores are log10). Each restart returns
     the best key it visited.
+
+    sym_class (optional, one entry per symbol): symbols in the same class must get different
+    letters (injective families, Phase 5 preregistration). Letters held by another symbol of the
+    same class get probability 0; the starting key is injective within each class. With
+    sym_class=None the behaviour is exactly the unconstrained Phase 2 sampler.
     """
     S = int(ids.max()) + 1
     scorer = FastScorer(lm, len(ids))
     letters = np.arange(A)
     aff = [scorer.affected(ids, s) for s in range(S)]
     out: List[RestartResult] = []
+    if sym_class is not None:
+        sym_class = np.asarray(sym_class)
+        members = [np.flatnonzero(sym_class == sym_class[s]) for s in range(S)]
+        if max(len(m) for m in members) > A:
+            raise ValueError("more symbols in one injective class than letters")
     for _ in range(restarts):
-        key = rng.integers(0, A, size=S)
+        if sym_class is None:
+            key = rng.integers(0, A, size=S)
+        else:
+            key = np.empty(S, dtype=np.int64)
+            for c in np.unique(sym_class):
+                m = np.flatnonzero(sym_class == c)
+                key[m] = rng.permutation(A)[:len(m)]
         cur = scorer(key[ids])
         best, best_key = cur, key.copy()
         for sw in range(sweeps):
@@ -105,6 +121,10 @@ def gibbs_anneal(ids: np.ndarray, lm: NgramLM, rng: np.random.Generator, restart
                 keys[:, s] = letters
                 part = scorer.partial(keys[:, ids], aff[s])
                 sc = cur - part[key[s]] + part  # full score for each letter choice
+                if sym_class is not None:
+                    others = members[s][members[s] != s]
+                    sc = sc.copy()
+                    sc[key[others]] = -np.inf
                 w = (sc - sc.max()) / T
                 p = np.power(10.0, w)
                 p /= p.sum()

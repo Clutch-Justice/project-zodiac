@@ -1,0 +1,8 @@
+experiment: phase5_gate
+mode: gate
+output: phase5/solver_gate.json
+budget_seconds: 3600
+# PREREGISTRATION.md section 11 step 1: 200 monoalphabetic C3 controls matched to Z13.canonical (N=13, S=8),
+# solved with the monoalphabetic (injective) configuration; pass if best >= truth in at least 90%.
+replicates: 200
+threshold: 0.9

@@ -1,0 +1,9 @@
+experiment: phase5_pilot
+mode: pilot
+output: phase5/pilot.json
+budget_seconds: 3600
+# PREREGISTRATION.md section 11 step 2: controls only. 200 replicates per cipher (50 per control family
+# spread over the variants) for the CPU projection, plus C3 acceptance per variant and enciphering
+# family with the full preregistered plaintext-source mix.
+replicates_per_cipher_family: 50
+acceptance_draws: 200000
