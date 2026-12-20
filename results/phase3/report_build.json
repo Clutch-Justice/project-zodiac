@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "experiment": "phase3_report",
+    "config_file": "configs/phase3/report.yaml",
+    "config_hash": "976ac0b92003ef1530f459da7ec7d33322c7936f8714f624d949b9ed7eb60e26",
+    "seed": 0,
+    "git": {
+      "commit": "0c0781fd9435c717ffb64248b8e164f612af649f",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T05:01:05+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-20T05:01:05+00:00",
+    "wall_clock_seconds": 0.032,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase3_report",
+    "output": "phase3/report_build.json",
+    "budget_seconds": 120,
+    "input": "results/phase3/limits.json",
+    "report": "reports/phase3_information_limits.md"
+  },
+  "result": {
+    "input": {
+      "file": "results/phase3/limits.json",
+      "commit": "054cd407b89d36f953180ea6f9b82c88bbe7aac2",
+      "dirty": false,
+      "status": "complete"
+    },
+    "report": "reports/phase3_information_limits.md"
+  }
+}

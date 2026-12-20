@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 2 complete; awaiting principal investigator review. Phase 3 not started.
-**Last updated:** 2026-12-11 (Phase 2 finished)
+**Current phase:** Phase 3 complete; awaiting principal investigator review. Phase 4 not started.
+**Last updated:** 2026-12-20 (Phase 3 finished)
 **Preregistration:** not yet written (Phase 4).
 
 ## Phase 0: done
@@ -52,8 +52,16 @@
 - P2-T00 (Z408 position 106) and P1-T04 (glyph identity across ciphers): open, need a Z408 image (G-006).
 - Strengthen the full-length solver (more restarts/sweeps, or a cycling-aware model) if later phases rely on full-length recovery.
 
+## Phase 3: done (report: `reports/phase3_information_limits.md`, generated from `results/phase3/limits.json`)
+- Classical unicity distance U = H(K)/D (Shannon 1949) for simple, homophonic, Vigenere-family and columnar+substitution families, at Shannon 1951 long-context entropy and at measured model entropies.
+- Pattern-specific expected number of meaningful decryptions (random-cipher model, exact compatible-plaintext counts, letter-coincidence refinement) for every frozen Z13/Z32 variant and ten families, plus transposition add-ons and larger plaintext alphabets for Z32.
+- Entropy inputs: Shannon 1951 (0.6-1.3 bits, out of domain for short fragments), measured Brown conditional entropies, a context-aware lower bound (added after the first run; disclosed; original verdicts kept), and model cross-entropy of fragments (upper bound).
+- CONCLUSIONS: Z32 not unique under every family, variant and alphabet at the context-aware bound; simple substitution of a 26-letter plaintext impossible. Z13 canonical/crosshair-null under simple or homophonic substitution sits at the edge (crossover about 1.5-1.7 bits/letter vs context-aware bound 1.48-1.55); every other Z13 reading or family is not unique.
+- Validation: estimate predicts non-unique for every 13/32-symbol control window and unique for the full Z408/Z340 texts, matching Phase 2.
+- No candidate plaintexts generated; trial ledger unchanged (denominator 13). H-002 updated, H-005 added; source gap G-008 added.
+
 ## Next
-- Phase 3 (information-theoretic limits), when the PI approves.
+- Phase 4 (preregistration), when the PI approves. Phase 3 bears on it: confirmatory searches on Z13/Z32 can at most show compatibility, not uniqueness, unless the preregistration adds outside constraints stated in advance.
 
 ## Reproduce
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`).
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`.

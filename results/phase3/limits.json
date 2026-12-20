@@ -1,0 +1,4861 @@
+{
+  "meta": {
+    "experiment": "phase3_limits",
+    "config_file": "configs/phase3/limits.yaml",
+    "config_hash": "bfdeef7f91b95cacd85f11305964baf87561958efb143c7133f87e490e3c89a2",
+    "seed": 20261219,
+    "git": {
+      "commit": "054cd407b89d36f953180ea6f9b82c88bbe7aac2",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T05:00:49+00:00",
+    "budget_seconds": 900.0,
+    "end_utc": "2026-12-20T05:00:51+00:00",
+    "wall_clock_seconds": 1.541,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase3_limits",
+    "output": "phase3/limits.json",
+    "budget_seconds": 900,
+    "transcriptions": {
+      "Z13": "transcriptions/Z13.json",
+      "Z32": "transcriptions/Z32.json"
+    },
+    "corpus_result": "results/phase2/corpus_lm.json",
+    "corpus_file": "corpora/brown_raw/brown.zip",
+    "reproduce_result": "results/phase2/reproduce.json",
+    "blind_result": "results/phase2/blind_windows.json",
+    "keyviz_dir": "sources/published/doranchak-zodiac-cipher-key-visualizer",
+    "z408": {
+      "ct": "z408.txt",
+      "solved_length": 390
+    },
+    "z340": {
+      "ct": "z340.txt"
+    },
+    "sources": {
+      "shannon1949": "C. E. Shannon, Communication Theory of Secrecy Systems, Bell System Technical Journal 28(4):656-715, 1949. Defines unicity distance. Bibliographic details checked by web search 2026-12-19 (https://en.wikipedia.org/wiki/Communication_Theory_of_Secrecy_Systems); full text not stored in sources/.",
+      "shannon1951": "C. E. Shannon, Prediction and Entropy of Printed English, Bell System Technical Journal 30:50-64, 1951 (https://www.nokia.com/bell-labs/publications-and-media/publications/prediction-and-entropy-of-printed-english/). Entropy of English with long-range context (up to 100 letters): between 0.6 and 1.3 bits per letter, of the order of 1 bit. Checked by web search 2026-12-19; full text not stored in sources/. Note: 27-letter alphabet including space, long context."
+    },
+    "entropy": {
+      "literature": {
+        "shannon_low": 0.6,
+        "shannon_mid": 1.0,
+        "shannon_high": 1.3
+      },
+      "model_fragment_lengths": [
+        12,
+        13,
+        31,
+        32
+      ],
+      "fragment_windows": 5000,
+      "sensitivity_grid": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ]
+    },
+    "families": [
+      {
+        "family": "monoalphabetic"
+      },
+      {
+        "family": "homophonic"
+      },
+      {
+        "family": "homophonic_k",
+        "param": 2
+      },
+      {
+        "family": "homophonic_k",
+        "param": 3
+      },
+      {
+        "family": "homophonic_k",
+        "param": 4
+      },
+      {
+        "family": "homophonic_k",
+        "param": 7
+      },
+      {
+        "family": "periodic_poly",
+        "param": 2
+      },
+      {
+        "family": "periodic_poly",
+        "param": 3
+      },
+      {
+        "family": "periodic_poly",
+        "param": 5
+      },
+      {
+        "family": "periodic_poly",
+        "param": 8
+      }
+    ],
+    "transposition_add_on": {
+      "columnar_max_width": 8
+    },
+    "classic_unicity": {
+      "monoalphabetic": "log2(26!)",
+      "homophonic_key_sizes": [
+        54,
+        63
+      ],
+      "vigenere_periods": [
+        3,
+        5,
+        8,
+        10
+      ],
+      "columnar_widths": [
+        5,
+        8,
+        10
+      ]
+    },
+    "z32_alphabets": [
+      {
+        "m": 26,
+        "n_other": 0,
+        "label": "letters"
+      },
+      {
+        "m": 36,
+        "n_other": 10,
+        "label": "letters+digits"
+      },
+      {
+        "m": 40,
+        "n_other": 14,
+        "label": "letters+digits+4 marks"
+      }
+    ],
+    "z32_other_fractions": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "z32_alphabet_families": [
+      {
+        "family": "monoalphabetic"
+      },
+      {
+        "family": "homophonic"
+      },
+      {
+        "family": "homophonic_k",
+        "param": 2
+      }
+    ],
+    "context_bound_max_order": 4,
+    "validation_window_lengths": [
+      13,
+      32
+    ]
+  },
+  "result": {
+    "label": "OBSERVATION (arithmetic and measured entropies); verdicts are CONCLUSIONS under the stated assumptions",
+    "entropy_bits_per_letter": {
+      "literature": {
+        "shannon_low": 0.6,
+        "shannon_mid": 1.0,
+        "shannon_high": 1.3
+      },
+      "model_fragment": {
+        "12": 2.8682671682777383,
+        "13": 2.8466359318520436,
+        "31": 2.6936898623945775,
+        "32": 2.6816236393021424
+      },
+      "model_full_text": 2.563739372104613,
+      "plugin_conditional_entropies": [
+        4.1716560232081195,
+        3.6278982147583614,
+        3.229303231952354,
+        2.7697972051462134
+      ],
+      "context_aware_lower_bound": {
+        "12": 1.549887889588754,
+        "13": 1.476819590389619,
+        "31": 0.9676985379053241,
+        "32": 0.9562079585957828
+      }
+    },
+    "classic_unicity": {
+      "monoalphabetic": {
+        "key_bits": 88.38195332701628,
+        "U_shannon_mid": 23.88417595177439,
+        "U_shannon_low": 21.554262323623103,
+        "U_shannon_high": 25.99133072570149,
+        "U_model_full_text": 41.363756734051364,
+        "U_model_fragment_13": 47.676002164144684,
+        "U_model_fragment_32": 43.779101154101184
+      },
+      "homophonic_54_symbols": {
+        "key_bits": 253.82374477961895,
+        "U_shannon_mid": 68.59286033907527,
+        "U_shannon_low": 61.90159159191061,
+        "U_shannon_high": 74.64438890814274,
+        "U_model_full_text": 118.79239185338042,
+        "U_model_fragment_13": 136.92050186590907,
+        "U_model_fragment_32": 125.72900891773989
+      },
+      "homophonic_63_symbols": {
+        "key_bits": 296.1277022428888,
+        "U_shannon_mid": 80.02500372892115,
+        "U_shannon_low": 72.21852352389573,
+        "U_shannon_high": 87.0851203928332,
+        "U_model_full_text": 138.59112382894384,
+        "U_model_fragment_13": 159.74058551022728,
+        "U_model_fragment_32": 146.68384373736322
+      },
+      "vigenere_p3_known_alphabet": {
+        "key_bits": 14.101319154423276,
+        "U_shannon_mid": 3.8107144632819594,
+        "U_shannon_low": 3.438977310661701,
+        "U_shannon_high": 4.14691049489682,
+        "U_model_full_text": 6.599577325187802,
+        "U_model_fragment_13": 7.606694548106061,
+        "U_model_fragment_32": 6.984944939874439
+      },
+      "vigenere_p3_unknown_glyph_order": {
+        "key_bits": 102.48327248143956,
+        "U_shannon_mid": 27.694890415056353,
+        "U_shannon_low": 24.993239634284805,
+        "U_shannon_high": 30.13824122059831,
+        "U_model_full_text": 47.963334059239166,
+        "U_model_fragment_13": 55.28269671225075,
+        "U_model_fragment_32": 50.76404609397563
+      },
+      "vigenere_p5_known_alphabet": {
+        "key_bits": 23.502198590705458,
+        "U_shannon_mid": 6.351190772136599,
+        "U_shannon_low": 5.731628851102834,
+        "U_shannon_high": 6.911517491494698,
+        "U_model_full_text": 10.999295541979668,
+        "U_model_fragment_13": 12.677824246843434,
+        "U_model_fragment_32": 11.641574899790731
+      },
+      "vigenere_p5_unknown_glyph_order": {
+        "key_bits": 111.88415191772174,
+        "U_shannon_mid": 30.235366723910992,
+        "U_shannon_low": 27.28589117472594,
+        "U_shannon_high": 32.90284821719619,
+        "U_model_full_text": 52.363052276031034,
+        "U_model_fragment_13": 60.35382641098812,
+        "U_model_fragment_32": 55.42067605389192
+      },
+      "vigenere_p8_known_alphabet": {
+        "key_bits": 37.603517745128734,
+        "U_shannon_mid": 10.161905235418558,
+        "U_shannon_low": 9.170606161764535,
+        "U_shannon_high": 11.058427986391518,
+        "U_model_full_text": 17.598872867167472,
+        "U_model_fragment_13": 20.284518794949495,
+        "U_model_fragment_32": 18.62651983966517
+      },
+      "vigenere_p8_unknown_glyph_order": {
+        "key_bits": 125.985471072145,
+        "U_shannon_mid": 34.04608118719295,
+        "U_shannon_low": 30.724868485387635,
+        "U_shannon_high": 37.049758712093,
+        "U_model_full_text": 58.96262960121883,
+        "U_model_fragment_13": 67.96052095909418,
+        "U_model_fragment_32": 62.405620993766355
+      },
+      "vigenere_p10_known_alphabet": {
+        "key_bits": 47.004397181410916,
+        "U_shannon_mid": 12.702381544273198,
+        "U_shannon_low": 11.463257702205668,
+        "U_shannon_high": 13.823034982989396,
+        "U_model_full_text": 21.998591083959337,
+        "U_model_fragment_13": 25.355648493686868,
+        "U_model_fragment_32": 23.283149799581462
+      },
+      "vigenere_p10_unknown_glyph_order": {
+        "key_bits": 135.3863505084272,
+        "U_shannon_mid": 36.58655749604759,
+        "U_shannon_low": 33.01752002582877,
+        "U_shannon_high": 39.814365708690886,
+        "U_model_full_text": 63.362347818010704,
+        "U_model_fragment_13": 73.03165065783156,
+        "U_model_fragment_32": 67.06225095368265
+      },
+      "columnar_w5_plus_monoalphabetic": {
+        "key_bits": 95.28884392262479,
+        "U_shannon_mid": 25.75068131916305,
+        "U_shannon_low": 23.238689134009114,
+        "U_shannon_high": 28.022506446523938,
+        "U_model_full_text": 44.59625988238501,
+        "U_model_fragment_13": 51.40179593298511,
+        "U_model_fragment_32": 47.200359122078524
+      },
+      "columnar_w8_plus_monoalphabetic": {
+        "key_bits": 103.68116134540355,
+        "U_shannon_mid": 28.018605690863023,
+        "U_shannon_low": 25.28537631871509,
+        "U_shannon_high": 30.49051591541891,
+        "U_model_full_text": 48.52395963604784,
+        "U_model_fragment_13": 55.92887559742928,
+        "U_model_fragment_32": 51.35740815232268
+      },
+      "columnar_w10_plus_monoalphabetic": {
+        "key_bits": 110.17301444173323,
+        "U_shannon_mid": 29.772952090428436,
+        "U_shannon_low": 26.868585326180447,
+        "U_shannon_high": 32.399637568626325,
+        "U_model_full_text": 51.56222052666448,
+        "U_model_fragment_13": 59.43078510065944,
+        "U_model_fragment_32": 54.57308151869651
+      }
+    },
+    "redundancy_bits_per_letter": {
+      "shannon_mid": 3.7004397181410917,
+      "shannon_low": 4.100439718141092,
+      "shannon_high": 3.400439718141092,
+      "model_full_text": 2.136700346036479,
+      "model_fragment_13": 1.8538037862890482,
+      "model_fragment_32": 2.0188160788389493
+    },
+    "variants": {
+      "Z13.canonical": {
+        "N": 13,
+        "distinct": 8,
+        "multiplicity": 0.6153846153846154,
+        "classes": [
+          3,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.8466359318520436,
+        "context_lower_bound_used": 1.476819590389619,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": 35.874425014441,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -1.8530588777564816,
+            "crossover_entropy": 1.6193625809862713,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -13.251713552821535,
+              "shannon_mid": -8.051713552821532,
+              "shannon_high": -4.151713552821533,
+              "model_fragment": 15.954553561255036
+            },
+            "log2E_grid": {
+              "0.5": -14.551713552821532,
+              "1.0": -8.051713552821532,
+              "1.5": -1.551713552821532,
+              "2.0": 4.948286447178468,
+              "2.5": 11.448286447178472,
+              "3.0": 17.94828644717847,
+              "3.5": 24.44828644717847,
+              "4.0": 30.94828644717847,
+              "4.5": 37.44828644717847
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 2.2448906017540686,
+              "log2E_model": 31.45115771583064,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 19.28418139939496,
+              "log2E_model": 48.490448513471534,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic": {
+            "log2_compatible": 37.603517745128734,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.12396614706874942,
+            "crossover_entropy": 1.4863554478564458,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -11.522620822133803,
+              "shannon_mid": -6.3226208221338,
+              "shannon_high": -2.4226208221338013,
+              "model_fragment": 17.683646291942768
+            },
+            "log2E_grid": {
+              "0.5": -12.8226208221338,
+              "1.0": -6.3226208221338,
+              "1.5": 0.17737917786620017,
+              "2.0": 6.6773791778662,
+              "2.5": 13.177379177866204,
+              "3.0": 19.677379177866204,
+              "3.5": 26.177379177866204,
+              "4.0": 32.6773791778662,
+              "4.5": 39.1773791778662
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.973983332441801,
+              "log2E_model": 33.18025044651837,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 21.013274130082692,
+              "log2E_model": 50.21954124415926,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 37.497142437157564,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.23034145503991965,
+            "crossover_entropy": 1.4945381638542283,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -11.628996130104973,
+              "shannon_mid": -6.42899613010497,
+              "shannon_high": -2.5289961301049715,
+              "model_fragment": 17.577270983971598
+            },
+            "log2E_grid": {
+              "0.5": -12.92899613010497,
+              "1.0": -6.42899613010497,
+              "1.5": 0.07100386989502994,
+              "2.0": 6.57100386989503,
+              "2.5": 13.071003869895033,
+              "3.0": 19.571003869895033,
+              "3.5": 26.071003869895033,
+              "4.0": 32.57100386989504,
+              "4.5": 39.07100386989503
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.8676080244706306,
+              "log2E_model": 33.0738751385472,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 20.906898822111522,
+              "log2E_model": 50.113165936188096,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 37.59843706036299,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.1290468318344935,
+            "crossover_entropy": 1.486746269761503,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -11.527701506899547,
+              "shannon_mid": -6.327701506899544,
+              "shannon_high": -2.4277015068995453,
+              "model_fragment": 17.678565607177024
+            },
+            "log2E_grid": {
+              "0.5": -12.827701506899544,
+              "1.0": -6.327701506899544,
+              "1.5": 0.17229849310045608,
+              "2.0": 6.672298493100456,
+              "2.5": 13.17229849310046,
+              "3.0": 19.67229849310046,
+              "3.5": 26.17229849310046,
+              "4.0": 32.672298493100456,
+              "4.5": 39.172298493100456
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.9689026476760567,
+              "log2E_model": 33.17516976175263,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 21.008193445316948,
+              "log2E_model": 50.214460559393515,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 37.60335738689631,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.1241265053011702,
+            "crossover_entropy": 1.4863677831050937,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -11.522781180366223,
+              "shannon_mid": -6.322781180366221,
+              "shannon_high": -2.422781180366222,
+              "model_fragment": 17.683485933710347
+            },
+            "log2E_grid": {
+              "0.5": -12.82278118036622,
+              "1.0": -6.322781180366221,
+              "1.5": 0.1772188196337794,
+              "2.0": 6.677218819633779,
+              "2.5": 13.177218819633783,
+              "3.0": 19.677218819633783,
+              "3.5": 26.177218819633783,
+              "4.0": 32.67721881963378,
+              "4.5": 39.17721881963378
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.97382297420938,
+              "log2E_model": 33.18009008828595,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 21.01311377185027,
+              "log2E_model": 50.21938088592684,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 37.603517744949116,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.12396614724836752,
+            "crossover_entropy": 1.4863554478702627,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -11.52262082231342,
+              "shannon_mid": -6.322620822313418,
+              "shannon_high": -2.4226208223134194,
+              "model_fragment": 17.68364629176315
+            },
+            "log2E_grid": {
+              "0.5": -12.822620822313418,
+              "1.0": -6.322620822313418,
+              "1.5": 0.17737917768658207,
+              "2.0": 6.677379177686582,
+              "2.5": 13.177379177686586,
+              "3.0": 19.677379177686586,
+              "3.5": 26.177379177686586,
+              "4.0": 32.67737917768659,
+              "4.5": 39.17737917768658
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.9739833322621827,
+              "log2E_model": 33.18025044633875,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 21.013274129903074,
+              "log2E_model": 50.21954124397965,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 45.75738977080406,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 3.8503281100349156,
+            "crossover_entropy": 1.1806405050023177,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -7.548326565030138,
+              "shannon_mid": -2.348326565030135,
+              "shannon_high": 1.5516734349698638,
+              "model_fragment": 21.657940549046433
+            },
+            "log2E_grid": {
+              "0.5": -8.848326565030135,
+              "1.0": -2.348326565030135,
+              "1.5": 4.151673434969865,
+              "2.0": 10.651673434969865,
+              "2.5": 17.15167343496987,
+              "3.0": 23.65167343496987,
+              "3.5": 30.15167343496987,
+              "4.0": 36.651673434969865,
+              "4.5": 43.151673434969865
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 7.948277589545466,
+              "log2E_model": 37.15454470362204,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 24.987568387186357,
+              "log2E_model": 54.193835501262924,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 59.8178927127193,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 17.910831051950154,
+            "crossover_entropy": 0.09906335562422264,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.512176376885101,
+              "shannon_mid": 11.712176376885104,
+              "shannon_high": 15.612176376885103,
+              "model_fragment": 35.718443490961675
+            },
+            "log2E_grid": {
+              "0.5": 5.212176376885104,
+              "1.0": 11.712176376885104,
+              "1.5": 18.212176376885104,
+              "2.0": 24.712176376885104,
+              "2.5": 31.212176376885107,
+              "3.0": 37.71217637688511,
+              "3.5": 44.21217637688511,
+              "4.0": 50.71217637688511,
+              "4.5": 57.212176376885104
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.008780531460705,
+              "log2E_model": 51.21504764553728,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 39.048071329101596,
+              "log2E_model": 68.25433844317817,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 55.89140454102143,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 13.984342880252285,
+            "crossover_entropy": 0.40110090729328984,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.585688205187232,
+              "shannon_mid": 7.785688205187235,
+              "shannon_high": 11.685688205187233,
+              "model_fragment": 31.791955319263803
+            },
+            "log2E_grid": {
+              "0.5": 1.2856882051872347,
+              "1.0": 7.785688205187235,
+              "1.5": 14.285688205187235,
+              "2.0": 20.785688205187235,
+              "2.5": 27.28568820518724,
+              "3.0": 33.78568820518724,
+              "3.5": 40.28568820518724,
+              "4.0": 46.78568820518724,
+              "4.5": 53.285688205187235
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.082292359762835,
+              "log2E_model": 47.288559473839406,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 35.12158315740373,
+              "log2E_model": 64.3278502714803,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 56.178942504227734,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 14.27188084345859,
+            "crossover_entropy": 0.37898260243126636,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.8732261683935363,
+              "shannon_mid": 8.07322616839354,
+              "shannon_high": 11.973226168393538,
+              "model_fragment": 32.07949328247011
+            },
+            "log2E_grid": {
+              "0.5": 1.5732261683935391,
+              "1.0": 8.07322616839354,
+              "1.5": 14.57322616839354,
+              "2.0": 21.07322616839354,
+              "2.5": 27.573226168393543,
+              "3.0": 34.073226168393546,
+              "3.5": 40.573226168393546,
+              "4.0": 47.073226168393546,
+              "4.5": 53.57322616839354
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.36983032296914,
+              "log2E_model": 47.57609743704572,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 35.40912112061003,
+              "log2E_model": 64.6153882346866,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.3943894395952773
+        }
+      },
+      "Z13.circles_distinct": {
+        "N": 13,
+        "distinct": 10,
+        "multiplicity": 0.7692307692307693,
+        "classes": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.8466359318520436,
+        "context_lower_bound_used": 1.476819590389619,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": 44.13181285713365,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 4.546242046801272,
+            "crossover_entropy": 1.1271086637125984,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -6.852412628263782,
+              "shannon_mid": -1.6524126282637792,
+              "shannon_high": 2.2475873717362194,
+              "model_fragment": 22.35385448581279
+            },
+            "log2E_grid": {
+              "0.5": -8.152412628263779,
+              "1.0": -1.6524126282637792,
+              "1.5": 4.847587371736221,
+              "2.0": 11.347587371736221,
+              "2.5": 17.847587371736225,
+              "3.0": 24.347587371736225,
+              "3.5": 30.847587371736225,
+              "4.0": 37.347587371736225,
+              "4.5": 43.84758737173622
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 8.644191526311822,
+              "log2E_model": 37.850458640388396,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 25.683482323952713,
+              "log2E_model": 54.889749438029284,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic": {
+            "log2_compatible": 47.004397181410916,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 7.418826371078534,
+            "crossover_entropy": 0.9061406387681936,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -3.9798283039865194,
+              "shannon_mid": 1.2201716960134834,
+              "shannon_high": 5.120171696013482,
+              "model_fragment": 25.226438810090052
+            },
+            "log2E_grid": {
+              "0.5": -5.279828303986516,
+              "1.0": 1.2201716960134834,
+              "1.5": 7.720171696013484,
+              "2.0": 14.220171696013484,
+              "2.5": 20.720171696013487,
+              "3.0": 27.220171696013487,
+              "3.5": 33.72017169601349,
+              "4.0": 40.22017169601348,
+              "4.5": 46.72017169601348
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 11.516775850589084,
+              "log2E_model": 40.72304296466565,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 28.556066648229976,
+              "log2E_model": 57.76233376230655,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 46.78457460013026,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 7.199003789797882,
+            "crossover_entropy": 0.9230500680974747,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -4.199650885267172,
+              "shannon_mid": 1.0003491147328307,
+              "shannon_high": 4.90034911473283,
+              "model_fragment": 25.0066162288094
+            },
+            "log2E_grid": {
+              "0.5": -5.499650885267169,
+              "1.0": 1.0003491147328307,
+              "1.5": 7.500349114732831,
+              "2.0": 14.000349114732831,
+              "2.5": 20.500349114732835,
+              "3.0": 27.000349114732835,
+              "3.5": 33.500349114732835,
+              "4.0": 40.00034911473283,
+              "4.5": 46.50034911473283
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 11.296953269308432,
+              "log2E_model": 40.503220383385,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 28.336244066949323,
+              "log2E_model": 57.542511181025894,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 46.99003289882994,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 7.4044620884975565,
+            "crossover_entropy": 0.9072455835821152,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -3.994192586567497,
+              "shannon_mid": 1.2058074134325056,
+              "shannon_high": 5.105807413432505,
+              "model_fragment": 25.212074527509074
+            },
+            "log2E_grid": {
+              "0.5": -5.294192586567494,
+              "1.0": 1.2058074134325056,
+              "1.5": 7.705807413432506,
+              "2.0": 14.205807413432506,
+              "2.5": 20.70580741343251,
+              "3.0": 27.20580741343251,
+              "3.5": 33.70580741343251,
+              "4.0": 40.20580741343251,
+              "4.5": 46.7058074134325
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 11.502411568008107,
+              "log2E_model": 40.70867868208468,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 28.541702365648998,
+              "log2E_model": 57.74796947972557,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 47.00372081562006,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 7.418150005287682,
+            "crossover_entropy": 0.9061926669059517,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -3.9805046697773716,
+              "shannon_mid": 1.2194953302226312,
+              "shannon_high": 5.11949533022263,
+              "model_fragment": 25.2257624442992
+            },
+            "log2E_grid": {
+              "0.5": -5.280504669777368,
+              "1.0": 1.2194953302226312,
+              "1.5": 7.719495330222632,
+              "2.0": 14.219495330222632,
+              "2.5": 20.719495330222635,
+              "3.0": 27.219495330222635,
+              "3.5": 33.719495330222635,
+              "4.0": 40.21949533022263,
+              "4.5": 46.71949533022263
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 11.516099484798232,
+              "log2E_model": 40.7223665988748,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 28.555390282439124,
+              "log2E_model": 57.761657396515695,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 47.00439717387102,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 7.4188263635386384,
+            "crossover_entropy": 0.9061406393481857,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -3.9798283115264153,
+              "shannon_mid": 1.2201716884735876,
+              "shannon_high": 5.120171688473587,
+              "model_fragment": 25.226438802550156
+            },
+            "log2E_grid": {
+              "0.5": -5.279828311526412,
+              "1.0": 1.2201716884735876,
+              "1.5": 7.720171688473588,
+              "2.0": 14.220171688473588,
+              "2.5": 20.72017168847359,
+              "3.0": 27.22017168847359,
+              "3.5": 33.72017168847359,
+              "4.0": 40.220171688473584,
+              "4.5": 46.720171688473584
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 11.516775843049189,
+              "log2E_model": 40.723042957125756,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 28.55606664069008,
+              "log2E_model": 57.76233375476665,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 54.60913881222011,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 12.702077151450965,
+            "crossover_entropy": 0.4997367325856983,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 1.3034224763859115,
+              "shannon_mid": 6.503422476385914,
+              "shannon_high": 10.403422476385913,
+              "model_fragment": 30.509689590462482
+            },
+            "log2E_grid": {
+              "0.5": 0.003422476385914308,
+              "1.0": 6.503422476385914,
+              "1.5": 13.003422476385914,
+              "2.0": 19.503422476385914,
+              "2.5": 26.003422476385918,
+              "3.0": 32.50342247638592,
+              "3.5": 39.00342247638592,
+              "4.0": 45.50342247638592,
+              "4.5": 52.003422476385914
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 16.800026630961515,
+              "log2E_model": 46.006293745038086,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 33.839317428602406,
+              "log2E_model": 63.04558454267898,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 59.8178927127193,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 17.910831051950154,
+            "crossover_entropy": 0.09906335562422264,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.512176376885101,
+              "shannon_mid": 11.712176376885104,
+              "shannon_high": 15.612176376885103,
+              "model_fragment": 35.718443490961675
+            },
+            "log2E_grid": {
+              "0.5": 5.212176376885104,
+              "1.0": 11.712176376885104,
+              "1.5": 18.212176376885104,
+              "2.0": 24.712176376885104,
+              "2.5": 31.212176376885107,
+              "3.0": 37.71217637688511,
+              "3.5": 44.21217637688511,
+              "4.0": 50.71217637688511,
+              "4.5": 57.212176376885104
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.008780531460705,
+              "log2E_model": 51.21504764553728,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 39.048071329101596,
+              "log2E_model": 68.25433844317817,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 55.89140454102143,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 13.984342880252285,
+            "crossover_entropy": 0.40110090729328984,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.585688205187232,
+              "shannon_mid": 7.785688205187235,
+              "shannon_high": 11.685688205187233,
+              "model_fragment": 31.791955319263803
+            },
+            "log2E_grid": {
+              "0.5": 1.2856882051872347,
+              "1.0": 7.785688205187235,
+              "1.5": 14.285688205187235,
+              "2.0": 20.785688205187235,
+              "2.5": 27.28568820518724,
+              "3.0": 33.78568820518724,
+              "3.5": 40.28568820518724,
+              "4.0": 46.78568820518724,
+              "4.5": 53.285688205187235
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.082292359762835,
+              "log2E_model": 47.288559473839406,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 35.12158315740373,
+              "log2E_model": 64.3278502714803,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 56.178942504227734,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 14.27188084345859,
+            "crossover_entropy": 0.37898260243126636,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.8732261683935363,
+              "shannon_mid": 8.07322616839354,
+              "shannon_high": 11.973226168393538,
+              "model_fragment": 32.07949328247011
+            },
+            "log2E_grid": {
+              "0.5": 1.5732261683935391,
+              "1.0": 8.07322616839354,
+              "1.5": 14.57322616839354,
+              "2.0": 21.07322616839354,
+              "2.5": 27.573226168393543,
+              "3.0": 34.073226168393546,
+              "3.5": 40.573226168393546,
+              "4.0": 47.073226168393546,
+              "4.5": 53.57322616839354
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.36983032296914,
+              "log2E_model": 47.57609743704572,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 32.535894952216495,
+              "log2E_low": 35.40912112061003,
+              "log2E_model": 64.6153882346866,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.3943894395952773
+        }
+      },
+      "Z13.crosshair_null": {
+        "N": 12,
+        "distinct": 7,
+        "multiplicity": 0.5833333333333334,
+        "classes": [
+          3,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.8682671682777383,
+        "context_lower_bound_used": 1.549887889588754,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": 31.626497500997417,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -2.0005466730589774,
+            "crossover_entropy": 1.7166001123436687,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -13.399201348124024,
+              "shannon_mid": -8.599201348124026,
+              "shannon_high": -4.999201348124025,
+              "model_fragment": 13.820004671208835
+            },
+            "log2E_grid": {
+              "0.5": -14.599201348124026,
+              "1.0": -8.599201348124026,
+              "1.5": -2.5992013481240264,
+              "2.0": 3.4007986518759736,
+              "2.5": 9.400798651875977,
+              "3.0": 15.400798651875977,
+              "3.5": 21.400798651875977,
+              "4.0": 27.400798651875977,
+              "4.5": 33.400798651875974
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 2.09740280645158,
+              "log2E_model": 29.31660882578444,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 15.436253885951384,
+              "log2E_model": 42.655459905284246,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic": {
+            "log2_compatible": 32.90307802698764,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.7239661470687508,
+            "crossover_entropy": 1.6102184018444832,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -12.122620822133797,
+              "shannon_mid": -7.3226208221338,
+              "shannon_high": -3.7226208221337984,
+              "model_fragment": 15.096585197199062
+            },
+            "log2E_grid": {
+              "0.5": -13.3226208221338,
+              "1.0": -7.3226208221338,
+              "1.5": -1.3226208221337998,
+              "2.0": 4.6773791778662,
+              "2.5": 10.677379177866204,
+              "3.0": 16.677379177866204,
+              "3.5": 22.677379177866204,
+              "4.0": 28.677379177866204,
+              "4.5": 34.6773791778662
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.3739833324418065,
+              "log2E_model": 30.593189351774665,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 16.71283441194161,
+              "log2E_model": 43.93204043127447,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 32.835241751330244,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.7918024227261498,
+            "crossover_entropy": 1.615871424815933,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -12.190457097791196,
+              "shannon_mid": -7.390457097791199,
+              "shannon_high": -3.7904570977911973,
+              "model_fragment": 15.028748921541663
+            },
+            "log2E_grid": {
+              "0.5": -13.390457097791199,
+              "1.0": -7.390457097791199,
+              "1.5": -1.3904570977911987,
+              "2.0": 4.609542902208801,
+              "2.5": 10.609542902208805,
+              "3.0": 16.609542902208805,
+              "3.5": 22.609542902208805,
+              "4.0": 28.609542902208805,
+              "4.5": 34.6095429022088
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.3061470567844076,
+              "log2E_model": 30.525353076117266,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 16.64499813628421,
+              "log2E_model": 43.864204155617074,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 32.900459524363015,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.726584649693379,
+            "crossover_entropy": 1.6104366103965355,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -12.125239324758425,
+              "shannon_mid": -7.325239324758428,
+              "shannon_high": -3.7252393247584266,
+              "model_fragment": 15.093966694574434
+            },
+            "log2E_grid": {
+              "0.5": -13.325239324758428,
+              "1.0": -7.325239324758428,
+              "1.5": -1.325239324758428,
+              "2.0": 4.674760675241572,
+              "2.5": 10.674760675241576,
+              "3.0": 16.674760675241576,
+              "3.5": 22.674760675241576,
+              "4.0": 28.674760675241576,
+              "4.5": 34.67476067524157
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.3713648298171783,
+              "log2E_model": 30.590570849150037,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 16.710215909316982,
+              "log2E_model": 43.929421928649845,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 32.903015907467186,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.7240282665892082,
+            "crossover_entropy": 1.6102235784711878,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -12.122682941654254,
+              "shannon_mid": -7.322682941654257,
+              "shannon_high": -3.7226829416542557,
+              "model_fragment": 15.096523077678604
+            },
+            "log2E_grid": {
+              "0.5": -13.322682941654257,
+              "1.0": -7.322682941654257,
+              "1.5": -1.3226829416542571,
+              "2.0": 4.677317058345743,
+              "2.5": 10.677317058345746,
+              "3.0": 16.677317058345746,
+              "3.5": 22.677317058345746,
+              "4.0": 28.677317058345746,
+              "4.5": 34.67731705834575
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.373921212921349,
+              "log2E_model": 30.593127232254208,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 16.712772292421153,
+              "log2E_model": 43.93197831175401,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 32.90307802698764,
+            "coincidence_correction_log2": 4.1795777685716615,
+            "possible": true,
+            "log2E_context_lower_bound": -0.7239661470687508,
+            "crossover_entropy": 1.6102184018444832,
+            "verdict_context_aware": "depends on entropy",
+            "log2E": {
+              "shannon_low": -12.122620822133797,
+              "shannon_mid": -7.3226208221338,
+              "shannon_high": -3.7226208221337984,
+              "model_fragment": 15.096585197199062
+            },
+            "log2E_grid": {
+              "0.5": -13.3226208221338,
+              "1.0": -7.3226208221338,
+              "1.5": -1.3226208221337998,
+              "2.0": 4.6773791778662,
+              "2.5": 10.677379177866204,
+              "3.0": 16.677379177866204,
+              "3.5": 22.677379177866204,
+              "4.0": 28.677379177866204,
+              "4.5": 34.6773791778662
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 3.3739833324418065,
+              "log2E_model": 30.593189351774665,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 16.71283441194161,
+              "log2E_model": 43.93204043127447,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 41.36507234802529,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 3.558450405397238,
+            "crossover_entropy": 1.2533503558056505,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -7.840204269667808,
+              "shannon_mid": -3.040204269667811,
+              "shannon_high": 0.5597957303321905,
+              "model_fragment": 19.37900174966505
+            },
+            "log2E_grid": {
+              "0.5": -9.04020426966781,
+              "1.0": -3.040204269667811,
+              "1.5": 2.959795730332189,
+              "2.0": 8.95979573033219,
+              "2.5": 14.959795730332193,
+              "3.0": 20.959795730332193,
+              "3.5": 26.959795730332193,
+              "4.0": 32.95979573033219,
+              "4.5": 38.95979573033219
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 7.656399884907795,
+              "log2E_model": 34.87560590424066,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 20.9952509644076,
+              "log2E_model": 48.21445698374046,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 55.35846109408202,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 17.55183915145396,
+            "crossover_entropy": 0.08723462696759032,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.153184476388915,
+              "shannon_mid": 10.953184476388913,
+              "shannon_high": 14.553184476388914,
+              "model_fragment": 33.372390495721774
+            },
+            "log2E_grid": {
+              "0.5": 4.953184476388913,
+              "1.0": 10.953184476388913,
+              "1.5": 16.953184476388913,
+              "2.0": 22.953184476388913,
+              "2.5": 28.953184476388916,
+              "3.0": 34.95318447638891,
+              "3.5": 40.95318447638891,
+              "4.0": 46.95318447638891,
+              "4.5": 52.95318447638891
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 21.64978863096452,
+              "log2E_model": 48.86899465029738,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 34.98863971046433,
+              "log2E_model": 62.207845729797185,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 46.72147953957911,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 8.914857596951052,
+            "crossover_entropy": 0.806983089842833,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -2.4837970781139944,
+              "shannon_mid": 2.3162029218860027,
+              "shannon_high": 5.916202921886004,
+              "model_fragment": 24.735408941218864
+            },
+            "log2E_grid": {
+              "0.5": -3.6837970781139973,
+              "1.0": 2.3162029218860027,
+              "1.5": 8.316202921886003,
+              "2.0": 14.316202921886003,
+              "2.5": 20.316202921886006,
+              "3.0": 26.316202921886006,
+              "3.5": 32.316202921886,
+              "4.0": 38.316202921886,
+              "4.5": 44.316202921886
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 13.012807076461609,
+              "log2E_model": 40.23201309579447,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 26.351658155961413,
+              "log2E_model": 53.570864175294275,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 56.178942504227734,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 18.37232056159968,
+            "crossover_entropy": 0.018861176122113577,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.973665886534633,
+              "shannon_mid": 11.77366588653463,
+              "shannon_high": 15.373665886534631,
+              "model_fragment": 34.19287190586749
+            },
+            "log2E_grid": {
+              "0.5": 5.77366588653463,
+              "1.0": 11.77366588653463,
+              "1.5": 17.77366588653463,
+              "2.0": 23.77366588653463,
+              "2.5": 29.773665886534634,
+              "3.0": 35.77366588653463,
+              "3.5": 41.77366588653463,
+              "4.0": 47.77366588653463,
+              "4.5": 53.77366588653463
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.470270041110236,
+              "log2E_model": 49.6894760604431,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 35.809121120610044,
+              "log2E_model": 63.0283271399429,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.38978747941223096
+        }
+      },
+      "Z13.circles_distinct+crosshair_null": {
+        "N": 12,
+        "distinct": 9,
+        "multiplicity": 0.75,
+        "classes": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.8682671682777383,
+        "context_lower_bound_used": 1.549887889588754,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": 40.04435001588331,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 4.559218923692018,
+            "crossover_entropy": 1.1699529792810859,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -6.839435751373028,
+              "shannon_mid": -2.039435751373031,
+              "shannon_high": 1.5605642486269704,
+              "model_fragment": 20.37977026795983
+            },
+            "log2E_grid": {
+              "0.5": -8.03943575137303,
+              "1.0": -2.039435751373031,
+              "1.5": 3.960564248626969,
+              "2.0": 9.96056424862697,
+              "2.5": 15.960564248626973,
+              "3.0": 21.960564248626973,
+              "3.5": 27.960564248626973,
+              "4.0": 33.96056424862697,
+              "4.5": 39.960564248626966
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 8.657168403202576,
+              "log2E_model": 35.876374422535434,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 21.99601948270238,
+              "log2E_model": 49.21522550203524,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic": {
+            "log2_compatible": 42.303957463269825,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 6.818826371078533,
+            "crossover_entropy": 0.981652358665543,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -4.579828303986513,
+              "shannon_mid": 0.2201716960134834,
+              "shannon_high": 3.820171696013485,
+              "model_fragment": 22.639377715346345
+            },
+            "log2E_grid": {
+              "0.5": -5.779828303986516,
+              "1.0": 0.2201716960134834,
+              "1.5": 6.220171696013484,
+              "2.0": 12.220171696013484,
+              "2.5": 18.220171696013487,
+              "3.0": 24.220171696013487,
+              "3.5": 30.220171696013487,
+              "4.0": 36.22017169601348,
+              "4.5": 42.22017169601348
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 10.91677585058909,
+              "log2E_model": 38.13598186992195,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 24.255626930088894,
+              "log2E_model": 51.47483294942175,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 42.14736168398615,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 6.662230591794856,
+            "crossover_entropy": 0.9947020069391828,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -4.73642408327019,
+              "shannon_mid": 0.06357591672980645,
+              "shannon_high": 3.663575916729808,
+              "model_fragment": 22.48278193606267
+            },
+            "log2E_grid": {
+              "0.5": -5.936424083270193,
+              "1.0": 0.06357591672980645,
+              "1.5": 6.063575916729807,
+              "2.0": 12.063575916729807,
+              "2.5": 18.06357591672981,
+              "3.0": 24.06357591672981,
+              "3.5": 30.06357591672981,
+              "4.0": 36.0635759167298,
+              "4.5": 42.0635759167298
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 10.760180071305413,
+              "log2E_model": 37.97938609063827,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 24.099031150805217,
+              "log2E_model": 51.318237170138076,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 42.29508151586809,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 6.809950423676799,
+            "crossover_entropy": 0.9823920209490207,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -4.588704251388247,
+              "shannon_mid": 0.2112957486117497,
+              "shannon_high": 3.811295748611751,
+              "model_fragment": 22.63050176794461
+            },
+            "log2E_grid": {
+              "0.5": -5.78870425138825,
+              "1.0": 0.2112957486117497,
+              "1.5": 6.21129574861175,
+              "2.0": 12.21129574861175,
+              "2.5": 18.211295748611754,
+              "3.0": 24.211295748611754,
+              "3.5": 30.211295748611754,
+              "4.0": 36.21129574861175,
+              "4.5": 42.21129574861175
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 10.907899903187356,
+              "log2E_model": 38.127105922520215,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 24.24675098268716,
+              "log2E_model": 51.46595700202002,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 42.303608165633676,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 6.818477073442384,
+            "crossover_entropy": 0.9816814668018887,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -4.580177601622662,
+              "shannon_mid": 0.21982239837733486,
+              "shannon_high": 3.8198223983773363,
+              "model_fragment": 22.639028417710197
+            },
+            "log2E_grid": {
+              "0.5": -5.780177601622665,
+              "1.0": 0.21982239837733486,
+              "1.5": 6.219822398377335,
+              "2.0": 12.219822398377335,
+              "2.5": 18.21982239837734,
+              "3.0": 24.21982239837734,
+              "3.5": 30.21982239837734,
+              "4.0": 36.21982239837733,
+              "4.5": 42.21982239837733
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 10.916426552952942,
+              "log2E_model": 38.1356325722858,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 24.255277632452746,
+              "log2E_model": 51.474483651785604,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 42.30395746170849,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 6.8188263695172004,
+            "crossover_entropy": 0.981652358795654,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -4.579828305547846,
+              "shannon_mid": 0.220171694452151,
+              "shannon_high": 3.8201716944521524,
+              "model_fragment": 22.639377713785013
+            },
+            "log2E_grid": {
+              "0.5": -5.7798283055478485,
+              "1.0": 0.220171694452151,
+              "1.5": 6.2201716944521515,
+              "2.0": 12.220171694452151,
+              "2.5": 18.220171694452155,
+              "3.0": 24.220171694452155,
+              "3.5": 30.220171694452155,
+              "4.0": 36.22017169445215,
+              "4.5": 42.22017169445215
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 10.916775849027758,
+              "log2E_model": 38.135981868360616,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 24.255626928527562,
+              "log2E_model": 51.47483294786042,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 50.21682138944134,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 12.410199446813287,
+            "crossover_entropy": 0.5157046023543135,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 1.011544771748241,
+              "shannon_mid": 5.811544771748238,
+              "shannon_high": 9.41154477174824,
+              "model_fragment": 28.2307507910811
+            },
+            "log2E_grid": {
+              "0.5": -0.18845522825176175,
+              "1.0": 5.811544771748238,
+              "1.5": 11.811544771748238,
+              "2.0": 17.81154477174824,
+              "2.5": 23.811544771748242,
+              "3.0": 29.811544771748242,
+              "3.5": 35.811544771748245,
+              "4.0": 41.811544771748245,
+              "4.5": 47.811544771748245
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 16.508148926323845,
+              "log2E_model": 43.7273549456567,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 29.84700000582365,
+              "log2E_model": 57.066206025156504,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 55.35846109408202,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 17.55183915145396,
+            "crossover_entropy": 0.08723462696759032,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.153184476388915,
+              "shannon_mid": 10.953184476388913,
+              "shannon_high": 14.553184476388914,
+              "model_fragment": 33.372390495721774
+            },
+            "log2E_grid": {
+              "0.5": 4.953184476388913,
+              "1.0": 10.953184476388913,
+              "1.5": 16.953184476388913,
+              "2.0": 22.953184476388913,
+              "2.5": 28.953184476388916,
+              "3.0": 34.95318447638891,
+              "3.5": 40.95318447638891,
+              "4.0": 46.95318447638891,
+              "4.5": 52.95318447638891
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 21.64978863096452,
+              "log2E_model": 48.86899465029738,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 34.98863971046433,
+              "log2E_model": 62.207845729797185,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 46.72147953957911,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 8.914857596951052,
+            "crossover_entropy": 0.806983089842833,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -2.4837970781139944,
+              "shannon_mid": 2.3162029218860027,
+              "shannon_high": 5.916202921886004,
+              "model_fragment": 24.735408941218864
+            },
+            "log2E_grid": {
+              "0.5": -3.6837970781139973,
+              "1.0": 2.3162029218860027,
+              "1.5": 8.316202921886003,
+              "2.0": 14.316202921886003,
+              "2.5": 20.316202921886006,
+              "3.0": 26.316202921886006,
+              "3.5": 32.316202921886,
+              "4.0": 38.316202921886,
+              "4.5": 44.316202921886
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 13.012807076461609,
+              "log2E_model": 40.23201309579447,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 26.351658155961413,
+              "log2E_model": 53.570864175294275,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 56.178942504227734,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 18.37232056159968,
+            "crossover_entropy": 0.018861176122113577,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.973665886534633,
+              "shannon_mid": 11.77366588653463,
+              "shannon_high": 15.373665886534631,
+              "model_fragment": 34.19287190586749
+            },
+            "log2E_grid": {
+              "0.5": 5.77366588653463,
+              "1.0": 11.77366588653463,
+              "1.5": 17.77366588653463,
+              "2.0": 23.77366588653463,
+              "2.5": 29.773665886534634,
+              "3.0": 35.77366588653463,
+              "3.5": 41.77366588653463,
+              "4.0": 47.77366588653463,
+              "4.5": 53.77366588653463
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.470270041110236,
+              "log2E_model": 49.6894760604431,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 28.835455234075408,
+              "log2E_low": 35.809121120610044,
+              "log2E_model": 63.0283271399429,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.38978747941223096
+        }
+      },
+      "Z32.canonical": {
+        "N": 32,
+        "distinct": 29,
+        "multiplicity": 0.90625,
+        "classes": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.6816236393021424,
+        "context_lower_bound_used": 0.9562079585957828,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": -Infinity,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": false,
+            "verdict": "impossible (more distinct symbols than letters)"
+          },
+          "homophonic": {
+            "log2_compatible": 136.31275182609167,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 18.818826371078547,
+            "crossover_entropy": 0.3681196344995783,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 7.420171696013487,
+              "shannon_mid": 20.220171696013498,
+              "shannon_high": 29.820171696013492,
+              "model_fragment": 74.03212815368205
+            },
+            "log2E_grid": {
+              "0.5": 4.220171696013498,
+              "1.0": 20.220171696013498,
+              "1.5": 36.220171696013495,
+              "2.0": 52.220171696013495,
+              "2.5": 68.2201716960135,
+              "3.0": 84.2201716960135,
+              "3.5": 100.2201716960135,
+              "4.0": 116.2201716960135,
+              "4.5": 132.2201716960135
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.91677585058909,
+              "log2E_model": 89.52873230825766,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 125.08343534837378,
+              "log2E_model": 191.69539180604235,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 130.6466050930114,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 13.152679637998279,
+            "crossover_entropy": 0.5451867199083367,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 1.7540249629332183,
+              "shannon_mid": 14.55402496293323,
+              "shannon_high": 24.154024962933224,
+              "model_fragment": 68.36598142060178
+            },
+            "log2E_grid": {
+              "0.5": -1.4459750370667703,
+              "1.0": 14.55402496293323,
+              "1.5": 30.55402496293323,
+              "2.0": 46.55402496293323,
+              "2.5": 62.55402496293323,
+              "3.0": 78.55402496293323,
+              "3.5": 94.55402496293323,
+              "4.0": 110.55402496293323,
+              "4.5": 126.55402496293323
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 17.250629117508822,
+              "log2E_model": 83.86258557517739,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 119.41728861529351,
+              "log2E_model": 186.02924507296208,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 135.2817685556408,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 17.787843100627686,
+            "crossover_entropy": 0.4003378617011677,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.389188425562626,
+              "shannon_mid": 19.189188425562637,
+              "shannon_high": 28.78918842556263,
+              "model_fragment": 73.00114488323119
+            },
+            "log2E_grid": {
+              "0.5": 3.189188425562637,
+              "1.0": 19.189188425562637,
+              "1.5": 35.189188425562634,
+              "2.0": 51.189188425562634,
+              "2.5": 67.18918842556263,
+              "3.0": 83.18918842556263,
+              "3.5": 99.18918842556263,
+              "4.0": 115.18918842556263,
+              "4.5": 131.18918842556263
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 21.88579258013823,
+              "log2E_model": 88.4977490378068,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 124.05245207792292,
+              "log2E_model": 190.6644085355915,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 136.13376807851122,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 18.6398426234981,
+            "crossover_entropy": 0.37371287661146724,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 7.241187948433041,
+              "shannon_mid": 20.041187948433052,
+              "shannon_high": 29.641187948433046,
+              "model_fragment": 73.8531444061016
+            },
+            "log2E_grid": {
+              "0.5": 4.041187948433052,
+              "1.0": 20.041187948433052,
+              "1.5": 36.04118794843305,
+              "2.0": 52.04118794843305,
+              "2.5": 68.04118794843305,
+              "3.0": 84.04118794843305,
+              "3.5": 100.04118794843305,
+              "4.0": 116.04118794843305,
+              "4.5": 132.04118794843305
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.737792103008644,
+              "log2E_model": 89.34974856067721,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 124.90445160079334,
+              "log2E_model": 191.5164080584619,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 136.3123791668827,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 18.81845371186957,
+            "crossover_entropy": 0.36813128009985885,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 7.419799036804509,
+              "shannon_mid": 20.21979903680452,
+              "shannon_high": 29.819799036804515,
+              "model_fragment": 74.03175549447307
+            },
+            "log2E_grid": {
+              "0.5": 4.21979903680452,
+              "1.0": 20.21979903680452,
+              "1.5": 36.21979903680452,
+              "2.0": 52.21979903680452,
+              "2.5": 68.21979903680452,
+              "3.0": 84.21979903680452,
+              "3.5": 100.21979903680452,
+              "4.0": 116.21979903680452,
+              "4.5": 132.21979903680452
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.916403191380113,
+              "log2E_model": 89.52835964904868,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 125.0830626891648,
+              "log2E_model": 191.69501914683337,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 126.13739030524019,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 6.321973999790302,
+            "crossover_entropy": 0.7586462711023358,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -5.076680675274758,
+              "shannon_mid": 7.723319324725253,
+              "shannon_high": 17.323319324725247,
+              "model_fragment": 61.53527578239381
+            },
+            "log2E_grid": {
+              "0.5": -8.276680675274747,
+              "1.0": 7.723319324725253,
+              "1.5": 23.723319324725253,
+              "2.0": 39.72331932472525,
+              "2.5": 55.72331932472525,
+              "3.0": 71.72331932472525,
+              "3.5": 87.72331932472525,
+              "4.0": 103.72331932472525,
+              "4.5": 119.72331932472525
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 10.419923479300845,
+              "log2E_model": 77.03187993696942,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 112.58658297708554,
+              "log2E_model": 179.1985394347541,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 136.39543857140097,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 16.580022265951087,
+            "crossover_entropy": 0.4380822627848113,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 5.181367590886026,
+              "shannon_mid": 17.981367590886038,
+              "shannon_high": 27.581367590886032,
+              "model_fragment": 71.7933240485546
+            },
+            "log2E_grid": {
+              "0.5": 1.9813675908860375,
+              "1.0": 17.981367590886038,
+              "1.5": 33.98136759088604,
+              "2.0": 49.98136759088604,
+              "2.5": 65.98136759088604,
+              "3.0": 81.98136759088604,
+              "3.5": 97.98136759088604,
+              "4.0": 113.98136759088604,
+              "4.5": 129.98136759088604
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 20.67797174546163,
+              "log2E_model": 87.2899282031302,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 122.84463124324633,
+              "log2E_model": 189.4565877009149,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 136.52284703055028,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 16.707430725100394,
+            "crossover_entropy": 0.43410074843639546,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 5.308776050035334,
+              "shannon_mid": 18.108776050035345,
+              "shannon_high": 27.70877605003534,
+              "model_fragment": 71.9207325077039
+            },
+            "log2E_grid": {
+              "0.5": 2.1087760500353454,
+              "1.0": 18.108776050035345,
+              "1.5": 34.108776050035345,
+              "2.0": 50.108776050035345,
+              "2.5": 66.10877605003535,
+              "3.0": 82.10877605003535,
+              "3.5": 98.10877605003535,
+              "4.0": 114.10877605003535,
+              "4.5": 130.10877605003535
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 20.805380204610938,
+              "log2E_model": 87.41733666227951,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 122.97203970239563,
+              "log2E_model": 189.5839961600642,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 143.09900096149502,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 23.283584656045136,
+            "crossover_entropy": 0.2285959380943723,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 11.884929980980075,
+              "shannon_mid": 24.684929980980087,
+              "shannon_high": 34.28492998098008,
+              "model_fragment": 78.49688643864864
+            },
+            "log2E_grid": {
+              "0.5": 8.684929980980087,
+              "1.0": 24.684929980980087,
+              "1.5": 40.68492998098009,
+              "2.0": 56.68492998098009,
+              "2.5": 72.68492998098009,
+              "3.0": 88.68492998098009,
+              "3.5": 104.68492998098009,
+              "4.0": 120.68492998098009,
+              "4.5": 136.6849299809801
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 27.38153413555568,
+              "log2E_model": 93.99349059322425,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 129.54819363334036,
+              "log2E_model": 196.16015009100894,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.42949515362306173
+        }
+      },
+      "Z32.crosshair_null": {
+        "N": 31,
+        "distinct": 28,
+        "multiplicity": 0.9032258064516129,
+        "classes": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.6936898623945775,
+        "context_lower_bound_used": 0.9676985379053241,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": -Infinity,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": false,
+            "verdict": "impossible (more distinct symbols than letters)"
+          },
+          "homophonic": {
+            "log2_compatible": 131.61231210795057,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 18.21882637107854,
+            "crossover_entropy": 0.3799944614189199,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.820171696013478,
+              "shannon_mid": 19.220171696013498,
+              "shannon_high": 28.52017169601348,
+              "model_fragment": 71.7245574302454
+            },
+            "log2E_grid": {
+              "0.5": 3.7201716960134976,
+              "1.0": 19.220171696013498,
+              "1.5": 34.720171696013495,
+              "2.0": 50.220171696013495,
+              "2.5": 65.7201716960135,
+              "3.0": 81.2201716960135,
+              "3.5": 96.7201716960135,
+              "4.0": 112.2201716960135,
+              "4.5": 127.7201716960135
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.31677585058908,
+              "log2E_model": 87.221161584821,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 119.48343534837377,
+              "log2E_model": 184.38782108260568,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 126.5204069977062,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 13.12692126083417,
+            "crossover_entropy": 0.5442494649751897,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 1.7282665857691089,
+              "shannon_mid": 14.12826658576913,
+              "shannon_high": 23.428266585769112,
+              "model_fragment": 66.63265232000103
+            },
+            "log2E_grid": {
+              "0.5": -1.3717334142308713,
+              "1.0": 14.12826658576913,
+              "1.5": 29.62826658576913,
+              "2.0": 45.128266585769126,
+              "2.5": 60.628266585769126,
+              "3.0": 76.12826658576913,
+              "3.5": 91.62826658576913,
+              "4.0": 107.12826658576913,
+              "4.5": 122.62826658576913
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 17.224870740344713,
+              "log2E_model": 82.12925647457664,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 114.3915302381294,
+              "log2E_model": 179.29591597236134,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 130.70644611905203,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 17.312960382179998,
+            "crossover_entropy": 0.40921594493177604,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 5.914305707114938,
+              "shannon_mid": 18.314305707114958,
+              "shannon_high": 27.61430570711494,
+              "model_fragment": 70.81869144134686
+            },
+            "log2E_grid": {
+              "0.5": 2.8143057071149573,
+              "1.0": 18.314305707114958,
+              "1.5": 33.814305707114954,
+              "2.0": 49.314305707114954,
+              "2.5": 64.81430570711495,
+              "3.0": 80.31430570711495,
+              "3.5": 95.81430570711495,
+              "4.0": 111.31430570711495,
+              "4.5": 126.81430570711495
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 21.41090986169054,
+              "log2E_model": 86.31529559592246,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 118.57756935947523,
+              "log2E_model": 183.48195509370714,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 131.46000466026194,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 18.06651892338991,
+            "crossover_entropy": 0.38490760489274667,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.66786424832485,
+              "shannon_mid": 19.06786424832487,
+              "shannon_high": 28.367864248324853,
+              "model_fragment": 71.57224998255677
+            },
+            "log2E_grid": {
+              "0.5": 3.5678642483248697,
+              "1.0": 19.06786424832487,
+              "1.5": 34.56786424832487,
+              "2.0": 50.06786424832487,
+              "2.5": 65.56786424832487,
+              "3.0": 81.06786424832487,
+              "3.5": 96.56786424832487,
+              "4.0": 112.06786424832487,
+              "4.5": 127.56786424832487
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.164468402900454,
+              "log2E_model": 87.06885413713238,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 119.33112790068515,
+              "log2E_model": 184.23551363491708,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 131.61203279919397,
+            "coincidence_correction_log2": 2.321490850436763,
+            "possible": true,
+            "log2E_context_lower_bound": 18.218547062321935,
+            "crossover_entropy": 0.3800034713788101,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 6.819892387256875,
+              "shannon_mid": 19.219892387256895,
+              "shannon_high": 28.519892387256878,
+              "model_fragment": 71.7242781214888
+            },
+            "log2E_grid": {
+              "0.5": 3.7198923872568943,
+              "1.0": 19.219892387256895,
+              "1.5": 34.71989238725689,
+              "2.0": 50.21989238725689,
+              "2.5": 65.71989238725689,
+              "3.0": 81.21989238725689,
+              "3.5": 96.71989238725689,
+              "4.0": 112.21989238725689,
+              "4.5": 127.71989238725689
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 22.31649654183248,
+              "log2E_model": 87.2208822760644,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 119.48315603961717,
+              "log2E_model": 184.38754177384908,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 126.13739030524019,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 10.422413717931391,
+            "crossover_entropy": 0.6314916437785048,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -0.976240957133669,
+              "shannon_mid": 11.423759042866351,
+              "shannon_high": 20.723759042866334,
+              "model_fragment": 63.92814477709825
+            },
+            "log2E_grid": {
+              "0.5": -4.076240957133649,
+              "1.0": 11.423759042866351,
+              "1.5": 26.92375904286635,
+              "2.0": 42.42375904286635,
+              "2.5": 57.92375904286635,
+              "3.0": 73.42375904286635,
+              "3.5": 88.92375904286635,
+              "4.0": 104.42375904286635,
+              "4.5": 119.92375904286635
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 14.520363197441934,
+              "log2E_model": 79.42474893167385,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 111.68702269522663,
+              "log2E_model": 176.59140842945854,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 136.39543857140097,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 20.680461984092176,
+            "crossover_entropy": 0.30058686099912446,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 9.281807309027116,
+              "shannon_mid": 21.681807309027135,
+              "shannon_high": 30.98180730902712,
+              "model_fragment": 74.18619304325904
+            },
+            "log2E_grid": {
+              "0.5": 6.1818073090271355,
+              "1.0": 21.681807309027135,
+              "1.5": 37.181807309027135,
+              "2.0": 52.681807309027135,
+              "2.5": 68.18180730902714,
+              "3.0": 83.68180730902714,
+              "3.5": 99.18180730902714,
+              "4.0": 114.68180730902714,
+              "4.5": 130.18180730902714
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 24.77841146360272,
+              "log2E_model": 89.68279719783465,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 121.94507096138742,
+              "log2E_model": 186.84945669561932,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 136.52284703055028,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 20.807870443241484,
+            "crossover_entropy": 0.2964769107039862,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 9.409215768176423,
+              "shannon_mid": 21.809215768176443,
+              "shannon_high": 31.109215768176426,
+              "model_fragment": 74.31360150240835
+            },
+            "log2E_grid": {
+              "0.5": 6.309215768176443,
+              "1.0": 21.809215768176443,
+              "1.5": 37.30921576817644,
+              "2.0": 52.80921576817644,
+              "2.5": 68.30921576817644,
+              "3.0": 83.80921576817644,
+              "3.5": 99.30921576817644,
+              "4.0": 114.80921576817644,
+              "4.5": 130.30921576817644
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 24.905819922752027,
+              "log2E_model": 89.81020565698395,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 122.07247942053672,
+              "log2E_model": 186.97686515476863,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 138.575439005438,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 22.860462418129202,
+            "crossover_entropy": 0.2302642663527692,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 11.461807743064142,
+              "shannon_mid": 23.861807743064162,
+              "shannon_high": 33.161807743064145,
+              "model_fragment": 76.36619347729606
+            },
+            "log2E_grid": {
+              "0.5": 8.361807743064162,
+              "1.0": 23.861807743064162,
+              "1.5": 39.36180774306416,
+              "2.0": 54.86180774306416,
+              "2.5": 70.36180774306416,
+              "3.0": 85.86180774306416,
+              "3.5": 101.36180774306416,
+              "4.0": 116.86180774306416,
+              "4.5": 132.36180774306416
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 26.958411897639746,
+              "log2E_model": 91.86279763187167,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 124.12507139542444,
+              "log2E_model": 189.02945712965635,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.42692811227885175
+        }
+      },
+      "Z32.squares_merged": {
+        "N": 32,
+        "distinct": 28,
+        "multiplicity": 0.875,
+        "classes": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.6816236393021424,
+        "context_lower_bound_used": 0.9562079585957828,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": -Infinity,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": false,
+            "verdict": "impossible (more distinct symbols than letters)"
+          },
+          "homophonic": {
+            "log2_compatible": 131.61231210795057,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 14.89221693641637,
+            "crossover_entropy": 0.49082617933277106,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 3.4935622613513093,
+              "shannon_mid": 16.29356226135132,
+              "shannon_high": 25.893562261351313,
+              "model_fragment": 70.10551871901988
+            },
+            "log2E_grid": {
+              "0.5": 0.2935622613513207,
+              "1.0": 16.29356226135132,
+              "1.5": 32.29356226135132,
+              "2.0": 48.29356226135132,
+              "2.5": 64.29356226135133,
+              "3.0": 80.29356226135133,
+              "3.5": 96.29356226135133,
+              "4.0": 112.29356226135133,
+              "4.5": 128.29356226135133
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.990166415926915,
+              "log2E_model": 85.60212287359549,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 121.15682591371161,
+              "log2E_model": 187.76878237138018,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 126.5204069977062,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 9.800311826172,
+            "crossover_entropy": 0.6499482140279076,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -1.5983428488930596,
+              "shannon_mid": 11.201657151106952,
+              "shannon_high": 20.801657151106944,
+              "model_fragment": 65.01361360877551
+            },
+            "log2E_grid": {
+              "0.5": -4.798342848893048,
+              "1.0": 11.201657151106952,
+              "1.5": 27.20165715110695,
+              "2.0": 43.20165715110695,
+              "2.5": 59.20165715110695,
+              "3.0": 75.20165715110696,
+              "3.5": 91.20165715110696,
+              "4.0": 107.20165715110696,
+              "4.5": 123.20165715110696
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 13.898261305682544,
+              "log2E_model": 80.51021776335112,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 116.06492080346725,
+              "log2E_model": 182.67687726113581,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 130.70644611905203,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 13.98635094751783,
+            "crossover_entropy": 0.5191344914858504,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.587696272452769,
+              "shannon_mid": 15.38769627245278,
+              "shannon_high": 24.987696272452773,
+              "model_fragment": 69.19965273012134
+            },
+            "log2E_grid": {
+              "0.5": -0.6123037275472196,
+              "1.0": 15.38769627245278,
+              "1.5": 31.38769627245278,
+              "2.0": 47.38769627245278,
+              "2.5": 63.38769627245278,
+              "3.0": 79.38769627245279,
+              "3.5": 95.38769627245279,
+              "4.0": 111.38769627245279,
+              "4.5": 127.38769627245279
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.084300427028374,
+              "log2E_model": 84.69625688469695,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 120.25095992481307,
+              "log2E_model": 186.86291638248164,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 131.46000466026194,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 14.739909488727742,
+            "crossover_entropy": 0.4955857870730407,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 3.3412548136626814,
+              "shannon_mid": 16.14125481366269,
+              "shannon_high": 25.741254813662685,
+              "model_fragment": 69.95321127133126
+            },
+            "log2E_grid": {
+              "0.5": 0.14125481366269277,
+              "1.0": 16.14125481366269,
+              "1.5": 32.14125481366269,
+              "2.0": 48.14125481366269,
+              "2.5": 64.1412548136627,
+              "3.0": 80.1412548136627,
+              "3.5": 96.1412548136627,
+              "4.0": 112.1412548136627,
+              "4.5": 128.1412548136627
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.837858968238287,
+              "log2E_model": 85.44981542590686,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 121.00451846602299,
+              "log2E_model": 187.61647492369156,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 131.61203279919397,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 14.891937627659766,
+            "crossover_entropy": 0.4908349077314149,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 3.493282952594706,
+              "shannon_mid": 16.293282952594716,
+              "shannon_high": 25.89328295259471,
+              "model_fragment": 70.10523941026328
+            },
+            "log2E_grid": {
+              "0.5": 0.29328295259471737,
+              "1.0": 16.293282952594716,
+              "1.5": 32.293282952594716,
+              "2.0": 48.293282952594716,
+              "2.5": 64.29328295259472,
+              "3.0": 80.29328295259472,
+              "3.5": 96.29328295259472,
+              "4.0": 112.29328295259472,
+              "4.5": 128.29328295259472
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.98988710717031,
+              "log2E_model": 85.60184356483889,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 121.15654660495501,
+              "log2E_model": 187.76850306262358,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 126.13739030524019,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 6.321973999790302,
+            "crossover_entropy": 0.7586462711023358,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -5.076680675274758,
+              "shannon_mid": 7.723319324725253,
+              "shannon_high": 17.323319324725247,
+              "model_fragment": 61.53527578239381
+            },
+            "log2E_grid": {
+              "0.5": -8.276680675274747,
+              "1.0": 7.723319324725253,
+              "1.5": 23.723319324725253,
+              "2.0": 39.72331932472525,
+              "2.5": 55.72331932472525,
+              "3.0": 71.72331932472525,
+              "3.5": 87.72331932472525,
+              "4.0": 103.72331932472525,
+              "4.5": 119.72331932472525
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 10.419923479300845,
+              "log2E_model": 77.03187993696942,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 112.58658297708554,
+              "log2E_model": 179.1985394347541,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 136.39543857140097,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 16.580022265951087,
+            "crossover_entropy": 0.4380822627848113,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 5.181367590886026,
+              "shannon_mid": 17.981367590886038,
+              "shannon_high": 27.581367590886032,
+              "model_fragment": 71.7933240485546
+            },
+            "log2E_grid": {
+              "0.5": 1.9813675908860375,
+              "1.0": 17.981367590886038,
+              "1.5": 33.98136759088604,
+              "2.0": 49.98136759088604,
+              "2.5": 65.98136759088604,
+              "3.0": 81.98136759088604,
+              "3.5": 97.98136759088604,
+              "4.0": 113.98136759088604,
+              "4.5": 129.98136759088604
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 20.67797174546163,
+              "log2E_model": 87.2899282031302,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 122.84463124324633,
+              "log2E_model": 189.4565877009149,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 136.52284703055028,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 16.707430725100394,
+            "crossover_entropy": 0.43410074843639546,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 5.308776050035334,
+              "shannon_mid": 18.108776050035345,
+              "shannon_high": 27.70877605003534,
+              "model_fragment": 71.9207325077039
+            },
+            "log2E_grid": {
+              "0.5": 2.1087760500353454,
+              "1.0": 18.108776050035345,
+              "1.5": 34.108776050035345,
+              "2.0": 50.108776050035345,
+              "2.5": 66.10877605003535,
+              "3.0": 82.10877605003535,
+              "3.5": 98.10877605003535,
+              "4.0": 114.10877605003535,
+              "4.5": 130.10877605003535
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 20.805380204610938,
+              "log2E_model": 87.41733666227951,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 122.97203970239563,
+              "log2E_model": 189.5839961600642,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 143.09900096149502,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 23.283584656045136,
+            "crossover_entropy": 0.2285959380943723,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 11.884929980980075,
+              "shannon_mid": 24.684929980980087,
+              "shannon_high": 34.28492998098008,
+              "model_fragment": 78.49688643864864
+            },
+            "log2E_grid": {
+              "0.5": 8.684929980980087,
+              "1.0": 24.684929980980087,
+              "1.5": 40.68492998098009,
+              "2.0": 56.68492998098009,
+              "2.5": 72.68492998098009,
+              "3.0": 88.68492998098009,
+              "3.5": 104.68492998098009,
+              "4.0": 120.68492998098009,
+              "4.5": 136.6849299809801
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 27.38153413555568,
+              "log2E_model": 93.99349059322425,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 117.6632636523603,
+              "log2E_low": 129.54819363334036,
+              "log2E_model": 196.16015009100894,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.42949515362306173
+        }
+      },
+      "Z32.crosshair_null+squares_merged": {
+        "N": 31,
+        "distinct": 27,
+        "multiplicity": 0.8709677419354839,
+        "classes": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "model_fragment_entropy_used": 2.6936898623945775,
+        "context_lower_bound_used": 0.9676985379053241,
+        "families": {
+          "monoalphabetic": {
+            "log2_compatible": -Infinity,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": false,
+            "verdict": "impossible (more distinct symbols than letters)"
+          },
+          "homophonic": {
+            "log2_compatible": 126.91187238980947,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 14.292216936416361,
+            "crossover_entropy": 0.5066592818918929,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.893562261351301,
+              "shannon_mid": 15.29356226135132,
+              "shannon_high": 24.593562261351302,
+              "model_fragment": 67.79794799558323
+            },
+            "log2E_grid": {
+              "0.5": -0.20643773864867931,
+              "1.0": 15.29356226135132,
+              "1.5": 30.79356226135132,
+              "2.0": 46.29356226135132,
+              "2.5": 61.79356226135132,
+              "3.0": 77.29356226135133,
+              "3.5": 92.79356226135133,
+              "4.0": 108.29356226135133,
+              "4.5": 123.79356226135133
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.390166415926906,
+              "log2E_model": 83.29455215015884,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 115.5568259137116,
+              "log2E_model": 180.46121164794351,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=2)": {
+            "log2_compatible": 122.35182988907445,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 9.732174435681339,
+            "crossover_entropy": 0.6537574270768935,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -1.6664802393837217,
+              "shannon_mid": 10.733519760616298,
+              "shannon_high": 20.03351976061628,
+              "model_fragment": 63.23790549484819
+            },
+            "log2E_grid": {
+              "0.5": -4.766480239383702,
+              "1.0": 10.733519760616298,
+              "1.5": 26.233519760616296,
+              "2.0": 41.733519760616296,
+              "2.5": 57.233519760616296,
+              "3.0": 72.7335197606163,
+              "3.5": 88.2335197606163,
+              "4.0": 103.7335197606163,
+              "4.5": 119.2335197606163
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 13.830123915191882,
+              "log2E_model": 78.7345096494238,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 110.99678341297658,
+              "log2E_model": 175.9011691472085,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=3)": {
+            "log2_compatible": 126.12008257292014,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 13.500427119527027,
+            "crossover_entropy": 0.5322008888883234,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.1017724444619663,
+              "shannon_mid": 14.501772444461986,
+              "shannon_high": 23.801772444461967,
+              "model_fragment": 67.00615817869388
+            },
+            "log2E_grid": {
+              "0.5": -0.9982275555380138,
+              "1.0": 14.501772444461986,
+              "1.5": 30.001772444461984,
+              "2.0": 45.501772444461984,
+              "2.5": 61.001772444461984,
+              "3.0": 76.50177244446198,
+              "3.5": 92.00177244446198,
+              "4.0": 107.50177244446198,
+              "4.5": 123.00177244446199
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 17.59837659903757,
+              "log2E_model": 82.50276233326949,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 114.76503609682227,
+              "log2E_model": 179.6694218310542,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=4)": {
+            "log2_compatible": 126.78318717356616,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 14.163531720173049,
+            "crossover_entropy": 0.5108104178997426,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.7648770451079887,
+              "shannon_mid": 15.164877045108009,
+              "shannon_high": 24.46487704510799,
+              "model_fragment": 67.6692627793399
+            },
+            "log2E_grid": {
+              "0.5": -0.3351229548919914,
+              "1.0": 15.164877045108009,
+              "1.5": 30.664877045108007,
+              "2.0": 46.16487704510801,
+              "2.5": 61.66487704510801,
+              "3.0": 77.164877045108,
+              "3.5": 92.664877045108,
+              "4.0": 108.164877045108,
+              "4.5": 123.66487704510801
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.261481199683594,
+              "log2E_model": 83.16586693391551,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 115.4281406974683,
+              "log2E_model": 180.33252643170022,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "homophonic_k(k=7)": {
+            "log2_compatible": 126.91166589075672,
+            "coincidence_correction_log2": 3.095321133915684,
+            "possible": true,
+            "log2E_context_lower_bound": 14.29201043736361,
+            "crossover_entropy": 0.5066659431516589,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 2.8933557622985493,
+              "shannon_mid": 15.29335576229857,
+              "shannon_high": 24.59335576229855,
+              "model_fragment": 67.79774149653048
+            },
+            "log2E_grid": {
+              "0.5": -0.2066442377014308,
+              "1.0": 15.29335576229857,
+              "1.5": 30.793355762298567,
+              "2.0": 46.29335576229857,
+              "2.5": 61.79335576229857,
+              "3.0": 77.29335576229857,
+              "3.5": 92.79335576229857,
+              "4.0": 108.29335576229857,
+              "4.5": 123.79335576229857
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 18.389959916874155,
+              "log2E_model": 83.29434565110608,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 115.55661941465885,
+              "log2E_model": 180.46100514889076,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=2)": {
+            "log2_compatible": 126.13739030524019,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 10.422413717931391,
+            "crossover_entropy": 0.6314916437785048,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": -0.976240957133669,
+              "shannon_mid": 11.423759042866351,
+              "shannon_high": 20.723759042866334,
+              "model_fragment": 63.92814477709825
+            },
+            "log2E_grid": {
+              "0.5": -4.076240957133649,
+              "1.0": 11.423759042866351,
+              "1.5": 26.92375904286635,
+              "2.0": 42.42375904286635,
+              "2.5": 57.92375904286635,
+              "3.0": 73.42375904286635,
+              "3.5": 88.92375904286635,
+              "4.0": 104.42375904286635,
+              "4.5": 119.92375904286635
+            },
+            "verdict": "depends on entropy",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 14.520363197441934,
+              "log2E_model": 79.42474893167385,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 111.68702269522663,
+              "log2E_model": 176.59140842945854,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=3)": {
+            "log2_compatible": 136.39543857140097,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 20.680461984092176,
+            "crossover_entropy": 0.30058686099912446,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 9.281807309027116,
+              "shannon_mid": 21.681807309027135,
+              "shannon_high": 30.98180730902712,
+              "model_fragment": 74.18619304325904
+            },
+            "log2E_grid": {
+              "0.5": 6.1818073090271355,
+              "1.0": 21.681807309027135,
+              "1.5": 37.181807309027135,
+              "2.0": 52.681807309027135,
+              "2.5": 68.18180730902714,
+              "3.0": 83.68180730902714,
+              "3.5": 99.18180730902714,
+              "4.0": 114.68180730902714,
+              "4.5": 130.18180730902714
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 24.77841146360272,
+              "log2E_model": 89.68279719783465,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 121.94507096138742,
+              "log2E_model": 186.84945669561932,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=5)": {
+            "log2_compatible": 136.52284703055028,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 20.807870443241484,
+            "crossover_entropy": 0.2964769107039862,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 9.409215768176423,
+              "shannon_mid": 21.809215768176443,
+              "shannon_high": 31.109215768176426,
+              "model_fragment": 74.31360150240835
+            },
+            "log2E_grid": {
+              "0.5": 6.309215768176443,
+              "1.0": 21.809215768176443,
+              "1.5": 37.30921576817644,
+              "2.0": 52.80921576817644,
+              "2.5": 68.30921576817644,
+              "3.0": 83.80921576817644,
+              "3.5": 99.30921576817644,
+              "4.0": 114.80921576817644,
+              "4.5": 130.30921576817644
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 24.905819922752027,
+              "log2E_model": 89.81020565698395,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 122.07247942053672,
+              "log2E_model": 186.97686515476863,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          },
+          "periodic_poly(p=8)": {
+            "log2_compatible": 138.575439005438,
+            "coincidence_correction_log2": 0.0,
+            "possible": true,
+            "log2E_context_lower_bound": 22.860462418129202,
+            "crossover_entropy": 0.2302642663527692,
+            "verdict_context_aware": "not unique (robust)",
+            "log2E": {
+              "shannon_low": 11.461807743064142,
+              "shannon_mid": 23.861807743064162,
+              "shannon_high": 33.161807743064145,
+              "model_fragment": 76.36619347729606
+            },
+            "log2E_grid": {
+              "0.5": 8.361807743064162,
+              "1.0": 23.861807743064162,
+              "1.5": 39.36180774306416,
+              "2.0": 54.86180774306416,
+              "2.5": 70.36180774306416,
+              "3.0": 85.86180774306416,
+              "3.5": 101.36180774306416,
+              "4.0": 116.86180774306416,
+              "4.5": 132.36180774306416
+            },
+            "verdict": "not unique (robust)",
+            "with_columnar_transposition": {
+              "log2_keys": 15.496604154575603,
+              "log2E_low": 26.958411897639746,
+              "log2E_model": 91.86279763187167,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            },
+            "with_any_transposition": {
+              "log2_keys": 112.6632636523603,
+              "log2E_low": 124.12507139542444,
+              "log2E_model": 189.02945712965635,
+              "verdict": "not unique (robust)",
+              "verdict_context_aware": "not unique (robust)"
+            }
+          }
+        },
+        "homophonic_critical_multiplicity": {
+          "shannon_low": 0.8723523678679822,
+          "model_fragment": 0.42692811227885175
+        }
+      }
+    },
+    "z32_alphabets": {
+      "Z32.canonical": {
+        "letters|f=0.0|monoalphabetic": {
+          "possible": false,
+          "verdict": "impossible (more distinct symbols than plaintext symbols)"
+        },
+        "letters|f=0.0|homophonic": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 136.31275182609167,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6816236393021424,
+          "log2E_low": 7.420171696013487,
+          "log2E_model": 74.03212815368205,
+          "entropy_context_lower_bound": 0.9562079585957828,
+          "log2E_context_lower_bound": 18.818826371078547,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters|f=0.0|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 130.6466050930114,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6816236393021424,
+          "log2E_low": 1.7540249629332183,
+          "log2E_model": 68.36598142060178,
+          "entropy_context_lower_bound": 0.9562079585957828,
+          "log2E_context_lower_bound": 13.152679637998279,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 125.7951206129691,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2146496784499456,
+          "log2E_low": 6.173977060741457,
+          "log2E_model": 66.12473787264315,
+          "entropy_context_lower_bound": 1.6617755658142221,
+          "log2E_context_lower_bound": 16.432766268300007,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 149.92782504182705,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2146496784499456,
+          "log2E_low": 30.306681489599406,
+          "log2E_model": 90.2574423015011,
+          "entropy_context_lower_bound": 1.6617755658142221,
+          "log2E_context_lower_bound": 40.565470697157956,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 146.88912417374843,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2146496784499456,
+          "log2E_low": 27.267980621520785,
+          "log2E_model": 87.21874143342248,
+          "entropy_context_lower_bound": 1.6617755658142221,
+          "log2E_context_lower_bound": 37.526769829079335,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 125.7951206129691,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6529778776575803,
+          "log2E_low": 29.209244872956777,
+          "log2E_model": 79.16821221620819,
+          "entropy_context_lower_bound": 2.3589161171278104,
+          "log2E_context_lower_bound": 37.75823587925555,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 149.92782504182705,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6529778776575803,
+          "log2E_low": 53.34194930181472,
+          "log2E_model": 103.30091664506614,
+          "entropy_context_lower_bound": 2.3589161171278104,
+          "log2E_context_lower_bound": 61.8909403081135,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 146.88912417374843,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6529778776575803,
+          "log2E_low": 50.3032484337361,
+          "log2E_model": 100.26221577698752,
+          "entropy_context_lower_bound": 2.3589161171278104,
+          "log2E_context_lower_bound": 58.85223944003488,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 125.7951206129691,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.001775867094752,
+          "log2E_low": 56.83969191780069,
+          "log2E_model": 90.14567014663496,
+          "entropy_context_lower_bound": 3.1390680267415725,
+          "log2E_context_lower_bound": 62.539019255333216,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 149.92782504182705,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.001775867094752,
+          "log2E_low": 80.97239634665864,
+          "log2E_model": 114.2783745754929,
+          "entropy_context_lower_bound": 3.1390680267415725,
+          "log2E_context_lower_bound": 86.67172368419116,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 146.88912417374843,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.001775867094752,
+          "log2E_low": 77.93369547858002,
+          "log2E_model": 111.23967370741428,
+          "entropy_context_lower_bound": 3.1390680267415725,
+          "log2E_context_lower_bound": 83.63302281611254,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 133.90854709082424,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.26319236116697,
+          "log2E_low": 11.409832203337618,
+          "log2E_model": 71.36059301523933,
+          "entropy_context_lower_bound": 1.7103182485312463,
+          "log2E_context_lower_bound": 21.66862141089617,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 154.33591475173353,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.26319236116697,
+          "log2E_low": 31.8371998642469,
+          "log2E_model": 91.78796067614861,
+          "entropy_context_lower_bound": 1.7103182485312463,
+          "log2E_context_lower_bound": 42.095989071805455,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 151.8410014474366,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.26319236116697,
+          "log2E_low": 29.342286559949986,
+          "log2E_model": 89.2930473718517,
+          "entropy_context_lower_bound": 1.7103182485312463,
+          "log2E_context_lower_bound": 39.60107576750854,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 133.90854709082424,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.774334584450141,
+          "log2E_low": 36.6154645027744,
+          "log2E_model": 86.57443184602582,
+          "entropy_context_lower_bound": 2.480272823920371,
+          "log2E_context_lower_bound": 45.16445550907318,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 154.33591475173353,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.774334584450141,
+          "log2E_low": 57.042832163683684,
+          "log2E_model": 107.0017995069351,
+          "entropy_context_lower_bound": 2.480272823920371,
+          "log2E_context_lower_bound": 65.59182316998246,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 151.8410014474366,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.774334584450141,
+          "log2E_low": 54.54791885938677,
+          "log2E_model": 104.50688620263819,
+          "entropy_context_lower_bound": 2.480272823920371,
+          "log2E_context_lower_bound": 63.09690986568555,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 133.90854709082424,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.244489280679874,
+          "log2E_low": 67.49306013828372,
+          "log2E_model": 100.79903836711802,
+          "entropy_context_lower_bound": 3.3817814403266935,
+          "log2E_context_lower_bound": 73.19238747581625,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 154.33591475173353,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.244489280679874,
+          "log2E_low": 87.920427799193,
+          "log2E_model": 121.2264060280273,
+          "entropy_context_lower_bound": 3.3817814403266935,
+          "log2E_context_lower_bound": 93.61975513672553,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 151.8410014474366,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.244489280679874,
+          "log2E_low": 85.42551449489609,
+          "log2E_model": 118.73149272373038,
+          "entropy_context_lower_bound": 3.3817814403266935,
+          "log2E_context_lower_bound": 91.12484183242861,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        }
+      },
+      "Z32.crosshair_null": {
+        "letters|f=0.0|monoalphabetic": {
+          "possible": false,
+          "verdict": "impossible (more distinct symbols than plaintext symbols)"
+        },
+        "letters|f=0.0|homophonic": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 131.61231210795057,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6936898623945775,
+          "log2E_low": 6.820171696013478,
+          "log2E_model": 71.7245574302454,
+          "entropy_context_lower_bound": 0.9676985379053241,
+          "log2E_context_lower_bound": 18.21882637107854,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters|f=0.0|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 126.5204069977062,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6936898623945775,
+          "log2E_low": 1.7282665857691089,
+          "log2E_model": 66.63265232000103,
+          "entropy_context_lower_bound": 0.9676985379053241,
+          "log2E_context_lower_bound": 13.12692126083417,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 122.7951206129691,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2255092792331372,
+          "log2E_low": 7.002713659105758,
+          "log2E_model": 65.41666081991445,
+          "entropy_context_lower_bound": 1.672117087192809,
+          "log2E_context_lower_bound": 17.261502866664294,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 144.75790004038475,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2255092792331372,
+          "log2E_low": 28.965493086521413,
+          "log2E_model": 87.37944024733011,
+          "entropy_context_lower_bound": 1.672117087192809,
+          "log2E_context_lower_bound": 39.22428229407995,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 142.01912522645176,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2255092792331372,
+          "log2E_low": 26.22671827258842,
+          "log2E_model": 84.64066543339712,
+          "entropy_context_lower_bound": 1.672117087192809,
+          "log2E_context_lower_bound": 36.48550748014696,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 122.7951206129691,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6620275449769064,
+          "log2E_low": 29.28740972621812,
+          "log2E_model": 77.96569902689203,
+          "entropy_context_lower_bound": 2.3675340516099665,
+          "log2E_context_lower_bound": 37.83640073251689,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 144.75790004038475,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6620275449769064,
+          "log2E_low": 51.25018915363377,
+          "log2E_model": 99.92847845430768,
+          "entropy_context_lower_bound": 2.3675340516099665,
+          "log2E_context_lower_bound": 59.79918015993255,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 142.01912522645176,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6620275449769064,
+          "log2E_low": 48.51141433970078,
+          "log2E_model": 97.18970364037469,
+          "entropy_context_lower_bound": 2.3675340516099665,
+          "log2E_context_lower_bound": 57.060405345999555,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 122.7951206129691,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.00780897864097,
+          "log2E_low": 56.04865287179932,
+          "log2E_model": 88.50084573891527,
+          "entropy_context_lower_bound": 3.144813316396343,
+          "log2E_context_lower_bound": 61.74798020933184,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 144.75790004038475,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.00780897864097,
+          "log2E_low": 78.01143229921497,
+          "log2E_model": 110.46362516633093,
+          "entropy_context_lower_bound": 3.144813316396343,
+          "log2E_context_lower_bound": 83.7107596367475,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 142.01912522645176,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.00780897864097,
+          "log2E_low": 75.27265748528198,
+          "log2E_model": 107.72485035239794,
+          "entropy_context_lower_bound": 3.144813316396343,
+          "log2E_context_lower_bound": 80.9719848228145,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 130.3235845901031,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.2740519619501613,
+          "log2E_low": 11.757066711708806,
+          "log2E_model": 70.17101387251752,
+          "entropy_context_lower_bound": 1.7206597699098336,
+          "log2E_context_lower_bound": 22.015855919267356,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 149.01398665684616,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.2740519619501613,
+          "log2E_low": 30.447468778451853,
+          "log2E_model": 88.86141593926057,
+          "entropy_context_lower_bound": 1.7206597699098336,
+          "log2E_context_lower_bound": 40.70625798601041,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 146.7645372443873,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.2740519619501613,
+          "log2E_low": 28.198019365992995,
+          "log2E_model": 86.61196652680171,
+          "entropy_context_lower_bound": 1.7206597699098336,
+          "log2E_context_lower_bound": 38.45680857355155,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 130.3235845901031,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.783384251769467,
+          "log2E_low": 36.1393132419671,
+          "log2E_model": 84.81760254264101,
+          "entropy_context_lower_bound": 2.488890758402527,
+          "log2E_context_lower_bound": 44.68830424826588,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 149.01398665684616,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.783384251769467,
+          "log2E_low": 54.82971530871015,
+          "log2E_model": 103.50800460938406,
+          "entropy_context_lower_bound": 2.488890758402527,
+          "log2E_context_lower_bound": 63.37870631500893,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 146.7645372443873,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.783384251769467,
+          "log2E_low": 52.58026589625129,
+          "log2E_model": 101.2585551969252,
+          "entropy_context_lower_bound": 2.488890758402527,
+          "log2E_context_lower_bound": 61.12925690255007,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 130.3235845901031,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.250522392226091,
+          "log2E_low": 66.02634827142116,
+          "log2E_model": 98.47854113853711,
+          "entropy_context_lower_bound": 3.387526729981464,
+          "log2E_context_lower_bound": 71.72567560895367,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 149.01398665684616,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.250522392226091,
+          "log2E_low": 84.7167503381642,
+          "log2E_model": 117.16894320528016,
+          "entropy_context_lower_bound": 3.387526729981464,
+          "log2E_context_lower_bound": 90.41607767569671,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 146.7645372443873,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.250522392226091,
+          "log2E_low": 82.46730092570535,
+          "log2E_model": 114.9194937928213,
+          "entropy_context_lower_bound": 3.387526729981464,
+          "log2E_context_lower_bound": 88.16662826323785,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        }
+      },
+      "Z32.squares_merged": {
+        "letters|f=0.0|monoalphabetic": {
+          "possible": false,
+          "verdict": "impossible (more distinct symbols than plaintext symbols)"
+        },
+        "letters|f=0.0|homophonic": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 131.61231210795057,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6816236393021424,
+          "log2E_low": 3.4935622613513093,
+          "log2E_model": 70.10551871901988,
+          "entropy_context_lower_bound": 0.9562079585957828,
+          "log2E_context_lower_bound": 14.89221693641637,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters|f=0.0|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 126.5204069977062,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6816236393021424,
+          "log2E_low": -1.5983428488930596,
+          "log2E_model": 65.01361360877551,
+          "entropy_context_lower_bound": 0.9562079585957828,
+          "log2E_context_lower_bound": 9.800311826172,
+          "verdict": "depends on entropy",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 122.7951206129691,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2146496784499456,
+          "log2E_low": 4.140119592551386,
+          "log2E_model": 64.09088040445309,
+          "entropy_context_lower_bound": 1.6617755658142221,
+          "log2E_context_lower_bound": 14.398908800109936,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 144.75790004038475,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2146496784499456,
+          "log2E_low": 26.10289901996704,
+          "log2E_model": 86.05365983186874,
+          "entropy_context_lower_bound": 1.6617755658142221,
+          "log2E_context_lower_bound": 36.36168822752559,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 142.01912522645176,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2146496784499456,
+          "log2E_low": 23.36412420603405,
+          "log2E_model": 83.31488501793575,
+          "entropy_context_lower_bound": 1.6617755658142221,
+          "log2E_context_lower_bound": 33.6229134135926,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 122.7951206129691,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6529778776575803,
+          "log2E_low": 26.847711394406947,
+          "log2E_model": 76.80667873765836,
+          "entropy_context_lower_bound": 2.3589161171278104,
+          "log2E_context_lower_bound": 35.39670240070572,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 144.75790004038475,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6529778776575803,
+          "log2E_low": 48.8104908218226,
+          "log2E_model": 98.76945816507401,
+          "entropy_context_lower_bound": 2.3589161171278104,
+          "log2E_context_lower_bound": 57.359481828121375,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 142.01912522645176,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6529778776575803,
+          "log2E_low": 46.071716007889606,
+          "log2E_model": 96.03068335114102,
+          "entropy_context_lower_bound": 2.3589161171278104,
+          "log2E_context_lower_bound": 54.62070701418838,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 122.7951206129691,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.001775867094752,
+          "log2E_low": 54.41679919539662,
+          "log2E_model": 87.72277742423088,
+          "entropy_context_lower_bound": 3.1390680267415725,
+          "log2E_context_lower_bound": 60.116126532929144,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 144.75790004038475,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.001775867094752,
+          "log2E_low": 76.37957862281228,
+          "log2E_model": 109.68555685164654,
+          "entropy_context_lower_bound": 3.1390680267415725,
+          "log2E_context_lower_bound": 82.0789059603448,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 142.01912522645176,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.001775867094752,
+          "log2E_low": 73.64080380887928,
+          "log2E_model": 106.94678203771355,
+          "entropy_context_lower_bound": 3.1390680267415725,
+          "log2E_context_lower_bound": 79.3401311464118,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 130.3235845901031,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.26319236116697,
+          "log2E_low": 8.93539950377237,
+          "log2E_model": 68.88616031567409,
+          "entropy_context_lower_bound": 1.7103182485312463,
+          "log2E_context_lower_bound": 19.19418871133092,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 149.01398665684616,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.26319236116697,
+          "log2E_low": 27.625801570515417,
+          "log2E_model": 87.57656238241714,
+          "entropy_context_lower_bound": 1.7103182485312463,
+          "log2E_context_lower_bound": 37.88459077807397,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 146.7645372443873,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.26319236116697,
+          "log2E_low": 25.37635215805656,
+          "log2E_model": 85.32711296995828,
+          "entropy_context_lower_bound": 1.7103182485312463,
+          "log2E_context_lower_bound": 35.63514136561511,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 130.3235845901031,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.774334584450141,
+          "log2E_low": 33.76012769845082,
+          "log2E_model": 83.71909504170225,
+          "entropy_context_lower_bound": 2.480272823920371,
+          "log2E_context_lower_bound": 42.3091187047496,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 149.01398665684616,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.774334584450141,
+          "log2E_low": 52.45052976519387,
+          "log2E_model": 102.4094971084453,
+          "entropy_context_lower_bound": 2.480272823920371,
+          "log2E_context_lower_bound": 60.99952077149265,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 146.7645372443873,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.774334584450141,
+          "log2E_low": 50.20108035273501,
+          "log2E_model": 100.16004769598644,
+          "entropy_context_lower_bound": 2.480272823920371,
+          "log2E_context_lower_bound": 58.75007135903379,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 130.3235845901031,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.244489280679874,
+          "log2E_low": 64.3642754145404,
+          "log2E_model": 97.67025364337469,
+          "entropy_context_lower_bound": 3.3817814403266935,
+          "log2E_context_lower_bound": 70.06360275207292,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 149.01398665684616,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.244489280679874,
+          "log2E_low": 83.05467748128345,
+          "log2E_model": 116.36065571011774,
+          "entropy_context_lower_bound": 3.3817814403266935,
+          "log2E_context_lower_bound": 88.75400481881597,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 146.7645372443873,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.244489280679874,
+          "log2E_low": 80.80522806882459,
+          "log2E_model": 114.11120629765888,
+          "entropy_context_lower_bound": 3.3817814403266935,
+          "log2E_context_lower_bound": 86.50455540635711,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        }
+      },
+      "Z32.crosshair_null+squares_merged": {
+        "letters|f=0.0|monoalphabetic": {
+          "possible": false,
+          "verdict": "impossible (more distinct symbols than plaintext symbols)"
+        },
+        "letters|f=0.0|homophonic": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 126.91187238980947,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6936898623945775,
+          "log2E_low": 2.893562261351301,
+          "log2E_model": 67.79794799558323,
+          "entropy_context_lower_bound": 0.9676985379053241,
+          "log2E_context_lower_bound": 14.292216936416361,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters|f=0.0|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 26,
+          "other_fraction": 0.0,
+          "log2_compatible": 122.35182988907445,
+          "entropy_low": 0.6,
+          "entropy_model": 2.6936898623945775,
+          "log2E_low": -1.6664802393837217,
+          "log2E_model": 63.23790549484819,
+          "entropy_context_lower_bound": 0.9676985379053241,
+          "log2E_context_lower_bound": 9.732174435681339,
+          "verdict": "depends on entropy",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 119.62519561152679,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2255092792331372,
+          "log2E_low": 4.798931189473379,
+          "log2E_model": 63.21287835028208,
+          "entropy_context_lower_bound": 1.672117087192809,
+          "log2E_context_lower_bound": 15.057720397031915,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 139.58797503894243,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2255092792331372,
+          "log2E_low": 24.76171061688902,
+          "log2E_model": 83.17565777769772,
+          "entropy_context_lower_bound": 1.672117087192809,
+          "log2E_context_lower_bound": 35.020499824447555,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.1,
+          "log2_compatible": 137.12880464537605,
+          "entropy_low": 1.3411884030780175,
+          "entropy_model": 3.2255092792331372,
+          "log2E_low": 22.302540223322637,
+          "log2E_model": 80.71648738413134,
+          "entropy_context_lower_bound": 1.672117087192809,
+          "log2E_context_lower_bound": 32.56132943088117,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 119.62519561152679,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6620275449769064,
+          "log2E_low": 26.75595124622598,
+          "log2E_model": 75.4342405468999,
+          "entropy_context_lower_bound": 2.3675340516099665,
+          "log2E_context_lower_bound": 35.304942252524754,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 139.58797503894243,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6620275449769064,
+          "log2E_low": 46.718730673641616,
+          "log2E_model": 95.39701997431553,
+          "entropy_context_lower_bound": 2.3675340516099665,
+          "log2E_context_lower_bound": 55.267721679940394,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.25,
+          "log2_compatible": 137.12880464537605,
+          "entropy_low": 2.0917601481809736,
+          "entropy_model": 3.6620275449769064,
+          "log2E_low": 44.259560280075235,
+          "log2E_model": 92.93784958074914,
+          "entropy_context_lower_bound": 2.3675340516099665,
+          "log2E_context_lower_bound": 52.80855128637401,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 119.62519561152679,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.00780897864097,
+          "log2E_low": 53.45583514795294,
+          "log2E_model": 85.9080280150689,
+          "entropy_context_lower_bound": 3.144813316396343,
+          "log2E_context_lower_bound": 59.15516248548546,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 139.58797503894243,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.00780897864097,
+          "log2E_low": 73.41861457536858,
+          "log2E_model": 105.87080744248453,
+          "entropy_context_lower_bound": 3.144813316396343,
+          "log2E_context_lower_bound": 79.1179419129011,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 36,
+          "other_fraction": 0.5,
+          "log2_compatible": 137.12880464537605,
+          "entropy_low": 2.960964047443681,
+          "entropy_model": 4.00780897864097,
+          "log2E_low": 70.9594441818022,
+          "log2E_model": 103.41163704891815,
+          "entropy_context_lower_bound": 3.144813316396343,
+          "log2E_context_lower_bound": 76.65877151933472,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 126.62314487196201,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.2740519619501613,
+          "log2E_low": 9.167156794723592,
+          "log2E_model": 67.58110395553231,
+          "entropy_context_lower_bound": 1.7206597699098336,
+          "log2E_context_lower_bound": 19.425946002282142,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 143.6920585619588,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.2740519619501613,
+          "log2E_low": 26.23607048472037,
+          "log2E_model": 84.65001764552909,
+          "entropy_context_lower_bound": 1.7206597699098336,
+          "log2E_context_lower_bound": 36.49485969227892,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.1|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.1,
+          "log2_compatible": 141.6716600604178,
+          "entropy_low": 1.3897310857950416,
+          "entropy_model": 3.2740519619501613,
+          "log2E_low": 24.215671983179373,
+          "log2E_model": 82.6296191439881,
+          "entropy_context_lower_bound": 1.7206597699098336,
+          "log2E_context_lower_bound": 34.47446119073793,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 126.62314487196201,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.783384251769467,
+          "log2E_low": 33.16849922022356,
+          "log2E_model": 81.84678852089746,
+          "entropy_context_lower_bound": 2.488890758402527,
+          "log2E_context_lower_bound": 41.71749022652234,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 143.6920585619588,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.783384251769467,
+          "log2E_low": 50.237412910220336,
+          "log2E_model": 98.91570221089424,
+          "entropy_context_lower_bound": 2.488890758402527,
+          "log2E_context_lower_bound": 58.78640391651911,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.25|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.25,
+          "log2_compatible": 141.6716600604178,
+          "entropy_low": 2.213116854973534,
+          "entropy_model": 3.783384251769467,
+          "log2E_low": 48.21701440867934,
+          "log2E_model": 96.89530370935324,
+          "entropy_context_lower_bound": 2.488890758402527,
+          "log2E_context_lower_bound": 56.76600541497812,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|monoalphabetic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 126.62314487196201,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.250522392226091,
+          "log2E_low": 62.78208633025787,
+          "log2E_model": 95.23427919737382,
+          "entropy_context_lower_bound": 3.387526729981464,
+          "log2E_context_lower_bound": 68.48141366779038,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 143.6920585619588,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.250522392226091,
+          "log2E_low": 79.85100002025465,
+          "log2E_model": 112.3031928873706,
+          "entropy_context_lower_bound": 3.387526729981464,
+          "log2E_context_lower_bound": 85.55032735778715,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        },
+        "letters+digits+4 marks|f=0.5|homophonic_k(k=2)": {
+          "possible": true,
+          "m": 40,
+          "other_fraction": 0.5,
+          "log2_compatible": 141.6716600604178,
+          "entropy_low": 3.203677461028802,
+          "entropy_model": 4.250522392226091,
+          "log2E_low": 77.83060151871365,
+          "log2E_model": 110.2827943858296,
+          "entropy_context_lower_bound": 3.387526729981464,
+          "log2E_context_lower_bound": 83.52992885624616,
+          "verdict": "not unique (robust)",
+          "verdict_context_aware": "not unique (robust)"
+        }
+      }
+    },
+    "validation": {
+      "Z408_as_written": {
+        "13": {
+          "windows": 378,
+          "median_log2E": 33.0796576794144,
+          "min_log2E": 25.53686516126711,
+          "share_E_gt_1": 1.0,
+          "phase2_best_ge_truth_rate": 0.9947089947089947,
+          "phase2_exact_rate": 0.0
+        },
+        "32": {
+          "windows": 359,
+          "median_log2E": 70.10551871901988,
+          "min_log2E": 46.8562884622239,
+          "share_E_gt_1": 1.0,
+          "phase2_best_ge_truth_rate": 1.0,
+          "phase2_exact_rate": 0.0
+        },
+        "full_text": {
+          "N": 390,
+          "distinct": 54,
+          "log2E_model_full_text": -146.00670159551242,
+          "log2E_shannon_high": -638.8650567163115
+        }
+      },
+      "Z340_reading_order": {
+        "13": {
+          "windows": 328,
+          "median_log2E": 33.0796576794144,
+          "min_log2E": 21.299829375427883,
+          "share_E_gt_1": 1.0,
+          "phase2_best_ge_truth_rate": 0.9969512195121951,
+          "phase2_exact_rate": 0.0
+        },
+        "32": {
+          "windows": 309,
+          "median_log2E": 58.63611676621042,
+          "min_log2E": 43.729842551010286,
+          "share_E_gt_1": 1.0,
+          "phase2_best_ge_truth_rate": 0.9967637540453075,
+          "phase2_exact_rate": 0.0
+        },
+        "full_text": {
+          "N": 340,
+          "distinct": 63,
+          "log2E_model_full_text": -90.27165595673932,
+          "log2E_shannon_high": -519.9430424723078
+        }
+      }
+    }
+  }
+}
