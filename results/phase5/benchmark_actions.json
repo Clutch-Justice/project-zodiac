@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "experiment": "phase5_benchmark",
+    "config_file": "configs/phase5/benchmark.yaml",
+    "config_hash": "f6ab729333d8c5064ce7b5160c1eca2a4baecbeb40e25a6b1e4784b4bc54fd1f",
+    "seed": 2026122160,
+    "git": {
+      "commit": "2ffe37b6782da52cc60e86e8f80a555c1524bacf",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T16:51:43+00:00",
+    "budget_seconds": 3600.0,
+    "end_utc": "2026-12-20T16:52:30+00:00",
+    "wall_clock_seconds": 47.467,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_benchmark",
+    "output": "phase5/benchmark_actions.json",
+    "budget_seconds": 3600,
+    "n_jobs": 4,
+    "solves_per_cell": 6,
+    "options": {
+      "option1": {
+        "base": {
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "implementation": "batched"
+        },
+        "Z13": {
+          "restarts": 50
+        },
+        "Z32": {
+          "restarts": 10
+        }
+      },
+      "option2": {
+        "base": {
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "implementation": "batched"
+        },
+        "Z13": {
+          "restarts": 100
+        },
+        "Z32": {
+          "restarts": 100
+        }
+      }
+    },
+    "scoring_override": {
+      "model_file": "corpora/models/brown_order5_f32.npz",
+      "model_sha256": "64395308eff606c2917a9c6d73eb206761e768efb0c0f4734e2b35400ade5ff3"
+    }
+  },
+  "result": {
+    "cells": {
+      "option1|Z13|Z13.canonical|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.16014218733333332,
+        "cpu_seconds_per_solve_max": 0.170638544
+      },
+      "option1|Z13|Z13.canonical|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.14133602816666666,
+        "cpu_seconds_per_solve_max": 0.15650191699999993
+      },
+      "option1|Z13|Z13.canonical|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.15721770450000003,
+        "cpu_seconds_per_solve_max": 0.1718420909999998
+      },
+      "option1|Z13|Z13.canonical|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.15505807949999997,
+        "cpu_seconds_per_solve_max": 0.16484591399999982
+      },
+      "option1|Z13|Z13.circles_distinct|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.18880121433333344,
+        "cpu_seconds_per_solve_max": 0.20503683799999983
+      },
+      "option1|Z13|Z13.circles_distinct|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.16433684550000002,
+        "cpu_seconds_per_solve_max": 0.18716535599999995
+      },
+      "option1|Z13|Z13.circles_distinct|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.1855133941666667,
+        "cpu_seconds_per_solve_max": 0.19853593300000005
+      },
+      "option1|Z13|Z13.circles_distinct|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.18354267316666664,
+        "cpu_seconds_per_solve_max": 0.19132730799999997
+      },
+      "option1|Z13|Z13.crosshair_null|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.13238222250000006,
+        "cpu_seconds_per_solve_max": 0.14714615400000008
+      },
+      "option1|Z13|Z13.crosshair_null|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.12041891483333338,
+        "cpu_seconds_per_solve_max": 0.1365220100000002
+      },
+      "option1|Z13|Z13.crosshair_null|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.13740143316666664,
+        "cpu_seconds_per_solve_max": 0.1445602909999999
+      },
+      "option1|Z13|Z13.crosshair_null|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.13456970133333349,
+        "cpu_seconds_per_solve_max": 0.14463475800000003
+      },
+      "option1|Z13|Z13.circles_distinct+crosshair_null|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.16455687516666648,
+        "cpu_seconds_per_solve_max": 0.17444678199999952
+      },
+      "option1|Z13|Z13.circles_distinct+crosshair_null|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.1450078336666664,
+        "cpu_seconds_per_solve_max": 0.15378871600000021
+      },
+      "option1|Z13|Z13.circles_distinct+crosshair_null|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.15823228199999995,
+        "cpu_seconds_per_solve_max": 0.16857066399999976
+      },
+      "option1|Z13|Z13.circles_distinct+crosshair_null|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.1589180761666665,
+        "cpu_seconds_per_solve_max": 0.1703631329999995
+      },
+      "option1|Z32|Z32.canonical|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.17860297999999983,
+        "cpu_seconds_per_solve_max": 0.18515717299999945
+      },
+      "option1|Z32|Z32.canonical|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.22526611383333353,
+        "cpu_seconds_per_solve_max": 0.2389575420000014
+      },
+      "option1|Z32|Z32.canonical|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.19391246900000011,
+        "cpu_seconds_per_solve_max": 0.20657794600000035
+      },
+      "option1|Z32|Z32.crosshair_null|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.1730474593333334,
+        "cpu_seconds_per_solve_max": 0.17866807699999931
+      },
+      "option1|Z32|Z32.crosshair_null|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.20260343749999996,
+        "cpu_seconds_per_solve_max": 0.21685825299999983
+      },
+      "option1|Z32|Z32.crosshair_null|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.20079623366666643,
+        "cpu_seconds_per_solve_max": 0.2157975539999999
+      },
+      "option1|Z32|Z32.squares_merged|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.16378448999999984,
+        "cpu_seconds_per_solve_max": 0.17679642399999995
+      },
+      "option1|Z32|Z32.squares_merged|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.18895882950000034,
+        "cpu_seconds_per_solve_max": 0.20127355400000013
+      },
+      "option1|Z32|Z32.squares_merged|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.18412567533333327,
+        "cpu_seconds_per_solve_max": 0.19436313799999994
+      },
+      "option1|Z32|Z32.crosshair_null+squares_merged|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.1604944976666669,
+        "cpu_seconds_per_solve_max": 0.180875683
+      },
+      "option1|Z32|Z32.crosshair_null+squares_merged|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.19562014800000002,
+        "cpu_seconds_per_solve_max": 0.2056485170000002
+      },
+      "option1|Z32|Z32.crosshair_null+squares_merged|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.18867398483333334,
+        "cpu_seconds_per_solve_max": 0.19463155599999915
+      },
+      "option2|Z13|Z13.canonical|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.31611119033333307,
+        "cpu_seconds_per_solve_max": 0.43511862899999976
+      },
+      "option2|Z13|Z13.canonical|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.30033034633333333,
+        "cpu_seconds_per_solve_max": 0.3803744509999998
+      },
+      "option2|Z13|Z13.canonical|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.32242302400000017,
+        "cpu_seconds_per_solve_max": 0.43746177400000086
+      },
+      "option2|Z13|Z13.canonical|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.3757745306666675,
+        "cpu_seconds_per_solve_max": 0.48371648
+      },
+      "option2|Z13|Z13.circles_distinct|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.3166851298333331,
+        "cpu_seconds_per_solve_max": 0.33049939599999867
+      },
+      "option2|Z13|Z13.circles_distinct|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.28633138316666723,
+        "cpu_seconds_per_solve_max": 0.30016533500000087
+      },
+      "option2|Z13|Z13.circles_distinct|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.29078508766666644,
+        "cpu_seconds_per_solve_max": 0.29813930299999925
+      },
+      "option2|Z13|Z13.circles_distinct|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.3308409034999998,
+        "cpu_seconds_per_solve_max": 0.4581566420000005
+      },
+      "option2|Z13|Z13.crosshair_null|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.2284312436666672,
+        "cpu_seconds_per_solve_max": 0.2626752329999995
+      },
+      "option2|Z13|Z13.crosshair_null|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.20925982466666682,
+        "cpu_seconds_per_solve_max": 0.3300272359999994
+      },
+      "option2|Z13|Z13.crosshair_null|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.23246283566666767,
+        "cpu_seconds_per_solve_max": 0.24787002900000132
+      },
+      "option2|Z13|Z13.crosshair_null|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.25527490183333335,
+        "cpu_seconds_per_solve_max": 0.35421933699999997
+      },
+      "option2|Z13|Z13.circles_distinct+crosshair_null|monoalphabetic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.29464891283333355,
+        "cpu_seconds_per_solve_max": 0.4125508240000002
+      },
+      "option2|Z13|Z13.circles_distinct+crosshair_null|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.26046119416666674,
+        "cpu_seconds_per_solve_max": 0.29577128300000055
+      },
+      "option2|Z13|Z13.circles_distinct+crosshair_null|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.29197230483333314,
+        "cpu_seconds_per_solve_max": 0.31851770599999796
+      },
+      "option2|Z13|Z13.circles_distinct+crosshair_null|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.23598813216666592,
+        "cpu_seconds_per_solve_max": 0.2622592610000005
+      },
+      "option2|Z32|Z32.canonical|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.0440621921666657,
+        "cpu_seconds_per_solve_max": 1.108032589999997
+      },
+      "option2|Z32|Z32.canonical|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.1635652434999997,
+        "cpu_seconds_per_solve_max": 1.2939435259999996
+      },
+      "option2|Z32|Z32.canonical|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.1813852151666666,
+        "cpu_seconds_per_solve_max": 1.2615535899999983
+      },
+      "option2|Z32|Z32.crosshair_null|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.0873989418333334,
+        "cpu_seconds_per_solve_max": 1.1555407839999994
+      },
+      "option2|Z32|Z32.crosshair_null|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.0894915565000005,
+        "cpu_seconds_per_solve_max": 1.1404841489999988
+      },
+      "option2|Z32|Z32.crosshair_null|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.1176024538333333,
+        "cpu_seconds_per_solve_max": 1.2176623130000017
+      },
+      "option2|Z32|Z32.squares_merged|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.2337195058333332,
+        "cpu_seconds_per_solve_max": 1.3600678200000011
+      },
+      "option2|Z32|Z32.squares_merged|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 1.252354299999998,
+        "cpu_seconds_per_solve_max": 1.343747356999998
+      },
+      "option2|Z32|Z32.squares_merged|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.9730019431666683,
+        "cpu_seconds_per_solve_max": 1.0475010900000044
+      },
+      "option2|Z32|Z32.crosshair_null+squares_merged|homophonic": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.898335518333333,
+        "cpu_seconds_per_solve_max": 1.0152156329999968
+      },
+      "option2|Z32|Z32.crosshair_null+squares_merged|periodic_p2": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.7375011756666652,
+        "cpu_seconds_per_solve_max": 0.9529558489999985
+      },
+      "option2|Z32|Z32.crosshair_null+squares_merged|periodic_p3": {
+        "solves": 6,
+        "cpu_seconds_per_solve_mean": 0.7189843528333348,
+        "cpu_seconds_per_solve_max": 0.9986814580000001
+      }
+    },
+    "n_jobs": 4,
+    "wall_seconds": 47.43488819100003,
+    "cpu_seconds_total": 130.73103077,
+    "machine": {
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "cpu_count": 4
+    }
+  }
+}
