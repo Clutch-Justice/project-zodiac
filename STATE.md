@@ -1,8 +1,8 @@
 # STATE
 
-**Current phase:** Phase 3 complete; awaiting principal investigator review. Phase 4 not started.
-**Last updated:** 2026-12-20 (Phase 3 finished)
-**Preregistration:** not yet written (Phase 4).
+**Current phase:** Phase 4 complete (preregistration locked); awaiting principal investigator review. Phase 5 not started.
+**Last updated:** 2026-12-20 (Phase 4 finished)
+**Preregistration:** LOCKED at commit `b4ce446839ad8dae52c9eba72d8610129d70b806` (`PREREGISTRATION.md`; frozen parameters `configs/prereg/phase5.yaml`, sha256 `37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13`). Amendments only by dated entry in its section 13.
 
 ## Phase 0: done
 - Repository built: `src/zodiac/` (run harness, append-only ledger, structural statistics), `experiments/`, `configs/phase0/`, `tests/` (27 tests, `make test`), `Makefile`, pinned `requirements.txt`.
@@ -60,8 +60,16 @@
 - Validation: estimate predicts non-unique for every 13/32-symbol control window and unique for the full Z408/Z340 texts, matching Phase 2.
 - No candidate plaintexts generated; trial ledger unchanged (denominator 13). H-002 updated, H-005 added; source gap G-008 added.
 
+## Phase 4: done (`PREREGISTRATION.md`, locked at `b4ce446`)
+- Confirmatory set: Z13 x {monoalphabetic, homophonic, periodic p=2, p=3}; Z32 x {homophonic, periodic p=2, p=3}; all 8 frozen variants; Brown-only scoring with the Phase 2 5-gram model; annealed Gibbs solver (3 restarts, 40 sweeps; injective mask for injective families).
+- Decision rule: max-T over configurations per variant, Bonferroni over other counted ledger rows (Z13 B=15, Z32 B=2), corrected p < 0.001 against every control family (C1 uniform, C2 profile permutation, C3 English enciphered, C4 Zodiac windows) for every variant, with no discretionary exceptions. 16,000 (Z13) / 10,000 (Z32) replicates per family.
+- Stated in advance: a genuine but ordinary English plaintext is not expected to meet the rule (power note); a secondary compatibility test (vs C1/C2) and admissibility counts are reported but never decide.
+- Structural tests S1 (H-001) and S2 (H-003) with falsification criteria; new hypotheses H-006 (Z13) and H-007 (Z32).
+- Design feasibility (controls only): `results/phase4/feasibility.json`. Expected about 2 CPU-hours per control family; lowest C3 acceptance is Z32 periodic p=2 (about 5e-5 per draw), with a pilot stop rule.
+- Target outputs go only to `private/phase5/`. No search against Z13 or Z32 has been run. Ledger unchanged (13 counted rows, all Z13).
+
 ## Next
-- Phase 4 (preregistration), when the PI approves. Phase 3 bears on it: confirmatory searches on Z13/Z32 can at most show compatibility, not uniqueness, unless the preregistration adds outside constraints stated in advance.
+- Phase 5 (confirmatory searches), when the PI approves. Order fixed by the preregistration: solver gate, pilot timing, all controls, then targets, structural tests, admissibility.
 
 ## Reproduce
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`.
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`.
