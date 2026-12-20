@@ -1,0 +1,548 @@
+{
+ "include": [
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.circles_distinct",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.circles_distinct",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.circles_distinct",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.circles_distinct",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.circles_distinct",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.circles_distinct",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.circles_distinct",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.circles_distinct",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1_uniform",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C2_profile",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.608
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C3_english",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.62
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z13",
+   "family": "C4_zodiac_windows",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.871
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.canonical",
+   "part": 0,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.canonical",
+   "part": 1,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.canonical",
+   "part": 2,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.165
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.165
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.crosshair_null",
+   "part": 0,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.crosshair_null",
+   "part": 1,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.crosshair_null",
+   "part": 2,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.165
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.165
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.squares_merged",
+   "part": 0,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.squares_merged",
+   "part": 1,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.squares_merged",
+   "part": 2,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.165
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.165
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1_uniform",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C2_profile",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.472
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 0,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 1,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C3_english",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 2,
+   "parts": 3,
+   "expected_hours": 2.143
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.165
+  },
+  {
+   "cipher": "Z32",
+   "family": "C4_zodiac_windows",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.165
+  }
+ ]
+}

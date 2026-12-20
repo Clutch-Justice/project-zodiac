@@ -188,3 +188,13 @@ Results from before an amendment stay in the ledger and in `results/`.
   6. **Budgets** are restated in the amendment file (CPU-hours on runner CPUs; n_jobs = 4).
 - **What does not change:** families, variants, corpora, statistic, decision rule, control design, replicate counts, falsification criteria, and output-handling rules.
 - **Cross-platform check:** the gate workflow re-solves the first 8 replicates of two control families, and the same chunks are solved locally. Any difference is reported. Bit-identical results across macOS and Linux are not guaranteed, because maths libraries differ; within Actions every run is reproducible from the commit.
+
+#### Amendment 2 (2026-12-20): Z32 control budget and pilot-sized Actions matrix
+
+- **File:** `configs/prereg/phase5_amendment2.yaml`, sha256 `5009115bd73465d5b00106605eb89320897d2461739647eec7d4a8171a02b9cc`, applied after amendment 1.
+- **Target output seen before this amendment:** none. No control solve or Z13/Z32 target run had started.
+- **Why:** section 11 step 2 requires an amendment when the pilot's projected cost exceeds a budget. The Actions pilot (`results/phase5/pilot.json`, run 50654535102) projected 82.3 CPU-hours for Z32 real-English decoys (C3) against the amendment-1 budget of 80. Those decoys cost more because period-2 decoys matched to Z32's symbol count are rare: about 2.5 in 100,000 draws are accepted, still above the 1-in-100,000 stop floor. The same run passed the amended solver gate (7 of 7 configurations at 0.93 or above) and reproduced 16 control replicates bit-identically against a Mac run of the same commit.
+- **What changes:**
+  1. The Z32 per-family control budget rises from 80 to 110 CPU-hours (the pilot's highest projection plus 25%).
+  2. The Actions matrix is sized from the pilot's measured cost per replicate: 68 jobs, at most about 2.5 hours each, about 8.2 hours of wall-clock time in all (`results/phase5/actions_plan_amendment2.json`). Option 2 still applies, being under 48 hours.
+- **What does not change:** everything else in the preregistration and amendment 1, including solver settings, decoys, replicate counts and the decision rule.

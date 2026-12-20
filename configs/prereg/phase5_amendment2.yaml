@@ -1,0 +1,24 @@
+# AMENDMENT 2 to the Phase 5 preregistration (PREREGISTRATION.md section 13), dated 2026-12-20.
+# Written after the Actions pilot projected one control family over its amended budget, and BEFORE any
+# control solve or Z13/Z32 target run: no target output exists or has been seen. Deep-merged after
+# amendment 1 by src/zodiac/phase5.py, which checks this file's sha256.
+amendment: 2
+date: 2026-12-20
+target_output_seen: false
+evidence:
+  pilot: results/phase5/pilot.json            # Actions run 50654535102; Z32|C3_english projected 82.3 CPU-h > 80
+  gate: results/phase5/solver_gate_amendment1.json   # passed, 7/7 configurations >= 0.93
+  plan: results/phase5/actions_plan_amendment2.json  # 68 jobs, about 8.2 h wall on Actions, option2 kept
+decision: >-
+  Principal investigator, 2026-12-20: "Write Amendment 2" — raise the Z32 per-family control budget and size
+  the Actions matrix from the pilot's measured per-replicate cost.
+overrides:
+  budget:
+    experiments:
+      controls_Z32_per_family:
+        cpu_hours: 110
+        note: "pilot projection 55.4-82.3 CPU-h per family (results/phase5/pilot.json) plus 25% headroom"
+  compute:
+    matrix: >-
+      configs/phase5/actions_matrix.json = configs/phase5/amendment2_matrices/actions_matrix_option2.json
+      (68 jobs, job lengths from the pilot's CPU seconds per replicate, at most 3 h per job)

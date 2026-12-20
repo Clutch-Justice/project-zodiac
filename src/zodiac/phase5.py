@@ -38,6 +38,7 @@ FAMILY_SPECS = {  # name -> (injective, period)
 # mapping that is deep-merged over the frozen parameters, in order.
 AMENDMENTS: List[Tuple[str, str]] = [
     ("configs/prereg/phase5_amendment1.yaml", "679a921db28da0f854a156cb53062b48ab356fef9c735ed0095baa8c2142e995"),
+    ("configs/prereg/phase5_amendment2.yaml", "5009115bd73465d5b00106605eb89320897d2461739647eec7d4a8171a02b9cc"),
 ]
 
 

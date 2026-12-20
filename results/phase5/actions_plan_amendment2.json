@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "experiment": "phase5_actions_plan",
+    "config_file": "configs/phase5/actions_plan_amendment2.yaml",
+    "config_hash": "414266ec1cb0147ee9ad723e41070a49371f34c34a3a76a6c069df50d4e11cd1",
+    "seed": 0,
+    "git": {
+      "commit": "82057fc7a9220a019839bcefba2cc5c30570f4f3",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T17:35:39+00:00",
+    "budget_seconds": 60.0,
+    "end_utc": "2026-12-20T17:35:39+00:00",
+    "wall_clock_seconds": 0.042,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_actions_plan",
+    "output": "phase5/actions_plan_amendment2.json",
+    "budget_seconds": 60,
+    "benchmark_result": "results/phase5/benchmark_actions.json",
+    "pilot_result": "results/phase5/pilot.json",
+    "pilot_option": "option2",
+    "concurrency": 20,
+    "matrix_limit": 256,
+    "max_job_hours": 3.0,
+    "setup_hours_per_job": 0.1,
+    "safety_factor": 1.25,
+    "family_cost_factor": {
+      "Z13|C4_zodiac_windows": 1.6
+    },
+    "option2_if_under_hours": 48,
+    "matrix_dir": "configs/phase5/amendment2_matrices"
+  },
+  "result": {
+    "cost_source": {
+      "option2": "pilot"
+    },
+    "benchmark": {
+      "file": "results/phase5/benchmark_actions.json",
+      "commit": "2ffe37b6782da52cc60e86e8f80a555c1524bacf",
+      "machine": {
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "processor": "x86_64",
+        "cpu_count": 4
+      }
+    },
+    "options": {
+      "option1": {
+        "jobs": 32,
+        "fits_matrix_limit": true,
+        "estimated_wall_hours": 1.71,
+        "estimated_runner_cpu_hours": 94.9,
+        "longest_job_hours": 1.6
+      },
+      "option2": {
+        "jobs": 68,
+        "fits_matrix_limit": true,
+        "estimated_wall_hours": 8.24,
+        "estimated_runner_cpu_hours": 538.5,
+        "longest_job_hours": 2.47
+      }
+    },
+    "chosen": "option2",
+    "rule": "option2 if estimated wall-clock < 48 h, else option1"
+  }
+}
