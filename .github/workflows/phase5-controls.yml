@@ -1,0 +1,78 @@
+# Phase 5: control solves as a matrix of chunk jobs; a final job merges and checks completeness.
+# Controls only; no Z13/Z32 sequence is solved. Triggered by pushing branch run/phase5-controls.
+# Every replicate's random stream is seeded by (family seed, variant index, replicate index), so the merged
+# results do not depend on the split into jobs and equal a local run of the same commit.
+name: phase5-controls
+on:
+  push:
+    branches: [run/phase5-controls]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(python3 -c 'import json;print(json.dumps(json.load(open("configs/phase5/actions_matrix.json"))))')" >> "$GITHUB_OUTPUT"
+  chunk:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - name: Solve chunk
+        run: |
+          SEED=$(python -c "import sys; sys.path.insert(0,'experiments'); import phase5_controls as c; from zodiac import phase5 as P; print(c.family_seed(P.load_prereg(), '${{ matrix.cipher }}', '${{ matrix.family }}'))")
+          python experiments/phase5_controls.py --config configs/phase5/chunk.yaml --seed "$SEED" --cipher "${{ matrix.cipher }}" --family "${{ matrix.family }}" --variant "${{ matrix.variant }}" --part ${{ matrix.part }} --parts ${{ matrix.parts }} --n-jobs 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.cipher }}-${{ matrix.family }}-${{ matrix.variant }}-p${{ matrix.part }}of${{ matrix.parts }}
+          path: results/phase5/chunks/
+          retention-days: 90
+  merge:
+    needs: chunk
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: results/phase5/chunks
+      - name: Merge and check completeness
+        run: |
+          fail=0
+          for c in Z13 Z32; do for f in C1_uniform C2_profile C3_english C4_zodiac_windows; do
+            python experiments/phase5_controls.py --config configs/phase5/merge.yaml --seed 0 --cipher $c --family $f || fail=1
+          done; done
+          echo "fail=$fail" >> "$GITHUB_ENV"
+      - name: Push results branch (merged files only; chunk files stay as artifacts)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B results/phase5-controls
+          git add -f results/phase5/controls_*.json
+          git commit -m "Actions: phase5 merged controls (run ${{ github.run_id }}, commit ${{ github.sha }}, fail=${{ env.fail }})"
+          git push -f origin results/phase5-controls
+      - run: test "${{ env.fail }}" = "0"

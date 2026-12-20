@@ -1,0 +1,37 @@
+# Phase 5 / amendment 1: timing benchmark of candidate solver settings on a standard runner.
+# Controls only; no Z13/Z32 sequence is solved. Triggered by pushing branch run/phase5-benchmark.
+name: phase5-benchmark
+on:
+  push:
+    branches: [run/phase5-benchmark]
+permissions:
+  contents: write
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - run: python -m pytest -q tests
+      - run: python experiments/phase5_benchmark.py --seed 2026122160 --config configs/phase5/benchmark.yaml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark
+          path: |
+            results/phase5/benchmark_actions.json
+            results/ci/prepare_inputs.json
+      - name: Push results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B results/phase5-benchmark
+          git add -f results/phase5/benchmark_actions.json results/ci/prepare_inputs.json
+          git commit -m "Actions: phase5 benchmark results (run ${{ github.run_id }}, commit ${{ github.sha }})"
+          git push -f origin results/phase5-benchmark

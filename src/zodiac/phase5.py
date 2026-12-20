@@ -98,6 +98,14 @@ def family_transform(ids: np.ndarray, family: str) -> Tuple[np.ndarray, np.ndarr
     return new, (cls if inj else None)
 
 
+def solver_settings(pr: Dict, cipher: str) -> Dict:
+    """Solver settings for a cipher: the frozen `solver` block, overridden by `solver_by_cipher`
+    (introduced by amendment 1) where present."""
+    st = dict(pr["solver"])
+    st.update(pr.get("solver_by_cipher", {}).get(cipher, {}))
+    return st
+
+
 @functools.lru_cache(maxsize=2)
 def get_lm(path: str) -> NgramLM:
     return NgramLM.load(path)
@@ -302,8 +310,9 @@ def run_replicates(task: Dict) -> Dict:
         ids = to_ids(rep["ids"])
         N = len(ids)
         for c in configs:
-            res = solve(ids, c, lm, rng, task.get("restarts", sv["restarts"]), sv["sweeps"],
-                        sv["tau_start_per_letter"], sv["tau_end_per_letter"])
+            st = solver_settings(pr, task["cipher"]) if task.get("cipher") else sv
+            res = solve(ids, c, lm, rng, st["restarts"], st["sweeps"], st["tau_start_per_letter"],
+                        st["tau_end_per_letter"], implementation=st.get("implementation", "sequential"))
             b = max(res, key=lambda x: x.score)
             out["s"][c].append(b.score / N)
             out["cov"][c].append(word_coverage(b.plaintext, words))

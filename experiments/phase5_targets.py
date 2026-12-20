@@ -34,19 +34,19 @@ def main() -> None:
         run.result["model_sha256"] = P.verify_model(pr)
         lm = P.get_lm(str(ROOT / pr["scoring"]["model_file"]))
         words = P.training_words(str(ROOT / "corpora" / "brown_raw" / "brown.zip"))
-        sv = pr["solver"]
         private = {}
         public = {}
         rows = []
         git = git_commit()
         for ci, cipher in enumerate(["Z13", "Z32"]):
+            sv = P.solver_settings(pr, cipher)
             for vi, (vid, seq) in enumerate(P.load_variants(pr, cipher).items()):
                 ids = P.to_ids(seq)
                 N = len(ids)
                 for fi, fam in enumerate(pr["configurations"][cipher]):
                     rng = np.random.default_rng([args.seed, ci, vi, fi])
-                    res = P.solve(ids, fam, lm, rng, sv["restarts"], sv["sweeps"],
-                                  sv["tau_start_per_letter"], sv["tau_end_per_letter"])
+                    res = P.solve(ids, fam, lm, rng, sv["restarts"], sv["sweeps"], sv["tau_start_per_letter"],
+                                  sv["tau_end_per_letter"], implementation=sv.get("implementation", "sequential"))
                     b = max(res, key=lambda x: x.score)
                     key = f"{vid}|{fam}"
                     private[key] = {"best_plaintext": b.plaintext, "restart_plaintexts": [r.plaintext for r in res],

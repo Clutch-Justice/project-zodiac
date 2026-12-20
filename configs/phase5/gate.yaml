@@ -1,3 +1,5 @@
+# HISTORICAL: configuration of the failed preregistered gate run (results/phase5/solver_gate.json), produced by
+# experiments/phase5_controls.py at commit 37054b1. The current script uses configs/phase5/gate_amendment1.yaml.
 experiment: phase5_gate
 mode: gate
 output: phase5/solver_gate.json

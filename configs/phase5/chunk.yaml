@@ -1,0 +1,5 @@
+experiment: phase5_controls_chunk
+mode: chunk
+output: phase5/chunks/_unused.json   # the script names chunk files from --cipher/--family/--variant/--part/--parts
+budget_seconds: 21000                # wall; GitHub's hard limit per job is 6 h. The preregistered budget is CPU time (merge result).
+task_size: 25

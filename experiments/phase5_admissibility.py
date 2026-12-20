@@ -19,9 +19,10 @@ from zodiac import phase5 as P  # noqa: E402
 from zodiac.runmeta import ROOT, Run, load_config, parse_args  # noqa: E402
 
 
-def admit(ids, fam, lm, rng, pr, words, cov_thr):
-    ad, sv = pr["admissibility"], pr["solver"]
-    res = P.solve(ids, fam, lm, rng, ad["restarts"], ad["sweeps"], sv["tau_start_per_letter"], sv["tau_end_per_letter"])
+def admit(ids, fam, lm, rng, pr, words, cov_thr, cipher):
+    ad, sv = pr["admissibility"], P.solver_settings(pr, cipher)
+    res = P.solve(ids, fam, lm, rng, ad["restarts"], ad["sweeps"], sv["tau_start_per_letter"], sv["tau_end_per_letter"],
+                  implementation=sv.get("implementation", "sequential"))
     best = max(r.score for r in res)
     near = {}
     for r in res:
@@ -46,7 +47,7 @@ def task(t):
     for r in t["replicates"]:
         rng = np.random.default_rng([t["seed"], t["vi"], t["fi"], r])
         rep = P.make_control("C3_english", t["seq"], t["gen_configs"], rng, ctx)
-        m, _ = admit(P.to_ids(rep["ids"]), t["fam"], lm, rng, pr, words, t["cov_thr"])
+        m, _ = admit(P.to_ids(rep["ids"]), t["fam"], lm, rng, pr, words, t["cov_thr"], t["cipher"])
         out.append(m)
     return out, time.process_time() - t0
 
@@ -67,13 +68,13 @@ def main() -> None:
             for vi, (vid, seq) in enumerate(P.load_variants(pr, cipher).items()):
                 for fi, fam in enumerate(pr["configurations"][cipher]):
                     rng = np.random.default_rng([args.seed, 99, ci, vi, fi])
-                    m, near = admit(P.to_ids(seq), fam, lm, rng, pr, words, thr)
+                    m, near = admit(P.to_ids(seq), fam, lm, rng, pr, words, thr, cipher)
                     tgt_pub[f"{vid}|{fam}"] = m
                     tgt_priv[f"{vid}|{fam}"] = sorted(near.items(), key=lambda kv: -kv[1])
                     n = pr["admissibility"]["control_replicates"]
                     for part in range(5):
                         tasks.append({"prereg": pr, "ctx": ctx, "seq": seq, "fam": fam, "gen_configs": pr["configurations"][cipher],
-                                      "vi": vi + 10 * ci, "fi": fi, "seed": args.seed, "cov_thr": thr,
+                                      "vi": vi + 10 * ci, "fi": fi, "cipher": cipher, "seed": args.seed, "cov_thr": thr,
                                       "replicates": list(range(part, n, 5))})
                         keys.append(f"{vid}|{fam}")
         outs = Parallel(n_jobs=pr["budget"]["n_jobs"])(delayed(task)(t) for t in tasks)

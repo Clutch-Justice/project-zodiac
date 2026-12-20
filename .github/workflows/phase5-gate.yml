@@ -1,0 +1,41 @@
+# Phase 5 / amendment 1: solver gate re-run (fresh seed) and cross-platform reproducibility check.
+# Controls only; no Z13/Z32 sequence is solved. Triggered by pushing branch run/phase5-gate.
+name: phase5-gate
+on:
+  push:
+    branches: [run/phase5-gate]
+permissions:
+  contents: write
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - run: python -m pytest -q tests
+      - name: Reproducibility chunks (first replicates of two production families)
+        run: |
+          python experiments/phase5_controls.py --config configs/phase5/chunk.yaml --seed 2026122112 --cipher Z13 --family C3_english --variant Z13.canonical --replicates 8 --n-jobs 4 --chunk-dir results/phase5/repro_actions
+          python experiments/phase5_controls.py --config configs/phase5/chunk.yaml --seed 2026122114 --cipher Z32 --family C1_uniform --variant Z32.canonical --replicates 8 --n-jobs 4 --chunk-dir results/phase5/repro_actions
+      - run: python experiments/phase5_controls.py --config configs/phase5/gate_amendment1.yaml --seed 2026122103 --n-jobs 4
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: gate
+          path: results/
+      - name: Push results branch
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B results/phase5-gate
+          git add -f results/phase5/solver_gate_amendment1.json results/phase5/repro_actions results/ci/prepare_inputs.json || true
+          git commit -m "Actions: phase5 gate results (run ${{ github.run_id }}, commit ${{ github.sha }})"
+          git push -f origin results/phase5-gate

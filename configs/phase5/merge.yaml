@@ -1,0 +1,5 @@
+experiment: phase5_controls_merge
+mode: merge
+output: phase5/_unused.json          # the script writes results/phase5/controls_<cipher>_<family>.json
+budget_seconds: 1800
+sample_top: 20

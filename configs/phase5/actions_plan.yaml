@@ -1,0 +1,13 @@
+experiment: phase5_actions_plan
+output: phase5/actions_plan.json
+budget_seconds: 60
+benchmark_result: results/phase5/benchmark_actions.json
+concurrency: 20              # GitHub Free plan: 20 concurrent standard-runner jobs (docs.github.com/en/actions/reference/limits)
+matrix_limit: 256            # jobs per matrix per workflow run
+max_job_hours: 4.0           # planning target; the hard limit per job is 6 hours
+setup_hours_per_job: 0.1     # checkout, Python, pip install, input download and model rebuild
+safety_factor: 1.25          # benchmark covers C3 controls only, with a small number of solves per cell
+# Z13 C4 windows (Zodiac text) have more distinct symbols than Z13 itself, so each solve costs more.
+family_cost_factor: {"Z13|C4_zodiac_windows": 1.6}
+option2_if_under_hours: 48
+matrix_dir: configs/phase5

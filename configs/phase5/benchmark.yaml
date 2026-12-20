@@ -1,0 +1,16 @@
+experiment: phase5_benchmark
+output: phase5/benchmark_actions.json
+budget_seconds: 3600
+# Candidate amendment-1 settings (from the controls-only diagnostics). Batched sampler, tau_start 0.5 per letter.
+# option1: Z13 50 restarts x 100 sweeps; Z32 10 restarts x 100 sweeps.  option2: 100 x 100 for both.
+n_jobs: 4                 # GitHub standard Linux runner for public repositories: 4 CPUs
+solves_per_cell: 6
+options:
+  option1:
+    base: {sweeps: 100, tau_start_per_letter: 0.5, tau_end_per_letter: 0.0025, implementation: batched}
+    Z13: {restarts: 50}
+    Z32: {restarts: 10}
+  option2:
+    base: {sweeps: 100, tau_start_per_letter: 0.5, tau_end_per_letter: 0.0025, implementation: batched}
+    Z13: {restarts: 100}
+    Z32: {restarts: 100}
