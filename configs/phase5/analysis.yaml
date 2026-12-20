@@ -1,0 +1,10 @@
+experiment: phase5_analysis
+output: phase5/analysis.json
+budget_seconds: 1800
+targets_result: results/phase5/targets.json
+meaningful_cov_threshold: 0.80
+# Set by the analyst BEFORE reading target results: any manual edit, post-hoc rule or dropped variant.
+discretionary_exceptions: []
+controls_results:
+  Z13: {C1_uniform: results/phase5/controls_Z13_C1_uniform.json, C2_profile: results/phase5/controls_Z13_C2_profile.json, C3_english: results/phase5/controls_Z13_C3_english.json, C4_zodiac_windows: results/phase5/controls_Z13_C4_zodiac_windows.json}
+  Z32: {C1_uniform: results/phase5/controls_Z32_C1_uniform.json, C2_profile: results/phase5/controls_Z32_C2_profile.json, C3_english: results/phase5/controls_Z32_C3_english.json, C4_zodiac_windows: results/phase5/controls_Z32_C4_zodiac_windows.json}

@@ -76,3 +76,22 @@ def test_stats():
     ref = {"a": np.array([0.0, 2.0]), "b": np.array([0.0, 4.0])}
     t = P.tmax({"a": np.array([2.0]), "b": np.array([2.0])}, ref)
     assert t[0] == pytest.approx(max((2 - 1) / np.sqrt(2), (2 - 2) / np.sqrt(8)))
+
+
+def test_batched_solver_consistent():
+    from zodiac.solver import FastScorer, gibbs_anneal_batched
+    lm = _toy_lm()
+    ids = np.array([0, 1, 2, 3, 0, 1, 4, 5, 2])
+    sc = FastScorer(lm, len(ids))
+    rng = np.random.default_rng(3)
+    for cls in [None, np.zeros(6, dtype=int), np.array([0, 0, 0, 1, 1, 1])]:
+        res = gibbs_anneal_batched(ids, lm, rng, 4, 15, 1.0, 0.05, sym_class=cls)
+        assert len(res) == 4
+        for r in res:
+            assert abs(sc(np.array(r.key)[ids]) - r.score) < 1e-9
+            if cls is not None:
+                for c in np.unique(cls):
+                    k = [r.key[i] for i in np.flatnonzero(cls == c)]
+                    assert len(set(k)) == len(k)
+    # search quality is measured on real controls by the solver gate (experiments/phase5_controls.py --mode gate),
+    # not here: on a toy model both samplers stall in local optima.

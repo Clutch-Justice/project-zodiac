@@ -1,0 +1,4 @@
+experiment: phase5_structural
+output: phase5/structural.json
+budget_seconds: 3600
+habits_result: results/phase2/habits.json

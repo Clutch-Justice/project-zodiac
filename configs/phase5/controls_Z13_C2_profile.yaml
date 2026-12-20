@@ -1,0 +1,10 @@
+experiment: phase5_controls
+mode: controls
+cipher: Z13
+family: C2_profile
+output: phase5/controls_Z13_C2_profile.json
+# Wall budget is generous because the preregistered budget is CPU time (result.budget); see PREREGISTRATION.md section 11.
+budget_seconds: 43200
+chunk: 400
+sample_top: 20
+# seed = seeds.controls + 1 (index of (cipher, family) in this order)

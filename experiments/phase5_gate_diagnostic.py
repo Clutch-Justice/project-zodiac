@@ -36,7 +36,7 @@ def one(task):
             ts = g[2] if len(g) > 2 else sv["tau_start_per_letter"]
             t0 = time.process_time()
             res = P.solve(ids, task["family"], lm, np.random.default_rng([task["seed"], r, R, W]), R, W,
-                          ts, sv["tau_end_per_letter"])
+                          ts, sv["tau_end_per_letter"], implementation=task["impl"])
             best = max(x.score for x in res)
             row[f"R{R}_W{W}" + (f"_tau{ts}" if len(g) > 2 else "")] = (best >= truth - 1e-9, time.process_time() - t0)
         out.append(row)
@@ -55,6 +55,7 @@ def main():
         for case in cfg["cases"]:
             seq = P.load_variants(pr, case["cipher"])[case["variant"]]
             tasks = [{"prereg": pr, "ctx": ctx, "seq": seq, "family": case["family"], "grid": grid,
+                      "impl": cfg.get("implementation", "sequential"),
                       "seed": args.seed + case["seed_offset"], "replicates": list(range(i, cfg["replicates"], 10))}
                      for i in range(10)]
             rows = [x for o in Parallel(n_jobs=pr["budget"]["n_jobs"])(delayed(one)(t) for t in tasks) for x in o]

@@ -19,7 +19,7 @@ import yaml
 from .controls import read_grid
 from .lm import A, NgramLM, brown_letters, letters_only
 from .runmeta import ROOT, sha256_file
-from .solver import gibbs_anneal
+from .solver import gibbs_anneal, gibbs_anneal_batched
 
 PREREG_FILE = ROOT / "configs" / "prereg" / "phase5.yaml"
 PREREG_SHA256 = "37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13"
@@ -34,11 +34,32 @@ FAMILY_SPECS = {  # name -> (injective, period)
 
 # ---------------------------------------------------------------- frozen inputs
 
-def load_prereg() -> Dict:
+# Dated amendments (PREREGISTRATION.md section 13): (file, sha256). Each file holds an `overrides`
+# mapping that is deep-merged over the frozen parameters, in order.
+AMENDMENTS: List[Tuple[str, str]] = []
+
+
+def _merge(base: Dict, over: Dict) -> Dict:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def load_prereg(apply_amendments: bool = True) -> Dict:
     h = sha256_file(PREREG_FILE)
     if h != PREREG_SHA256:
         raise RuntimeError(f"frozen preregistration file changed: sha256 {h} != {PREREG_SHA256}")
-    return yaml.safe_load(PREREG_FILE.read_text())
+    pr = yaml.safe_load(PREREG_FILE.read_text())
+    pr["amendments_applied"] = []
+    if apply_amendments:
+        for rel, want in AMENDMENTS:
+            got = sha256_file(ROOT / rel)
+            if got != want:
+                raise RuntimeError(f"amendment {rel} changed: sha256 {got} != {want}")
+            pr = _merge(pr, yaml.safe_load((ROOT / rel).read_text())["overrides"])
+            pr["amendments_applied"].append({"file": rel, "sha256": want})
+    return pr
 
 
 def verify_model(pr: Dict) -> str:
@@ -83,11 +104,15 @@ def get_lm(path: str) -> NgramLM:
 
 
 def solve(ids: np.ndarray, family: str, lm: NgramLM, rng: np.random.Generator, restarts: int, sweeps: int,
-          tau_start: float, tau_end: float):
-    """Run the preregistered solver; returns the list of restart results (scores are total log10)."""
+          tau_start: float, tau_end: float, implementation: str = "sequential"):
+    """Run the preregistered solver; returns the list of restart results (scores are total log10).
+
+    implementation: "sequential" (Phase 2 sampler, as preregistered) or "batched" (same algorithm,
+    restarts in lockstep; see solver.gibbs_anneal_batched)."""
     new, cls = family_transform(ids, family)
     N = len(ids)
-    return gibbs_anneal(new, lm, rng, restarts, sweeps, tau_start * N, tau_end * N, sym_class=cls)
+    fn = gibbs_anneal_batched if implementation == "batched" else gibbs_anneal
+    return fn(new, lm, rng, restarts, sweeps, tau_start * N, tau_end * N, sym_class=cls)
 
 
 # ---------------------------------------------------------------- word coverage (descriptive)

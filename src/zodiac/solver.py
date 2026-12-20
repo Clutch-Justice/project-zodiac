@@ -134,3 +134,64 @@ def gibbs_anneal(ids: np.ndarray, lm: NgramLM, rng: np.random.Generator, restart
                     best, best_key = cur, key.copy()
         out.append(RestartResult(best, decode(best_key[ids]), [int(v) for v in best_key]))
     return out
+
+
+def gibbs_anneal_batched(ids: np.ndarray, lm: NgramLM, rng: np.random.Generator, restarts: int, sweeps: int,
+                         t_start: float, t_end: float, sym_class: np.ndarray | None = None) -> List[RestartResult]:
+    """The same annealed Gibbs sampler as `gibbs_anneal`, with all restarts advanced in lockstep.
+
+    Identical model, moves, temperature schedule and injectivity rule; the restarts are independent
+    chains that share the visiting order of each sweep and draw letters with the Gumbel-max trick
+    (exactly the same conditional distribution). Random streams differ from `gibbs_anneal`, so results
+    are equal in distribution, not bit for bit. Used from Phase 5 on (vectorised for speed).
+    """
+    R = restarts
+    S = int(ids.max()) + 1
+    scorer = FastScorer(lm, len(ids))
+    aff = [scorer.affected(ids, s) for s in range(S)]
+    Gs = [scorer.G[a] for a in aff]
+    Ws = [scorer.W[a] for a in aff]
+    Os = [scorer.off[a] for a in aff]
+    letters = np.arange(A)
+    if sym_class is not None:
+        sym_class = np.asarray(sym_class)
+        others = [np.flatnonzero((sym_class == sym_class[s]) & (np.arange(S) != s)) for s in range(S)]
+        key = np.empty((R, S), dtype=np.int64)
+        for c in np.unique(sym_class):
+            m = np.flatnonzero(sym_class == c)
+            if len(m) > A:
+                raise ValueError("more symbols in one injective class than letters")
+            for r in range(R):
+                key[r, m] = rng.permutation(A)[:len(m)]
+    else:
+        key = rng.integers(0, A, size=(R, S))
+    L = len(ids)
+    cur = scorer.batch(key[:, ids])
+    best = cur.copy()
+    best_key = key.copy()
+    ln10 = np.log(10.0)
+    rows = np.arange(R)
+    for sw in range(sweeps):
+        T = t_start * (t_end / t_start) ** (sw / max(1, sweeps - 1))
+        for s in rng.permutation(S):
+            pt = key[:, ids]                                     # (R, L)
+            ext = np.concatenate([pt, np.zeros((R, 1), dtype=pt.dtype)], axis=1)
+            dec = np.repeat(ext[:, None, :], A, axis=1)          # (R, A, L+1)
+            dec[:, :, :L][:, :, ids == s] = letters[None, :, None]
+            code = (dec[:, :, Gs[s]] * Ws[s]).sum(3) + Os[s]     # (R, A, |aff|)
+            part = scorer.big[code].sum(2)                       # (R, A)
+            sc = cur[:, None] - part[rows, key[:, s]][:, None] + part
+            if sym_class is not None and len(others[s]):
+                used = key[:, others[s]]                         # (R, k)
+                mask = np.zeros((R, A), dtype=bool)
+                mask[np.repeat(rows, used.shape[1]), used.ravel()] = True
+                sc = np.where(mask, -np.inf, sc)
+            g = sc * (ln10 / T) - np.log(-np.log(rng.random((R, A))))
+            choice = g.argmax(1)
+            key[:, s] = choice
+            cur = sc[rows, choice]
+            imp = cur > best
+            if imp.any():
+                best[imp] = cur[imp]
+                best_key[imp] = key[imp]
+    return [RestartResult(float(best[r]), decode(best_key[r][ids]), [int(v) for v in best_key[r]]) for r in range(R)]

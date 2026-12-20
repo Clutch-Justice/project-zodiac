@@ -1,0 +1,12 @@
+experiment: phase5_gate_diagnostic
+output: phase5/amendment1_gate_diagnostic3.json
+budget_seconds: 3600
+note: "Third diagnostic (controls only): batched solver with many restarts; grid entries are [restarts, sweeps, tau_start per letter]."
+implementation: batched
+replicates: 100
+grid: [[10, 100, 0.5], [30, 100, 0.5], [100, 100, 0.5], [100, 200, 0.5]]
+cases:
+  - {cipher: Z13, variant: Z13.canonical, family: monoalphabetic, seed_offset: 20}
+  - {cipher: Z13, variant: Z13.canonical, family: homophonic, seed_offset: 21}
+  - {cipher: Z13, variant: Z13.canonical, family: periodic_p2, seed_offset: 22}
+  - {cipher: Z32, variant: Z32.canonical, family: periodic_p3, seed_offset: 24}
