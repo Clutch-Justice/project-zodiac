@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "experiment": "phase5_gate",
+    "config_file": "configs/phase5/gate_amendment1.yaml",
+    "config_hash": "0efe26face02ebf7574177cf460ef92fba3508c1a4dc14fe3c5dea0baa3f7e3c",
+    "seed": 2026122103,
+    "git": {
+      "commit": "94ac621387fe1c96bba359af66bf620c35a865a7",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T17:08:31+00:00",
+    "budget_seconds": 21000.0,
+    "end_utc": "2026-12-20T17:21:52+00:00",
+    "wall_clock_seconds": 800.811,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_gate",
+    "mode": "gate",
+    "output": "phase5/solver_gate_amendment1.json",
+    "budget_seconds": 21000,
+    "replicates": 200,
+    "threshold": 0.9,
+    "gate_configs": [
+      {
+        "cipher": "Z13",
+        "family": "monoalphabetic"
+      },
+      {
+        "cipher": "Z13",
+        "family": "homophonic"
+      },
+      {
+        "cipher": "Z13",
+        "family": "periodic_p2"
+      },
+      {
+        "cipher": "Z13",
+        "family": "periodic_p3"
+      },
+      {
+        "cipher": "Z32",
+        "family": "homophonic"
+      },
+      {
+        "cipher": "Z32",
+        "family": "periodic_p2"
+      },
+      {
+        "cipher": "Z32",
+        "family": "periodic_p3"
+      }
+    ]
+  },
+  "result": {
+    "prereg_sha256": "37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13",
+    "amendments_applied": [
+      {
+        "file": "configs/prereg/phase5_amendment1.yaml",
+        "sha256": "679a921db28da0f854a156cb53062b48ab356fef9c735ed0095baa8c2142e995"
+      }
+    ],
+    "model_sha256": "64395308eff606c2917a9c6d73eb206761e768efb0c0f4734e2b35400ade5ff3",
+    "gate_by_config": {
+      "Z13.canonical|monoalphabetic": {
+        "replicates": 200,
+        "best_ge_truth_rate": 0.955,
+        "exact_recovery_rate": 0.035,
+        "passed": true,
+        "cpu_seconds": 118.05393980299999,
+        "solver_settings": {
+          "restarts": 100,
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "injective_mask": "letters already used by another symbol of the same class get probability 0",
+          "implementation": "batched"
+        }
+      },
+      "Z13.canonical|homophonic": {
+        "replicates": 200,
+        "best_ge_truth_rate": 0.96,
+        "exact_recovery_rate": 0.0,
+        "passed": true,
+        "cpu_seconds": 106.03576995200001,
+        "solver_settings": {
+          "restarts": 100,
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "injective_mask": "letters already used by another symbol of the same class get probability 0",
+          "implementation": "batched"
+        }
+      },
+      "Z13.canonical|periodic_p2": {
+        "replicates": 200,
+        "best_ge_truth_rate": 0.93,
+        "exact_recovery_rate": 0.06,
+        "passed": true,
+        "cpu_seconds": 110.43846535200002,
+        "solver_settings": {
+          "restarts": 100,
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "injective_mask": "letters already used by another symbol of the same class get probability 0",
+          "implementation": "batched"
+        }
+      },
+      "Z13.canonical|periodic_p3": {
+        "replicates": 200,
+        "best_ge_truth_rate": 0.965,
+        "exact_recovery_rate": 0.02,
+        "passed": true,
+        "cpu_seconds": 114.48447802599999,
+        "solver_settings": {
+          "restarts": 100,
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "injective_mask": "letters already used by another symbol of the same class get probability 0",
+          "implementation": "batched"
+        }
+      },
+      "Z32.canonical|homophonic": {
+        "replicates": 200,
+        "best_ge_truth_rate": 1.0,
+        "exact_recovery_rate": 0.0,
+        "passed": true,
+        "cpu_seconds": 334.2388318159999,
+        "solver_settings": {
+          "restarts": 100,
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "injective_mask": "letters already used by another symbol of the same class get probability 0",
+          "implementation": "batched"
+        }
+      },
+      "Z32.canonical|periodic_p2": {
+        "replicates": 200,
+        "best_ge_truth_rate": 1.0,
+        "exact_recovery_rate": 0.0,
+        "passed": true,
+        "cpu_seconds": 2004.5602395529997,
+        "solver_settings": {
+          "restarts": 100,
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "injective_mask": "letters already used by another symbol of the same class get probability 0",
+          "implementation": "batched"
+        }
+      },
+      "Z32.canonical|periodic_p3": {
+        "replicates": 200,
+        "best_ge_truth_rate": 0.96,
+        "exact_recovery_rate": 0.0,
+        "passed": true,
+        "cpu_seconds": 364.914170237,
+        "solver_settings": {
+          "restarts": 100,
+          "sweeps": 100,
+          "tau_start_per_letter": 0.5,
+          "tau_end_per_letter": 0.0025,
+          "injective_mask": "letters already used by another symbol of the same class get probability 0",
+          "implementation": "batched"
+        }
+      }
+    },
+    "threshold": 0.9,
+    "passed": true,
+    "cpu_seconds": 3152.7258947389996
+  }
+}
