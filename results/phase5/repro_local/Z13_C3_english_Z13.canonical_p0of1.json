@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "experiment": "phase5_chunk",
+    "config_file": "configs/phase5/chunk.yaml",
+    "config_hash": "0852c17d255a3b65346ea56407f0c2141c4027dfa81cb2a76422553062806b61",
+    "seed": 2026122112,
+    "git": {
+      "commit": "47d537ea9015c0fb4dda7315cecb5aa93c30c812",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T16:55:48+00:00",
+    "budget_seconds": 21000.0,
+    "end_utc": "2026-12-20T16:56:09+00:00",
+    "wall_clock_seconds": 20.309,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_controls_chunk",
+    "mode": "chunk",
+    "output": "phase5/chunks/_unused.json",
+    "budget_seconds": 21000,
+    "task_size": 25,
+    "cipher": "Z13",
+    "family": "C3_english",
+    "variant": "Z13.canonical",
+    "part": 0,
+    "parts": 1,
+    "n_jobs": 4,
+    "replicates_override": 8
+  },
+  "result": {
+    "prereg_sha256": "37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13",
+    "amendments_applied": [
+      {
+        "file": "configs/prereg/phase5_amendment1.yaml",
+        "sha256": "679a921db28da0f854a156cb53062b48ab356fef9c735ed0095baa8c2142e995"
+      }
+    ],
+    "model_sha256": "64395308eff606c2917a9c6d73eb206761e768efb0c0f4734e2b35400ade5ff3",
+    "cipher": "Z13",
+    "family": "C3_english",
+    "variant": "Z13.canonical",
+    "replicate_range": [
+      0,
+      8
+    ],
+    "n_total": 8,
+    "seed": 2026122112,
+    "solver_settings": {
+      "restarts": 100,
+      "sweeps": 100,
+      "tau_start_per_letter": 0.5,
+      "tau_end_per_letter": 0.0025,
+      "injective_mask": "letters already used by another symbol of the same class get probability 0",
+      "implementation": "batched"
+    },
+    "data": {
+      "index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "s": {
+        "monoalphabetic": [
+          -0.6863869527498117,
+          -0.5313828773080156,
+          -0.6212260083546146,
+          -0.6653826798384006,
+          -0.5443857111609899,
+          -0.6532012705619519,
+          -0.6577655558402722,
+          -0.6726362768274087
+        ],
+        "homophonic": [
+          -0.5995076986459585,
+          -0.48749938198866755,
+          -0.6089121746615722,
+          -0.6633380213035986,
+          -0.5443857111609899,
+          -0.6235632609862548,
+          -0.512867862967631,
+          -0.661995910681211
+        ],
+        "periodic_p2": [
+          -0.6051966703783435,
+          -0.5128140530298249,
+          -0.5673567864757317,
+          -0.5426475882100371,
+          -0.5323534304132829,
+          -0.572960031290467,
+          -0.6084801448115076,
+          -0.5103951895322937
+        ],
+        "periodic_p3": [
+          -0.49904285385631597,
+          -0.5039175800764217,
+          -0.6212260083546146,
+          -0.5071967896074057,
+          -0.542017780817472,
+          -0.5172935843897554,
+          -0.4629048642057639,
+          -0.550566649207702
+        ]
+      },
+      "cov": {
+        "monoalphabetic": [
+          0.46153846153846156,
+          1.0,
+          0.7692307692307693,
+          0.7692307692307693,
+          0.7692307692307693,
+          0.9230769230769231,
+          0.6153846153846154,
+          0.6153846153846154
+        ],
+        "homophonic": [
+          0.6153846153846154,
+          0.9230769230769231,
+          0.7692307692307693,
+          0.8461538461538461,
+          0.7692307692307693,
+          0.7692307692307693,
+          1.0,
+          0.5384615384615384
+        ],
+        "periodic_p2": [
+          0.6923076923076923,
+          1.0,
+          0.5384615384615384,
+          0.7692307692307693,
+          1.0,
+          0.7692307692307693,
+          0.6153846153846154,
+          0.5384615384615384
+        ],
+        "periodic_p3": [
+          0.6923076923076923,
+          0.9230769230769231,
+          0.7692307692307693,
+          0.9230769230769231,
+          0.8461538461538461,
+          0.7692307692307693,
+          1.0,
+          0.6153846153846154
+        ]
+      },
+      "pt": {
+        "monoalphabetic": [
+          "INESISTANCETH",
+          "OFTHERWITHTHE",
+          "TRATIONSANDON",
+          "ERSBUTTHESTUD",
+          "THELATEDBYTHE",
+          "INTHISISTAKES",
+          "NCIDENCEWHITE",
+          "HODEISLINESSO"
+        ],
+        "homophonic": [
+          "ORTTOTHERETHE",
+          "TOTHERWITHTHE",
+          "TWITHINKINGIN",
+          "EDSTATTHESTAT",
+          "THELATEDBYTHE",
+          "INTHISISTANDS",
+          "THERETHEYWERE",
+          "EASONLONDOLLA"
+        ],
+        "periodic_p2": [
+          "NSIONOFTHEINT",
+          "OFTHEMWITHTHE",
+          "XPERIENCEWHEN",
+          "NGITOVERNMENT",
+          "THEIMMEDINTHE",
+          "INTHISISTANCE",
+          "ITTLEPLACETHE",
+          "ONCERTAINEDTH"
+        ],
+        "periodic_p3": [
+          "COMMUNICALLED",
+          "ECONDITIONAND",
+          "TRATIONSANDON",
+          "DTHENUMBEROFT",
+          "REALIZEDINTHE",
+          "THEPARTMENTSA",
+          "IONBETWEENTHE",
+          "MMITTEDTOTHER"
+        ]
+      },
+      "meta": [
+        {
+          "plaintext": "HANCHCEZANNES",
+          "source": "names",
+          "encipher_family": "homophonic",
+          "tries": 22,
+          "truth_score_per_letter": -1.3894756155518384
+        },
+        {
+          "plaintext": "RATHERWITHTHE",
+          "source": "phrase",
+          "encipher_family": "periodic_p2",
+          "tries": 57,
+          "truth_score_per_letter": -0.56933123496576
+        },
+        {
+          "plaintext": "INDICATEDTHAT",
+          "source": "phrase",
+          "encipher_family": "periodic_p3",
+          "tries": 326,
+          "truth_score_per_letter": -0.537744383685864
+        },
+        {
+          "plaintext": "YORKMOODYROME",
+          "source": "names",
+          "encipher_family": "homophonic",
+          "tries": 725,
+          "truth_score_per_letter": -1.2838525451146638
+        },
+        {
+          "plaintext": "LINCOLNBERLIN",
+          "source": "names",
+          "encipher_family": "monoalphabetic",
+          "tries": 13,
+          "truth_score_per_letter": -0.8551677958323405
+        },
+        {
+          "plaintext": "ALABAMAMAGNUM",
+          "source": "names",
+          "encipher_family": "homophonic",
+          "tries": 356,
+          "truth_score_per_letter": -0.9322913744701788
+        },
+        {
+          "plaintext": "DEPENDENTUPON",
+          "source": "phrase",
+          "encipher_family": "homophonic",
+          "tries": 113,
+          "truth_score_per_letter": -0.68647941101629
+        },
+        {
+          "plaintext": "MIGUELIERULLI",
+          "source": "names",
+          "encipher_family": "homophonic",
+          "tries": 258,
+          "truth_score_per_letter": -1.5580484385673816
+        }
+      ]
+    },
+    "cpu_seconds": 19.244996
+  }
+}
