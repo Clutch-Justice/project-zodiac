@@ -1,0 +1,16 @@
+experiment: phase5_actions_plan
+output: phase5/actions_plan_amendment2.json
+budget_seconds: 60
+# Re-plan after the Actions pilot (results/phase5/pilot.json, run 50654535102) measured higher per-replicate
+# cost than the benchmark. option2 job durations now come from the pilot's CPU seconds per replicate.
+benchmark_result: results/phase5/benchmark_actions.json
+pilot_result: results/phase5/pilot.json
+pilot_option: option2
+concurrency: 20
+matrix_limit: 256
+max_job_hours: 3.0           # half the 6-hour hard limit per job
+setup_hours_per_job: 0.1
+safety_factor: 1.25
+family_cost_factor: {"Z13|C4_zodiac_windows": 1.6}
+option2_if_under_hours: 48
+matrix_dir: configs/phase5/amendment2_matrices

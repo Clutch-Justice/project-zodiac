@@ -37,6 +37,8 @@ def main() -> None:
         b = json.loads((ROOT / cfg["benchmark_result"]).read_text())
         cells = b["result"]["cells"]
         workers = b["result"]["n_jobs"]
+        pilot = json.loads((ROOT / cfg["pilot_result"]).read_text())["result"] if cfg.get("pilot_result") else None
+        run.result["cost_source"] = {cfg.get("pilot_option", ""): "pilot" if pilot else "benchmark"}
         run.result["benchmark"] = {"file": cfg["benchmark_result"], "commit": b["meta"]["git"]["commit"],
                                    "machine": b["result"]["machine"]}
         opts = {}
@@ -45,10 +47,16 @@ def main() -> None:
             for cipher in ["Z13", "Z32"]:
                 n = pr["replicates_per_family"][cipher]
                 for vid in pr["targets"][cipher]["variants"]:
-                    per_rep = sum(cells[f"{oname}|{cipher}|{vid}|{c}"]["cpu_seconds_per_solve_mean"]
-                                  for c in pr["configurations"][cipher])
+                    per_rep_bench = sum(cells[f"{oname}|{cipher}|{vid}|{c}"]["cpu_seconds_per_solve_mean"]
+                                        for c in pr["configurations"][cipher])
                     for fam in P.CONTROL_FAMILIES:
-                        factor = cfg["safety_factor"] * cfg["family_cost_factor"].get(f"{cipher}|{fam}", 1.0)
+                        if pilot and oname == cfg["pilot_option"]:
+                            # measured on a runner with the amended settings, all per-replicate work included
+                            per_rep = pilot["projection"][f"{cipher}|{fam}"]["cpu_seconds_per_replicate"]
+                            factor = cfg["safety_factor"]
+                        else:
+                            per_rep = per_rep_bench
+                            factor = cfg["safety_factor"] * cfg["family_cost_factor"].get(f"{cipher}|{fam}", 1.0)
                         hours = n * per_rep / workers * factor / 3600
                         parts = max(1, math.ceil(hours / cfg["max_job_hours"]))
                         for part in range(parts):
