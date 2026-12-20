@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "experiment": "phase5_gate_diagnostic",
+    "config_file": "configs/phase5/gate_diagnostic3.yaml",
+    "config_hash": "26ea5622ab549a529cdf1128ffee4893f77dc1a25d62f565faa9714f67032222",
+    "seed": 2026122150,
+    "git": {
+      "commit": "040c9eee453e6ee317cb49f126f85851382adb0f",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T06:21:06+00:00",
+    "budget_seconds": 3600.0,
+    "end_utc": "2026-12-20T06:34:01+00:00",
+    "wall_clock_seconds": 775.054,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_gate_diagnostic",
+    "output": "phase5/amendment1_gate_diagnostic3.json",
+    "budget_seconds": 3600,
+    "note": "Third diagnostic (controls only): batched solver with many restarts; grid entries are [restarts, sweeps, tau_start per letter].",
+    "implementation": "batched",
+    "replicates": 100,
+    "grid": [
+      [
+        10,
+        100,
+        0.5
+      ],
+      [
+        30,
+        100,
+        0.5
+      ],
+      [
+        100,
+        100,
+        0.5
+      ],
+      [
+        100,
+        200,
+        0.5
+      ]
+    ],
+    "cases": [
+      {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "monoalphabetic",
+        "seed_offset": 20
+      },
+      {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "homophonic",
+        "seed_offset": 21
+      },
+      {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "periodic_p2",
+        "seed_offset": 22
+      },
+      {
+        "cipher": "Z32",
+        "variant": "Z32.canonical",
+        "family": "periodic_p3",
+        "seed_offset": 24
+      }
+    ]
+  },
+  "result": {
+    "note": "Third diagnostic (controls only): batched solver with many restarts; grid entries are [restarts, sweeps, tau_start per letter].",
+    "cases": {
+      "Z13.canonical|monoalphabetic": {
+        "R10_W100_tau0.5": {
+          "best_ge_truth_rate": 0.83,
+          "cpu_seconds_per_solve": 0.23784086000000004
+        },
+        "R30_W100_tau0.5": {
+          "best_ge_truth_rate": 0.9,
+          "cpu_seconds_per_solve": 0.46812483
+        },
+        "R100_W100_tau0.5": {
+          "best_ge_truth_rate": 0.93,
+          "cpu_seconds_per_solve": 1.1894311799999995
+        },
+        "R100_W200_tau0.5": {
+          "best_ge_truth_rate": 0.97,
+          "cpu_seconds_per_solve": 2.3401341700000002
+        }
+      },
+      "Z13.canonical|homophonic": {
+        "R10_W100_tau0.5": {
+          "best_ge_truth_rate": 0.85,
+          "cpu_seconds_per_solve": 0.2190587699999999
+        },
+        "R30_W100_tau0.5": {
+          "best_ge_truth_rate": 0.93,
+          "cpu_seconds_per_solve": 0.46748706999999967
+        },
+        "R100_W100_tau0.5": {
+          "best_ge_truth_rate": 0.96,
+          "cpu_seconds_per_solve": 1.1908907700000013
+        },
+        "R100_W200_tau0.5": {
+          "best_ge_truth_rate": 0.99,
+          "cpu_seconds_per_solve": 2.3284661599999983
+        }
+      },
+      "Z13.canonical|periodic_p2": {
+        "R10_W100_tau0.5": {
+          "best_ge_truth_rate": 0.81,
+          "cpu_seconds_per_solve": 0.22244926000000306
+        },
+        "R30_W100_tau0.5": {
+          "best_ge_truth_rate": 0.9,
+          "cpu_seconds_per_solve": 0.4710125799999989
+        },
+        "R100_W100_tau0.5": {
+          "best_ge_truth_rate": 0.98,
+          "cpu_seconds_per_solve": 1.2287976299999996
+        },
+        "R100_W200_tau0.5": {
+          "best_ge_truth_rate": 0.98,
+          "cpu_seconds_per_solve": 2.421623629999998
+        }
+      },
+      "Z32.canonical|periodic_p3": {
+        "R10_W100_tau0.5": {
+          "best_ge_truth_rate": 0.9,
+          "cpu_seconds_per_solve": 0.8273342299999991
+        },
+        "R30_W100_tau0.5": {
+          "best_ge_truth_rate": 0.96,
+          "cpu_seconds_per_solve": 1.5343450800000016
+        },
+        "R100_W100_tau0.5": {
+          "best_ge_truth_rate": 0.97,
+          "cpu_seconds_per_solve": 4.32231601
+        },
+        "R100_W200_tau0.5": {
+          "best_ge_truth_rate": 0.99,
+          "cpu_seconds_per_solve": 8.76852877
+        }
+      }
+    }
+  }
+}

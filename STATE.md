@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 4 complete (preregistration locked); awaiting principal investigator review. Phase 5 not started.
-**Last updated:** 2026-12-20 (Phase 4 finished)
+**Current phase:** Phase 5 IN PROGRESS, paused for a principal investigator decision (solver gate failed; amendment needed). No target has been run.
+**Last updated:** 2026-12-20 (Phase 5 paused at the solver gate)
 **Preregistration:** LOCKED at commit `b4ce446839ad8dae52c9eba72d8610129d70b806` (`PREREGISTRATION.md`; frozen parameters `configs/prereg/phase5.yaml`, sha256 `37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13`). Amendments only by dated entry in its section 13.
 
 ## Phase 0: done
@@ -67,6 +67,12 @@
 - Structural tests S1 (H-001) and S2 (H-003) with falsification criteria; new hypotheses H-006 (Z13) and H-007 (Z32).
 - Design feasibility (controls only): `results/phase4/feasibility.json`. Expected about 2 CPU-hours per control family; lowest C3 acceptance is Z32 periodic p=2 (about 5e-5 per draw), with a pilot stop rule.
 - Target outputs go only to `private/phase5/`. No search against Z13 or Z32 has been run. Ledger unchanged (13 counted rows, all Z13).
+
+## Phase 5: in progress (paused)
+- Pipeline built (`src/zodiac/phase5.py`, `experiments/phase5_*.py`, `configs/phase5/`), tests pass.
+- Preregistered solver gate FAILED: best >= truth in 0.57 of 200 monoalphabetic controls (threshold 0.90), `results/phase5/solver_gate.json`.
+- Controls-only diagnostics (`results/phase5/amendment1_gate_diagnostic{,2,3}.json`): raising sweeps or temperature alone does not reach 0.90 for Z13; many restarts with the batched sampler do (30 restarts x 100 sweeps about 0.90-0.96; 100 x 100 about 0.93-0.98), but the full preregistered replicate counts then need days of CPU time. Diagnostic 2 ran from a working tree with an uncommitted (behaviour-neutral) amendment loader: `dirty: true`.
+- No amendment written yet; awaiting PI choice of settings/scope. No target run, no ledger rows added.
 
 ## Next
 - Phase 5 (confirmatory searches), when the PI approves. Order fixed by the preregistration: solver gate, pilot timing, all controls, then targets, structural tests, admissibility.
