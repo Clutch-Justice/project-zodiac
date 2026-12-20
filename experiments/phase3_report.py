@@ -39,11 +39,16 @@ def main() -> None:
         z13 = [k for k in V if k.startswith("Z13")]
         z32 = [k for k in V if k.startswith("Z32")]
         w("## Summary\n")
-        w(f"- **CONCLUSION (Z32).** Under every method family tested, every frozen transcription variant and every plaintext alphabet "
-          f"(26 letters; letters plus digits; letters, digits and marks), Z32 is expected to have many meaningful decryptions: "
-          f"the expected number exceeds 1 even at the most favourable entropy figure. Simple (monoalphabetic) substitution of a "
-          f"26-letter plaintext is impossible ({V['Z32.canonical']['distinct']} distinct symbols). A unique solution is not expected "
-          "from the ciphertext alone.")
+        und = [f"{vid} {name}" for vid in z32 for name, r in V[vid]["families"].items()
+               if r["possible"] and r["verdict"] != "not unique (robust)"]
+        alph_bad = [f"{vid} {k}" for vid, rows in R["z32_alphabets"].items() for k, r in rows.items()
+                    if r["possible"] and r["verdict_context_aware"] != "not unique (robust)"]
+        w(f"- **CONCLUSION (Z32).** At the context-aware lower bound on entropy (section 2), Z32 is expected to have many meaningful "
+          f"decryptions under every method family tested, every frozen transcription variant and every plaintext alphabet "
+          f"(rows not meeting this: {len(alph_bad) + sum(1 for vid in z32 for r in V[vid]['families'].values() if r['possible'] and r['verdict_context_aware'] != 'not unique (robust)')}). "
+          f"Simple (monoalphabetic) substitution of a 26-letter plaintext is impossible ({V['Z32.canonical']['distinct']} distinct symbols). "
+          f"Only under Shannon's long-context figure, which does not apply to a 32-letter fragment, do {len(und)} rows become undetermined: "
+          f"{'; '.join(und)}. A unique solution is not expected from the ciphertext alone.")
         hc = fam("Z13.canonical", "homophonic")
         mc = fam("Z13.canonical", "monoalphabetic")
         w(f"- **CONCLUSION (Z13).** For the canonical reading under simple or homophonic substitution, uniqueness depends on how "
