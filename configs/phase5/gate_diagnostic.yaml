@@ -1,0 +1,12 @@
+experiment: phase5_gate_diagnostic
+output: phase5/amendment1_gate_diagnostic.json
+budget_seconds: 3600
+# Controls only (C3 English matched to each variant's N and S, enciphered by the named family).
+replicates: 100
+grid: [[3, 40], [3, 100], [3, 200], [10, 40], [10, 100], [10, 200], [20, 200]]
+cases:
+  - {cipher: Z13, variant: Z13.canonical, family: monoalphabetic, seed_offset: 0}
+  - {cipher: Z13, variant: Z13.canonical, family: homophonic, seed_offset: 1}
+  - {cipher: Z13, variant: Z13.canonical, family: periodic_p2, seed_offset: 2}
+  - {cipher: Z32, variant: Z32.canonical, family: homophonic, seed_offset: 3}
+  - {cipher: Z32, variant: Z32.canonical, family: periodic_p3, seed_offset: 4}
