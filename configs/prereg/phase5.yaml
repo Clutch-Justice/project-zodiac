@@ -1,0 +1,174 @@
+# FROZEN PREREGISTERED PARAMETERS FOR PHASE 5 (confirmatory searches on Z13 and Z32).
+# Written in Phase 4 before any search against Z13 or Z32. Its sha256 is recorded in
+# PREREGISTRATION.md, and the commit that adds it is recorded in STATE.md.
+# Any change after that commit requires a dated amendment (PREREGISTRATION.md section 12).
+prereg_version: 1
+date: 2026-12-20
+
+targets:
+  Z13:
+    transcription_file: transcriptions/Z13.json
+    variants: [Z13.canonical, Z13.circles_distinct, Z13.crosshair_null, Z13.circles_distinct+crosshair_null]
+  Z32:
+    transcription_file: transcriptions/Z32.json
+    variants: [Z32.canonical, Z32.crosshair_null, Z32.squares_merged, Z32.crosshair_null+squares_merged]
+  sequence_field: glyph_ids        # symbols are the stable glyph IDs, not ASCII
+
+# Method families (substitution over the 26-letter plaintext alphabet, no further nulls than the variants).
+families:
+  monoalphabetic:   {constraint: injective, classes: 1}                    # Z13 only (impossible for Z32: more than 26 symbols)
+  homophonic:       {constraint: none, classes: 1}
+  periodic_p2:      {constraint: injective_per_class, classes: 2}           # independent alphabets by position mod 2
+  periodic_p3:      {constraint: injective_per_class, classes: 3}           # independent alphabets by position mod 3
+configurations:
+  Z13: [monoalphabetic, homophonic, periodic_p2, periodic_p3]
+  Z32: [homophonic, periodic_p2, periodic_p3]
+excluded_from_confirmatory:
+  monoalphabetic_Z32: "impossible for every frozen Z32 variant (27-29 distinct symbols > 26 letters; Phase 3)"
+  transposition_families: "Phase 3: any transposition makes a unique reading impossible for both ciphers, so a confirmatory test could not be decisive; deferred to Phase 6 (exploratory)"
+  larger_plaintext_alphabet_Z32: "no documented scoring model exists for mixed letter/digit text; Phase 3 shows non-uniqueness in every scenario; deferred (gap G-002)"
+  joint_Z13_Z32_models: "not in the confirmatory set; would need a dated amendment fixing an MDL / BIC penalty first"
+
+# Primary scoring function: frozen language model from Phase 2.
+scoring:
+  model: "letter 5-gram, interpolated Witten-Bell, Brown Corpus training split"
+  model_file: corpora/models/brown_order5.npz
+  model_sha256_from: results/phase2/corpus_lm.json   # field result.model_sha256; Phase 5 must verify the file hash before running
+  corpus_sha256: 9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6
+
+# Solver: annealed Gibbs sampler (src/zodiac/solver.py), with the per-class injectivity mask for
+# injective families. Identical settings for target and every control replicate.
+solver:
+  restarts: 3
+  sweeps: 40
+  tau_start_per_letter: 0.05     # Phase 2 calibration choice for short texts
+  tau_end_per_letter: 0.0025
+  injective_mask: "letters already used by another symbol of the same class get probability 0"
+
+# Primary test statistic.
+statistic:
+  per_configuration: "s = best total log10 score over restarts divided by N (log10 per letter)"
+  standardisation: "z = (s - mean_c) / sd_c, mean and sd of s over the replicates of the same control family, variant and configuration"
+  per_variant: "T_v = max over the variant's configurations of z (max-T; family-wise across configurations)"
+  p_value: "p_{v,f} = (1 + #{replicates of family f with T_v >= target T_v}) / (n_f + 1)"
+
+# Negative controls (CLAUDE.md section 4). Each replicate is generated separately for each variant,
+# matched to that variant's length N and distinct-symbol count S, and run through every configuration
+# of the cipher with the identical solver settings.
+controls:
+  C1_uniform:       "N symbols drawn uniformly from an alphabet of S symbols"
+  C2_profile:       "uniformly random permutation of the variant's own symbol sequence (frequency profile and number of repeats preserved exactly)"
+  C3_english:
+    description: "short English plaintext enciphered by one tested family with a random key; accepted only if the ciphertext has exactly S distinct symbols"
+    plaintext_sources:   # each replicate picks one source with equal probability
+      running_text: "N consecutive letters from the held-out Brown split (sample ids ending in 0), uniform start"
+      phrase:       "consecutive whole words from the held-out Brown split totalling exactly N letters, starting at a word boundary"
+      names:        "held-out Brown proper-noun tokens (tags beginning 'np', alphabetic), drawn with corpus frequency and concatenated until exactly N letters (overshoot: redraw)"
+    encipher_family: "drawn first, uniform over the cipher's configurations; plaintext and key are then redrawn within that family until accepted (families stay balanced)"
+    feasibility: "results/phase4/feasibility.json: acceptance is lowest for Z32 periodic_p2 (about 5e-5 per draw); if the Phase 5 pilot measures a family's acceptance below 1e-5 for a variant, stop and amend before any target run"
+    keys:
+      monoalphabetic: "uniform random permutation of 26 symbols"
+      homophonic: "key size K uniform integer in [26, 100]; homophones per letter max(1, round(K * p_letter)) with Brown training letter frequencies; homophone chosen uniformly per occurrence"
+      periodic: "independent uniform random permutation per class"
+    rejection: "redraw plaintext source, plaintext and key (same family) until distinct symbols == S"
+  C4_zodiac_windows:
+    description: "length-N windows of the Z408 solved part (positions 1-390, key-visualizer transcription) and of Z340 as written, start positions uniform with replacement"
+    deviation: "not matched in S (the Zodiac's own ciphers rarely repeat as much as Z13); windows recur, so replicates are not independent; reported as such"
+replicates_per_family:
+  Z13: 16000
+  Z32: 10000
+
+# Decision rule (CLAUDE.md Phase 4 default, made operational).
+decision:
+  alpha: 0.001
+  multiplicity: >-
+    Max-T across the preregistered configurations of a variant (above) handles those configurations.
+    Every other counted ledger row for the same cipher at analysis time is handled by Bonferroni:
+    B = 1 + (counted ledger rows for that cipher that are not Phase 5 primary configurations).
+    At registration: Z13 B = 1 + 13 prior external rows + 1 structural test (S1) = 15; Z32 B = 1 + 1 (S2) = 2.
+    Corrected p = min(1, B * p_{v,f}). B is recomputed if the ledger grows (Phases 6-7) and results are re-stated.
+  statistically_promising: >-
+    A cipher is STATISTICALLY PROMISING only if, for EVERY frozen variant v and EVERY control family f,
+    corrected p_{v,f} < alpha (intersection-union: no further correction), AND the result needs no
+    discretionary exception (no manual edit of a plaintext, no rule added after seeing output).
+  otherwise: "not statistically promising (report as compatible but nonunique or insufficient evidence per Phase 3 and Phase 9 rules)"
+  temperature: "tau per letter times N, as in Phase 2"
+  false_positive_rate: "per control family f: share of replicates of f that would be declared promising if treated as the target (leave-one-out p against the remaining replicates of every family, same correction)"
+  meaningful_threshold: "a solver output counts as 'meaningful-looking' if word_coverage >= 0.80 (admissibility section); reported for targets and controls, never used in the decision"
+  sensitivity: "also report pure Bonferroni over all counted ledger rows for the cipher (expected to be unattainable at these replicate counts; reported, not used)"
+
+# Secondary analysis (reported, never used for the primary decision).
+secondary:
+  compatibility_test:
+    question: "is the target's best solver output more English-like than structure-matched non-language sequences?"
+    families: [C1_uniform, C2_profile]
+    p_value: "same p_{v,f} and the same correction B as the primary rule"
+    reads_as: "compatible with enciphered language under the configuration, if corrected p < alpha for every variant against both families; this is NOT evidence of any particular plaintext"
+  target_percentile_in_C3: "share of C3 replicates (per variant) with T_v >= target T_v; describes where the target sits among real English enciphered by the tested families"
+  power_note: >-
+    C3 replicates are genuine English under the tested families. A genuine but ordinary English Z13 or Z32
+    would therefore sit inside the C3 distribution, and the primary rule (which must also beat C3) is not
+    expected to be met by such a plaintext. This is intended: Phase 3 shows that at these lengths a
+    genuine plaintext cannot be singled out, and the primary rule asks for exactly that.
+
+# Structural tests of the prior AI hypotheses (no search; summary statistics only).
+structural_tests:
+  S1:
+    hypothesis: H-001
+    cipher: Z13
+    statistic: "E = number of equal-symbol pairs, sum over classes of C(c, 2)"
+    simulations: 100000
+    plaintexts: "C3 running_text windows of length N"
+    models:
+      mono: "one symbol per letter"
+      z408_random: "Z408 homophone counts per letter (results/phase2/habits.json), homophone chosen uniformly"
+      z408_cycled: "Z408 homophone counts per letter, homophones used in strict rotation per letter, random starting point"
+    p: "P(E_sim >= E_target) per model and variant"
+    falsifies_H001_if: "under z408_cycled, p >= 0.05 for the canonical variant (Z408-style cycling produces Z13's repetition often), OR under mono, p < 0.01 for every variant"
+  S2:
+    hypothesis: H-003
+    cipher: Z32
+    statistic: "E = number of equal-symbol pairs"
+    simulations: 100000
+    plaintexts: "C3 running_text windows of length N"
+    models:
+      z340_random: "Z340 homophone counts per letter (results/phase2/habits.json), homophone chosen uniformly"
+      z340_cycled: "Z340 homophone counts, strict rotation, random starting point"
+      z408_cycled: "Z408 homophone counts, strict rotation, random starting point"
+    p: "P(E_sim <= E_target) per model and variant"
+    falsifies_H003_if: "p < 0.01 under all three models for the canonical variant"
+
+# Descriptive admissibility runs (not part of the decision).
+admissibility:
+  restarts: 50
+  sweeps: 40
+  margin_log10: 2.0          # distinct outputs within 2.0 log10 (factor 100 in likelihood) of the best
+  control_replicates: 100    # C3 replicates per variant and configuration, same settings
+  word_coverage: "share of letters covered by greedy longest-match of Brown training words of 3+ letters (descriptive proxy for 'looks meaningful')"
+
+# Safety and suspect-blind handling of outputs.
+outputs:
+  target_plaintexts: "Z13 and Z32 target plaintext strings are written only to private/phase5/ (git-ignored); results/ holds scores, statistics and sha256 hashes of the strings. Release to public outputs is a PI decision after a screen for names of real people and for location-like content."
+  control_plaintexts: "public in results/ (samples of the best-scoring control outputs are required by CLAUDE.md section 4)"
+
+# Compute budget (CLAUDE.md: the preregistration may state budgets other than 30 minutes).
+budget:
+  measure: "worker CPU time summed across processes (robust to machine sleep); wall time also recorded"
+  n_jobs: 5
+  experiments:
+    pilot_timing: {cpu_hours: 1, note: "controls only, 200 replicates per cipher; if projected totals exceed the budgets below, stop and amend before any target run"}
+    solver_gate: {cpu_hours: 1, note: "injective solver on 200 monoalphabetic C3 controls of length 13: best >= truth in at least 90%, else amend (raise sweeps) before any target run"}
+    controls_Z13_per_family: {cpu_hours: 6, note: "Phase 4 timing on random sequences (results/phase4/feasibility.json): about 0.02-0.03 CPU-s per 13-symbol solve (3 restarts x 40 sweeps), so about 2 CPU-hours expected"}
+    controls_Z32_per_family: {cpu_hours: 6, note: "about 0.06 CPU-s per 32-symbol solve; about 2 CPU-hours expected"}
+    targets: {cpu_hours: 1}
+    structural_tests: {cpu_hours: 1}
+    admissibility: {cpu_hours: 6}
+  overrun: "a run that exceeds its budget is reported as over budget; a run stopped early is reported as incomplete and never as exhaustive"
+
+seeds:
+  pilot_timing: 2026122101
+  solver_gate: 2026122102
+  controls: 2026122110        # + index of (cipher, family) in the order above
+  targets: 2026122120
+  structural_tests: 2026122130
+  admissibility: 2026122140

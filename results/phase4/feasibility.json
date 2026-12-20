@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "experiment": "phase4_feasibility",
+    "config_file": "configs/phase4/feasibility.yaml",
+    "config_hash": "63f1d693f4323d1f15aba28ed01346f0c5090c11dcc8719fe7a2d22d729e47ea",
+    "seed": 2026122001,
+    "git": {
+      "commit": "4718b0a9d39fd809508ad3fde7f2c33f3fa916a1",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T05:08:58+00:00",
+    "budget_seconds": 600.0,
+    "end_utc": "2026-12-20T05:09:09+00:00",
+    "wall_clock_seconds": 10.782,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase4_feasibility",
+    "output": "phase4/feasibility.json",
+    "budget_seconds": 600,
+    "brown_zip": "corpora/brown_raw/brown.zip",
+    "lm_model": "corpora/models/brown_order5.npz",
+    "corpus_result": "results/phase2/corpus_lm.json",
+    "targets_NS": [
+      [
+        13,
+        8
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        32,
+        29
+      ],
+      [
+        31,
+        28
+      ],
+      [
+        32,
+        28
+      ],
+      [
+        31,
+        27
+      ]
+    ],
+    "acceptance_draws": 20000,
+    "homophonic_K_range": [
+      26,
+      100
+    ],
+    "timing_solves": 20,
+    "timing_restarts": 3,
+    "timing_sweeps": 40,
+    "tau_start_per_letter": 0.05,
+    "tau_end_per_letter": 0.0025,
+    "periodic_periods": [
+      2,
+      3
+    ]
+  },
+  "result": {
+    "proper_nouns": {
+      "tokens_all": 36083,
+      "distinct_all": 7805,
+      "tokens_heldout": 2696,
+      "distinct_heldout": 1126
+    },
+    "C3_acceptance_running_text": {
+      "N13_S8": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.16375,
+        "homophonic_accept_rate": 0.0035,
+        "periodic_p2_accept_rate": 0.0163,
+        "periodic_p3_accept_rate": 0.00355
+      },
+      "N13_S10": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.2969,
+        "homophonic_accept_rate": 0.07995,
+        "periodic_p2_accept_rate": 0.2059,
+        "periodic_p3_accept_rate": 0.1018
+      },
+      "N12_S7": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.09495,
+        "homophonic_accept_rate": 0.0011,
+        "periodic_p2_accept_rate": 0.007,
+        "periodic_p3_accept_rate": 0.00135
+      },
+      "N12_S9": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.33655,
+        "homophonic_accept_rate": 0.05755,
+        "periodic_p2_accept_rate": 0.1553,
+        "periodic_p3_accept_rate": 0.0663
+      },
+      "N32_S29": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.0,
+        "homophonic_accept_rate": 0.06005,
+        "periodic_p2_accept_rate": 5e-05,
+        "periodic_p3_accept_rate": 0.006
+      },
+      "N31_S28": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.0,
+        "homophonic_accept_rate": 0.07505,
+        "periodic_p2_accept_rate": 5e-05,
+        "periodic_p3_accept_rate": 0.00915
+      },
+      "N32_S28": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.0,
+        "homophonic_accept_rate": 0.10045,
+        "periodic_p2_accept_rate": 0.00025,
+        "periodic_p3_accept_rate": 0.02185
+      },
+      "N31_S27": {
+        "draws": 20000,
+        "monoalphabetic_accept_rate": 0.0,
+        "homophonic_accept_rate": 0.11325,
+        "periodic_p2_accept_rate": 0.00055,
+        "periodic_p3_accept_rate": 0.0382
+      }
+    },
+    "solver_timing": {
+      "N13": {
+        "cpu_seconds_per_solve": 0.03386300000000002,
+        "input": "uniform random symbol sequence"
+      },
+      "N32": {
+        "cpu_seconds_per_solve": 0.09842594999999994,
+        "input": "uniform random symbol sequence"
+      }
+    }
+  }
+}
