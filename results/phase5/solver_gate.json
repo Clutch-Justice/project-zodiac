@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "experiment": "phase5_gate",
+    "config_file": "configs/phase5/gate.yaml",
+    "config_hash": "5c1b1388beca54e18e8bc54575d345b0293646a1b23baab9ca4e0e751f699140",
+    "seed": 2026122102,
+    "git": {
+      "commit": "37054b140b06d6ebbcb7c66da75efdba594761b3",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T05:52:31+00:00",
+    "budget_seconds": 3600.0,
+    "end_utc": "2026-12-20T05:52:41+00:00",
+    "wall_clock_seconds": 9.895,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_gate",
+    "mode": "gate",
+    "output": "phase5/solver_gate.json",
+    "budget_seconds": 3600,
+    "replicates": 200,
+    "threshold": 0.9
+  },
+  "result": {
+    "prereg_sha256": "37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13",
+    "model_sha256": "318b5ab7f827d95c00506df447acc24e0d09206e9d1f43c4c03dd43b25080678",
+    "cpu_seconds": 36.72881,
+    "gate": {
+      "replicates": 200,
+      "best_ge_truth_rate": 0.57,
+      "exact_recovery_rate": 0.0,
+      "threshold": 0.9,
+      "passed": false,
+      "sources": {
+        "running_text": 71,
+        "phrase": 67,
+        "names": 62
+      }
+    },
+    "budget": {
+      "cpu_hours_budget": 1,
+      "within": true
+    }
+  }
+}

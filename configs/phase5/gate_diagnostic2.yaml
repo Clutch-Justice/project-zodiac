@@ -1,0 +1,11 @@
+experiment: phase5_gate_diagnostic
+output: phase5/amendment1_gate_diagnostic2.json
+budget_seconds: 3600
+note: "Second diagnostic (controls only): starting temperature per letter (third grid entry); tau_end fixed at the preregistered 0.0025."
+replicates: 100
+grid: [[3, 40, 0.05], [3, 40, 0.2], [3, 40, 0.5], [3, 40, 1.0], [3, 100, 0.2], [3, 100, 0.5], [10, 40, 0.5]]
+cases:
+  - {cipher: Z13, variant: Z13.canonical, family: monoalphabetic, seed_offset: 10}
+  - {cipher: Z13, variant: Z13.canonical, family: homophonic, seed_offset: 11}
+  - {cipher: Z13, variant: Z13.canonical, family: periodic_p2, seed_offset: 12}
+  - {cipher: Z32, variant: Z32.canonical, family: periodic_p3, seed_offset: 14}

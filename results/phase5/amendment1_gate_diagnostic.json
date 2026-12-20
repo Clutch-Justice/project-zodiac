@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "experiment": "phase5_gate_diagnostic",
+    "config_file": "configs/phase5/gate_diagnostic.yaml",
+    "config_hash": "4341c2efe3336d82603d26488f6e1dc589eea61c4e90dd71c9fb8eca1e8bed9a",
+    "seed": 2026122150,
+    "git": {
+      "commit": "b6c6c66212b979ba66904f5cd3d643f2f75b5162",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T05:53:04+00:00",
+    "budget_seconds": 3600.0,
+    "end_utc": "2026-12-20T06:16:50+00:00",
+    "wall_clock_seconds": 1425.63,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_gate_diagnostic",
+    "output": "phase5/amendment1_gate_diagnostic.json",
+    "budget_seconds": 3600,
+    "replicates": 100,
+    "grid": [
+      [
+        3,
+        40
+      ],
+      [
+        3,
+        100
+      ],
+      [
+        3,
+        200
+      ],
+      [
+        10,
+        40
+      ],
+      [
+        10,
+        100
+      ],
+      [
+        10,
+        200
+      ],
+      [
+        20,
+        200
+      ]
+    ],
+    "cases": [
+      {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "monoalphabetic",
+        "seed_offset": 0
+      },
+      {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "homophonic",
+        "seed_offset": 1
+      },
+      {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "periodic_p2",
+        "seed_offset": 2
+      },
+      {
+        "cipher": "Z32",
+        "variant": "Z32.canonical",
+        "family": "homophonic",
+        "seed_offset": 3
+      },
+      {
+        "cipher": "Z32",
+        "variant": "Z32.canonical",
+        "family": "periodic_p3",
+        "seed_offset": 4
+      }
+    ]
+  },
+  "result": {
+    "cases": {
+      "Z13.canonical|monoalphabetic": {
+        "R3_W40": {
+          "best_ge_truth_rate": 0.54,
+          "cpu_seconds_per_solve": 0.11681149000000023
+        },
+        "R3_W100": {
+          "best_ge_truth_rate": 0.6,
+          "cpu_seconds_per_solve": 0.22402812999999966
+        },
+        "R3_W200": {
+          "best_ge_truth_rate": 0.59,
+          "cpu_seconds_per_solve": 0.4248703500000006
+        },
+        "R10_W40": {
+          "best_ge_truth_rate": 0.6,
+          "cpu_seconds_per_solve": 0.29264225999999954
+        },
+        "R10_W100": {
+          "best_ge_truth_rate": 0.61,
+          "cpu_seconds_per_solve": 0.6983760900000001
+        },
+        "R10_W200": {
+          "best_ge_truth_rate": 0.65,
+          "cpu_seconds_per_solve": 1.3743653800000004
+        },
+        "R20_W200": {
+          "best_ge_truth_rate": 0.72,
+          "cpu_seconds_per_solve": 2.765251379999999
+        }
+      },
+      "Z13.canonical|homophonic": {
+        "R3_W40": {
+          "best_ge_truth_rate": 0.68,
+          "cpu_seconds_per_solve": 0.10917554000000067
+        },
+        "R3_W100": {
+          "best_ge_truth_rate": 0.75,
+          "cpu_seconds_per_solve": 0.2170873800000007
+        },
+        "R3_W200": {
+          "best_ge_truth_rate": 0.77,
+          "cpu_seconds_per_solve": 0.4100352599999988
+        },
+        "R10_W40": {
+          "best_ge_truth_rate": 0.8,
+          "cpu_seconds_per_solve": 0.28131337999999984
+        },
+        "R10_W100": {
+          "best_ge_truth_rate": 0.82,
+          "cpu_seconds_per_solve": 0.6666586600000015
+        },
+        "R10_W200": {
+          "best_ge_truth_rate": 0.87,
+          "cpu_seconds_per_solve": 1.3116028499999997
+        },
+        "R20_W200": {
+          "best_ge_truth_rate": 0.89,
+          "cpu_seconds_per_solve": 2.61706165
+        }
+      },
+      "Z13.canonical|periodic_p2": {
+        "R3_W40": {
+          "best_ge_truth_rate": 0.5,
+          "cpu_seconds_per_solve": 0.11343041000000056
+        },
+        "R3_W100": {
+          "best_ge_truth_rate": 0.51,
+          "cpu_seconds_per_solve": 0.23264421999999313
+        },
+        "R3_W200": {
+          "best_ge_truth_rate": 0.64,
+          "cpu_seconds_per_solve": 0.4400769599999998
+        },
+        "R10_W40": {
+          "best_ge_truth_rate": 0.69,
+          "cpu_seconds_per_solve": 0.300466219999999
+        },
+        "R10_W100": {
+          "best_ge_truth_rate": 0.71,
+          "cpu_seconds_per_solve": 0.7126092000000014
+        },
+        "R10_W200": {
+          "best_ge_truth_rate": 0.72,
+          "cpu_seconds_per_solve": 1.4017105799999985
+        },
+        "R20_W200": {
+          "best_ge_truth_rate": 0.81,
+          "cpu_seconds_per_solve": 2.79528895
+        }
+      },
+      "Z32.canonical|homophonic": {
+        "R3_W40": {
+          "best_ge_truth_rate": 0.91,
+          "cpu_seconds_per_solve": 0.32578977000000464
+        },
+        "R3_W100": {
+          "best_ge_truth_rate": 0.96,
+          "cpu_seconds_per_solve": 0.722579419999999
+        },
+        "R3_W200": {
+          "best_ge_truth_rate": 0.99,
+          "cpu_seconds_per_solve": 1.4204780000000108
+        },
+        "R10_W40": {
+          "best_ge_truth_rate": 0.96,
+          "cpu_seconds_per_solve": 0.9575945400000007
+        },
+        "R10_W100": {
+          "best_ge_truth_rate": 0.99,
+          "cpu_seconds_per_solve": 2.353962260000001
+        },
+        "R10_W200": {
+          "best_ge_truth_rate": 1.0,
+          "cpu_seconds_per_solve": 4.6907294999999944
+        },
+        "R20_W200": {
+          "best_ge_truth_rate": 1.0,
+          "cpu_seconds_per_solve": 9.356477880000002
+        }
+      },
+      "Z32.canonical|periodic_p3": {
+        "R3_W40": {
+          "best_ge_truth_rate": 0.77,
+          "cpu_seconds_per_solve": 0.32376390000000926
+        },
+        "R3_W100": {
+          "best_ge_truth_rate": 0.84,
+          "cpu_seconds_per_solve": 0.7548108799999954
+        },
+        "R3_W200": {
+          "best_ge_truth_rate": 0.9,
+          "cpu_seconds_per_solve": 1.4861682800000062
+        },
+        "R10_W40": {
+          "best_ge_truth_rate": 0.85,
+          "cpu_seconds_per_solve": 1.0042785400000094
+        },
+        "R10_W100": {
+          "best_ge_truth_rate": 0.88,
+          "cpu_seconds_per_solve": 2.4712954500000035
+        },
+        "R10_W200": {
+          "best_ge_truth_rate": 0.95,
+          "cpu_seconds_per_solve": 4.923053280000001
+        },
+        "R20_W200": {
+          "best_ge_truth_rate": 0.94,
+          "cpu_seconds_per_solve": 9.8333913
+        }
+      }
+    }
+  }
+}

@@ -31,12 +31,14 @@ def one(task):
         N = len(ids)
         truth = lm.score_str(rep["plaintext"])
         row = {}
-        for R, W in task["grid"]:
+        for g in task["grid"]:
+            R, W = g[0], g[1]
+            ts = g[2] if len(g) > 2 else sv["tau_start_per_letter"]
             t0 = time.process_time()
             res = P.solve(ids, task["family"], lm, np.random.default_rng([task["seed"], r, R, W]), R, W,
-                          sv["tau_start_per_letter"], sv["tau_end_per_letter"])
+                          ts, sv["tau_end_per_letter"])
             best = max(x.score for x in res)
-            row[f"R{R}_W{W}"] = (best >= truth - 1e-9, time.process_time() - t0)
+            row[f"R{R}_W{W}" + (f"_tau{ts}" if len(g) > 2 else "")] = (best >= truth - 1e-9, time.process_time() - t0)
         out.append(row)
     return out
 
@@ -48,6 +50,7 @@ def main():
     with Run("phase5_gate_diagnostic", args, cfg) as run:
         ctx = P.control_context(pr)
         grid = [tuple(g) for g in cfg["grid"]]
+        run.result["note"] = cfg.get("note", "")
         res = {}
         for case in cfg["cases"]:
             seq = P.load_variants(pr, case["cipher"])[case["variant"]]
