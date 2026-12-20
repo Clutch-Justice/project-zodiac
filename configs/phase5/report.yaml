@@ -1,0 +1,12 @@
+experiment: phase5_report
+output: phase5/report_build.json
+budget_seconds: 300
+report: reports/phase5_confirmatory.md
+inputs:
+  analysis: results/phase5/analysis.json
+  structural: results/phase5/structural.json
+  admissibility_targets: results/phase5/admissibility_targets.json
+  admissibility_controls: results/phase5/admissibility_controls.json
+  gate: results/phase5/solver_gate.json
+  gate_rerun: results/phase5/solver_gate_amendment1.json
+  pilot: results/phase5/pilot.json

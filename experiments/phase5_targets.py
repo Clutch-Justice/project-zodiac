@@ -21,6 +21,7 @@ from zodiac.runmeta import ROOT, Run, config_hash, git_commit, load_config, now_
 
 
 def main() -> None:
+    P.refuse_on_ci("phase5_targets")
     args = parse_args()
     cfg = load_config(args.config)
     pr = P.load_prereg()

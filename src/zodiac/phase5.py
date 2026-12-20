@@ -36,7 +36,9 @@ FAMILY_SPECS = {  # name -> (injective, period)
 
 # Dated amendments (PREREGISTRATION.md section 13): (file, sha256). Each file holds an `overrides`
 # mapping that is deep-merged over the frozen parameters, in order.
-AMENDMENTS: List[Tuple[str, str]] = []
+AMENDMENTS: List[Tuple[str, str]] = [
+    ("configs/prereg/phase5_amendment1.yaml", "679a921db28da0f854a156cb53062b48ab356fef9c735ed0095baa8c2142e995"),
+]
 
 
 def _merge(base: Dict, over: Dict) -> Dict:
@@ -82,6 +84,14 @@ def load_variants(pr: Dict, cipher: str) -> Dict[str, List[str]]:
 def to_ids(seq: Sequence) -> np.ndarray:
     index: Dict = {}
     return np.array([index.setdefault(s, len(index)) for s in seq], dtype=np.int64)
+
+
+def refuse_on_ci(what: str) -> None:
+    """Target solves must never run on public CI: runner logs and artifacts of a public repository are public."""
+    import os
+
+    if os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS"):
+        raise RuntimeError(f"{what} produces target output and must not run on CI (PREREGISTRATION.md section 12, amendment 1)")
 
 
 # ---------------------------------------------------------------- families and solving

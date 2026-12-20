@@ -1,0 +1,6 @@
+experiment: phase5_admissibility_targets
+side: targets
+output: phase5/admissibility_targets.json
+budget_seconds: 21000
+meaningful_cov_threshold: 0.80
+# LOCAL ONLY: target solver output strings go to private/phase5/ (git-ignored). Never run on public CI.

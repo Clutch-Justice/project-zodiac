@@ -53,25 +53,40 @@ def task(t):
 
 
 def main() -> None:
+    """side = controls (C3 replicates; may run on public CI) | targets (Z13/Z32; local only, strings to private/).
+    The report combines results/phase5/admissibility_controls.json and results/phase5/admissibility_targets.json."""
     args = parse_args()
     cfg = load_config(args.config)
     pr = P.load_prereg()
-    with Run("phase5_admissibility", args, cfg) as run:
+    side = cfg["side"]
+    with Run(f"phase5_admissibility_{side}", args, cfg) as run:
         run.result["amendments_applied"] = pr["amendments_applied"]
         P.verify_model(pr)
         ctx = P.control_context(pr)
-        lm = P.get_lm(str(ROOT / pr["scoring"]["model_file"]))
-        words = P.training_words(ctx["zip"])
         thr = cfg["meaningful_cov_threshold"]
-        tgt_pub, tgt_priv, tasks, keys = {}, {}, [], []
+        if side == "targets":
+            P.refuse_on_ci("phase5_admissibility targets side")
+            lm = P.get_lm(str(ROOT / pr["scoring"]["model_file"]))
+            words = P.training_words(ctx["zip"])
+            tgt_pub, tgt_priv = {}, {}
+            for ci, cipher in enumerate(["Z13", "Z32"]):
+                for vi, (vid, seq) in enumerate(P.load_variants(pr, cipher).items()):
+                    for fi, fam in enumerate(pr["configurations"][cipher]):
+                        rng = np.random.default_rng([args.seed, 99, ci, vi, fi])
+                        m, near = admit(P.to_ids(seq), fam, lm, rng, pr, words, thr, cipher)
+                        tgt_pub[f"{vid}|{fam}"] = m
+                        tgt_priv[f"{vid}|{fam}"] = sorted(near.items(), key=lambda kv: -kv[1])
+            out = ROOT / "private" / "phase5" / "admissibility_targets.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(tgt_priv, indent=1) + "\n")
+            run.result["targets"] = tgt_pub
+            run.result["private_file"] = "private/phase5/admissibility_targets.json (git-ignored; target strings)"
+            return
+        tasks, keys = [], []
+        n = pr["admissibility"]["control_replicates"]
         for ci, cipher in enumerate(["Z13", "Z32"]):
             for vi, (vid, seq) in enumerate(P.load_variants(pr, cipher).items()):
                 for fi, fam in enumerate(pr["configurations"][cipher]):
-                    rng = np.random.default_rng([args.seed, 99, ci, vi, fi])
-                    m, near = admit(P.to_ids(seq), fam, lm, rng, pr, words, thr, cipher)
-                    tgt_pub[f"{vid}|{fam}"] = m
-                    tgt_priv[f"{vid}|{fam}"] = sorted(near.items(), key=lambda kv: -kv[1])
-                    n = pr["admissibility"]["control_replicates"]
                     for part in range(5):
                         tasks.append({"prereg": pr, "ctx": ctx, "seq": seq, "fam": fam, "gen_configs": pr["configurations"][cipher],
                                       "vi": vi + 10 * ci, "fi": fi, "cipher": cipher, "seed": args.seed, "cov_thr": thr,
@@ -81,19 +96,11 @@ def main() -> None:
         ctl = {}
         for k, (o, _) in zip(keys, outs):
             ctl.setdefault(k, []).extend(o)
-        summary = {}
-        for k, lst in ctl.items():
-            d = np.array([x["distinct_near_best"] for x in lst])
-            mm = np.array([x["meaningful_near_best"] for x in lst])
-            summary[k] = {"replicates": len(lst), "distinct_near_best_median": float(np.median(d)),
-                          "distinct_near_best_mean": float(d.mean()), "distinct_near_best_max": int(d.max()),
-                          "share_with_meaningful_near_best": float(np.mean(mm > 0)),
-                          "target_distinct_near_best_percentile": float(np.mean(d <= tgt_pub[k]["distinct_near_best"]))}
-        out = ROOT / "private" / "phase5" / "admissibility_targets.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(tgt_priv, indent=1) + "\n")
-        run.result["targets"] = tgt_pub
-        run.result["controls_C3"] = summary
+        run.result["controls_C3"] = {k: {"replicates": len(lst),
+                                         "distinct_near_best": [x["distinct_near_best"] for x in lst],
+                                         "meaningful_near_best": [x["meaningful_near_best"] for x in lst],
+                                         "max_cov_near_best": [round(x["max_cov_near_best"], 4) for x in lst]}
+                                     for k, lst in ctl.items()}
         cpu = sum(c for _, c in outs)
         b = pr["budget"]["experiments"]["admissibility"]["cpu_hours"]
         run.result["budget"] = {"control_cpu_hours": cpu / 3600, "cpu_hours_budget": b, "within": cpu <= 3600 * b}

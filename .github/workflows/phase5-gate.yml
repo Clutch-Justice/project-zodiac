@@ -25,6 +25,8 @@ jobs:
           python experiments/phase5_controls.py --config configs/phase5/chunk.yaml --seed 2026122112 --cipher Z13 --family C3_english --variant Z13.canonical --replicates 8 --n-jobs 4 --chunk-dir results/phase5/repro_actions
           python experiments/phase5_controls.py --config configs/phase5/chunk.yaml --seed 2026122114 --cipher Z32 --family C1_uniform --variant Z32.canonical --replicates 8 --n-jobs 4 --chunk-dir results/phase5/repro_actions
       - run: python experiments/phase5_controls.py --config configs/phase5/gate_amendment1.yaml --seed 2026122103 --n-jobs 4
+      - name: Pilot (C3 acceptance rates, budget projection), controls only
+        run: python experiments/phase5_controls.py --config configs/phase5/pilot.yaml --seed 2026122101 --n-jobs 4
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -36,6 +38,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B results/phase5-gate
-          git add -f results/phase5/solver_gate_amendment1.json results/phase5/repro_actions results/ci/prepare_inputs.json || true
+          for f in results/phase5/solver_gate_amendment1.json results/phase5/pilot.json results/phase5/repro_actions results/ci/prepare_inputs.json; do [ -e "$f" ] && git add -f "$f"; done
           git commit -m "Actions: phase5 gate results (run ${{ github.run_id }}, commit ${{ github.sha }})"
           git push -f origin results/phase5-gate

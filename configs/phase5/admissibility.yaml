@@ -1,4 +1,0 @@
-experiment: phase5_admissibility
-output: phase5/admissibility.json
-budget_seconds: 21600
-meaningful_cov_threshold: 0.80

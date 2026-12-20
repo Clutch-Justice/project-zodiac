@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "experiment": "phase5_actions_plan",
+    "config_file": "configs/phase5/actions_plan.yaml",
+    "config_hash": "6d444fe343521403e930921dd845df9d1b892cd03165e74eabaab21b23457212",
+    "seed": 0,
+    "git": {
+      "commit": "376aa42705264821e22af093d2e08010e1f6b075",
+      "dirty": false
+    },
+    "start_utc": "2026-12-20T16:53:40+00:00",
+    "budget_seconds": 60.0,
+    "end_utc": "2026-12-20T16:53:40+00:00",
+    "wall_clock_seconds": 0.03,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_actions_plan",
+    "output": "phase5/actions_plan.json",
+    "budget_seconds": 60,
+    "benchmark_result": "results/phase5/benchmark_actions.json",
+    "concurrency": 20,
+    "matrix_limit": 256,
+    "max_job_hours": 4.0,
+    "setup_hours_per_job": 0.1,
+    "safety_factor": 1.25,
+    "family_cost_factor": {
+      "Z13|C4_zodiac_windows": 1.6
+    },
+    "option2_if_under_hours": 48,
+    "matrix_dir": "configs/phase5"
+  },
+  "result": {
+    "benchmark": {
+      "file": "results/phase5/benchmark_actions.json",
+      "commit": "2ffe37b6782da52cc60e86e8f80a555c1524bacf",
+      "machine": {
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "processor": "x86_64",
+        "cpu_count": 4
+      }
+    },
+    "options": {
+      "option1": {
+        "jobs": 32,
+        "fits_matrix_limit": true,
+        "estimated_wall_hours": 1.71,
+        "estimated_runner_cpu_hours": 94.9,
+        "longest_job_hours": 1.6
+      },
+      "option2": {
+        "jobs": 32,
+        "fits_matrix_limit": true,
+        "estimated_wall_hours": 4.9,
+        "estimated_runner_cpu_hours": 289.8,
+        "longest_job_hours": 3.0
+      }
+    },
+    "chosen": "option2",
+    "rule": "option2 if estimated wall-clock < 48 h, else option1"
+  }
+}

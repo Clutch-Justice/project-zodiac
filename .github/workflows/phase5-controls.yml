@@ -43,8 +43,27 @@ jobs:
           name: chunk-${{ matrix.cipher }}-${{ matrix.family }}-${{ matrix.variant }}-p${{ matrix.part }}of${{ matrix.parts }}
           path: results/phase5/chunks/
           retention-days: 90
+  admissibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - name: Admissibility, control side only (targets run locally)
+        run: python experiments/phase5_admissibility.py --config configs/phase5/admissibility_controls.yaml --seed 2026122140
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admissibility-controls
+          path: results/phase5/admissibility_controls.json
+          retention-days: 90
   merge:
-    needs: chunk
+    needs: [chunk, admissibility]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     env:
@@ -60,6 +79,12 @@ jobs:
           pattern: chunk-*
           merge-multiple: true
           path: results/phase5/chunks
+      - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: admissibility-controls
+          path: results/phase5
       - name: Merge and check completeness
         run: |
           fail=0
@@ -73,6 +98,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B results/phase5-controls
           git add -f results/phase5/controls_*.json
+          [ -e results/phase5/admissibility_controls.json ] && git add -f results/phase5/admissibility_controls.json || true
           git commit -m "Actions: phase5 merged controls (run ${{ github.run_id }}, commit ${{ github.sha }}, fail=${{ env.fail }})"
           git push -f origin results/phase5-controls
       - run: test "${{ env.fail }}" = "0"

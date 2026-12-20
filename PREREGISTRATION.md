@@ -168,4 +168,23 @@ Results from before an amendment stay in the ledger and in `results/`.
 
 ### Amendment log
 
-(none)
+#### Amendment 1 (2026-12-20): solver settings, scoring-model rounding, gate re-run, compute on GitHub Actions
+
+- **File:** `configs/prereg/phase5_amendment1.yaml`, sha256 `679a921db28da0f854a156cb53062b48ab356fef9c735ed0095baa8c2142e995`. It is deep-merged over the frozen file by `src/zodiac/phase5.py`, which checks both hashes before every Phase 5 run.
+- **Target output seen before this amendment:** none. No Z13 or Z32 target was solved or scored, and no Phase 5 ledger row exists.
+- **Why:**
+  1. The preregistered solver gate failed (section 11 step 1): best >= truth in 0.57 of 200 controls against 0.90 (`results/phase5/solver_gate.json`).
+  2. The prescribed remedy, raising sweeps, did not reach 0.90 in controls-only diagnostics (`results/phase5/amendment1_gate_diagnostic.json`, `..._diagnostic2.json`). Many restarts did (`..._diagnostic3.json`: 100 restarts x 100 sweeps, 0.93-0.98 on the configurations tested).
+  3. At those settings the preregistered replicate counts need far more CPU than budgeted. The principal investigator decided that the control solves run on GitHub Actions rather than on their Mac, with option 2 (100 restarts everywhere) if its estimated wall-clock time on Actions is under 48 hours. The estimate is about 4.9 hours (`results/phase5/benchmark_actions.json`, `results/phase5/actions_plan.json`), so option 2 applies.
+  4. The language model rebuilt on a Linux runner differs from the macOS build in the last bit of some float64 values (`results/ci/prepare_inputs_actions_run50652844846.json` against `results/ci/prepare_inputs_mac_reference.json`). Rounded to float32 the two builds are identical.
+- **What changes:**
+  1. **Solver:** 100 restarts x 100 sweeps for both ciphers; starting temperature 0.5 per letter (was 0.05); restarts run in lockstep by `solver.gibbs_anneal_batched`. This is the same sampler and conditional distribution, with a different random stream from the sequential implementation.
+  2. **Scoring model:** the Phase 2 model with every value rounded to float32 precision (sha256 `64395308...`), which is byte-identical on both platforms. It changes each log10 probability by at most about 1e-7 relative.
+  3. **Admissibility:** 100 restarts x 100 sweeps.
+  4. **Gate re-run before anything else:** every preregistered configuration (7), 200 C3 controls each, fresh seed 2026122103, threshold 0.90 per configuration. If any configuration is below 0.90, nothing further runs until a new amendment.
+  5. **Where things run:**
+     - Gate, pilot, control solves and control-side admissibility run on GitHub Actions standard runners: a matrix of chunk jobs, the same commit, pinned environment, hash-checked inputs, per-replicate seeds that do not depend on the split, and a merge that refuses incomplete or mixed input.
+     - Target solves and target-side admissibility run locally only, because a public runner's logs and artifacts are public. The scripts refuse to run on CI.
+  6. **Budgets** are restated in the amendment file (CPU-hours on runner CPUs; n_jobs = 4).
+- **What does not change:** families, variants, corpora, statistic, decision rule, control design, replicate counts, falsification criteria, and output-handling rules.
+- **Cross-platform check:** the gate workflow re-solves the first 8 replicates of two control families, and the same chunks are solved locally. Any difference is reported. Bit-identical results across macOS and Linux are not guaranteed, because maths libraries differ; within Actions every run is reproducible from the commit.

@@ -1,0 +1,76 @@
+# AMENDMENT 1 to the Phase 5 preregistration (PREREGISTRATION.md section 13), dated 2026-12-20.
+# Written after the preregistered solver gate failed and BEFORE any Z13 or Z32 target run: no target output
+# exists or has been seen. Deep-merged over configs/prereg/phase5.yaml by src/zodiac/phase5.py, which checks
+# this file's sha256 (recorded in PREREGISTRATION.md and in phase5.AMENDMENTS).
+amendment: 1
+date: 2026-12-20
+target_output_seen: false
+evidence:
+  failed_gate: results/phase5/solver_gate.json                      # 0.57 best >= truth vs 0.90 threshold
+  diagnostics: [results/phase5/amendment1_gate_diagnostic.json,     # more sweeps: at most 0.72 (Z13 mono)
+                results/phase5/amendment1_gate_diagnostic2.json,    # higher tau_start: at most 0.71 at 40 sweeps
+                results/phase5/amendment1_gate_diagnostic3.json]    # 100 restarts x 100 sweeps: 0.93-0.98
+  runner_model_mismatch: results/ci/prepare_inputs_actions_run50652844846.json   # float64 rebuild differs in last bit
+  benchmark: results/phase5/benchmark_actions.json
+  plan: results/phase5/actions_plan.json                            # option2 about 4.9 h wall on Actions
+decision: >-
+  Principal investigator, 2026-12-20: run the control solves on GitHub Actions, not on the PI's Mac; use
+  option2 (100 restarts everywhere) if its estimated wall-clock time on Actions is under 48 hours (it is:
+  about 4.9 hours), otherwise option1; re-run the gate with a fresh seed and stop if any configuration is
+  under 0.90; do not start target runs until the PI confirms the estimate.
+
+overrides:
+  # 1. Solver: same annealed Gibbs sampler, restarts advanced in lockstep (solver.gibbs_anneal_batched; equal
+  #    in distribution to the sequential sampler), more restarts and sweeps, higher starting temperature.
+  solver:
+    restarts: 100
+    sweeps: 100
+    tau_start_per_letter: 0.5
+    tau_end_per_letter: 0.0025
+    implementation: batched
+  # 2. Scoring model: the Phase 2 model with every table value rounded to float32 precision (stored as float64).
+  #    Float64 builds differ in the last bit between macOS arm64 and Linux x86-64; the rounded model is
+  #    byte-identical on both (same float32 table hash 35c1306a...). Values change by at most about 1e-7 relative.
+  scoring:
+    model_file: corpora/models/brown_order5_f32.npz
+    model_sha256: 64395308eff606c2917a9c6d73eb206761e768efb0c0f4734e2b35400ade5ff3
+    model_note: "built by experiments/ci_prepare_inputs.py from the Phase 2 model (sha 318b5ab7...) via NgramLM.rounded_float32()"
+  # 3. Admissibility uses the amended solver's settings, with 100 restarts.
+  admissibility:
+    restarts: 100
+    sweeps: 100
+  # 4. Gate re-run before any control or target run.
+  gate_amendment1:
+    configurations: all preregistered configurations of both ciphers (7)
+    controls: "200 C3 replicates per configuration, enciphered by that configuration, matched to the cipher's canonical variant"
+    threshold: 0.90
+    stop_rule: "if any configuration is below 0.90, no controls or targets are run; a further amendment is needed"
+    seed: 2026122103
+    config: configs/phase5/gate_amendment1.yaml
+  # 5. Where things run.
+  compute:
+    controls_and_gate: >-
+      GitHub Actions standard Linux runners (public repository; 4 CPUs, 16 GB), workflows in .github/workflows/.
+      One matrix job per slice of (cipher, control family, variant), from configs/phase5/actions_matrix.json
+      (= actions_matrix_option2.json); each job: same commit, Python 3.13.18, pinned requirements.txt, inputs
+      rebuilt and hash-checked by experiments/ci_prepare_inputs.py, 4 worker processes. Each replicate's random
+      stream is seeded by (family seed, variant index, replicate index), so results do not depend on the split.
+      A merge job refuses incomplete, duplicated, dirty or mixed-commit chunks.
+    targets_and_target_admissibility: >-
+      run locally on the PI's machine from the same commit, because their outputs must stay in private/
+      (a public runner's logs and artifacts are public). Control-side admissibility runs on Actions.
+    cross_platform_check: >-
+      the gate workflow re-solves the first 8 replicates of Z13/C3_english and Z32/C1_uniform; the same chunks are
+      run locally and compared value by value. Any difference is reported; it does not change the decision rule.
+  budget:
+    n_jobs: 4
+    measure: "worker CPU time summed across processes and jobs (runner CPUs); wall time also recorded"
+    experiments:
+      solver_gate: {cpu_hours: 2}
+      pilot_timing: {cpu_hours: 2}
+      controls_Z13_per_family: {cpu_hours: 60, note: "actions plan: about 25 CPU-hours (C1-C3), 40 (C4)"}
+      controls_Z32_per_family: {cpu_hours: 80, note: "actions plan: about 43 CPU-hours"}
+      targets: {cpu_hours: 1}
+      admissibility: {cpu_hours: 12}
+  seeds:
+    solver_gate_amendment1: 2026122103

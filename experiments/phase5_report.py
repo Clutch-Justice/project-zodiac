@@ -135,18 +135,24 @@ def main() -> None:
           f"`experiments/phase5_structural.py` before running): Z408 {S['homophone_counts_used']['Z408']}, "
           f"Z340 {S['homophone_counts_used']['Z340']}.\n")
 
-        D = R["admissibility"]["result"]
+        import numpy as np
+
+        DT = R["admissibility_targets"]["result"]["targets"]
+        DC = R["admissibility_controls"]["result"]["controls_C3"]
         w("## 5. How many plaintexts each family admits (section 8; descriptive)\n")
-        w("Distinct solver outputs (50 restarts) within a likelihood factor of 100 of the best, and how many of those look "
+        w("Distinct solver outputs (all restarts) within a likelihood factor of 100 of the best, and how many of those look "
           "meaningful (word coverage >= 0.80). Controls: real English enciphered (C3), 100 replicates per row.\n")
         w("| Variant / configuration | Target: distinct near best | Target: meaningful-looking among them | Target: best word coverage | "
-          "C3: median distinct near best | C3: share with a meaningful-looking output | Target percentile among C3 |")
+          "C3: median distinct near best | C3: share with a meaningful-looking output | Share of C3 with at most the target's count |")
         w("|---|---|---|---|---|---|---|")
-        for k, t in D["targets"].items():
-            c = D["controls_C3"][k]
+        for k, t in DT.items():
+            c = DC[k]
+            d = np.array(c["distinct_near_best"])
             w(f"| {k} | {t['distinct_near_best']} | {t['meaningful_near_best']} | {f(t['max_cov_near_best'], 2)} | "
-              f"{f(c['distinct_near_best_median'], 1)} | {f(c['share_with_meaningful_near_best'])} | {f(c['target_distinct_near_best_percentile'])} |")
+              f"{f(float(np.median(d)), 1)} | {f(float(np.mean(np.array(c['meaningful_near_best']) > 0)))} | "
+              f"{f(float(np.mean(d <= t['distinct_near_best'])))} |")
         w("")
+        D = R["admissibility_controls"]["result"]
 
         G = R["gate"]["result"]["gate"]
         P_ = R["pilot"]["result"]
@@ -154,9 +160,10 @@ def main() -> None:
         w(f"- Solver gate (preregistered settings): best >= truth in {f(G['best_ge_truth_rate'])} of {G['replicates']} "
           f"(threshold {G['threshold']}): **{'passed' if G['passed'] else 'FAILED'}**.")
         if "gate_rerun" in R:
-            G2 = R["gate_rerun"]["result"]["gate"]
-            w(f"- Solver gate after amendment 1: best >= truth in {f(G2['best_ge_truth_rate'])} of {G2['replicates']}: "
-              f"**{'passed' if G2['passed'] else 'FAILED'}**.")
+            G2 = R["gate_rerun"]["result"]
+            w(f"- Solver gate after amendment 1 (threshold {G2['threshold']}): **{'passed' if G2['passed'] else 'FAILED'}**.")
+            for k, v in G2["gate_by_config"].items():
+                w(f"  - {k}: best >= truth in {f(v['best_ge_truth_rate'])} of {v['replicates']}.")
         w(f"- Pilot stop flag: {P_['stop']}. Lowest C3 acceptance per draw: "
           f"{f(min(v['rate'] for v in P_['c3_acceptance'].values()), 6)} "
           f"({min(P_['c3_acceptance'], key=lambda k: P_['c3_acceptance'][k]['rate'])}).")
