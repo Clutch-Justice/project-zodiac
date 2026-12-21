@@ -198,3 +198,18 @@ Results from before an amendment stay in the ledger and in `results/`.
   1. The Z32 per-family control budget rises from 80 to 110 CPU-hours (the pilot's highest projection plus 25%).
   2. The Actions matrix is sized from the pilot's measured cost per replicate: 68 jobs, at most about 2.5 hours each, about 8.2 hours of wall-clock time in all (`results/phase5/actions_plan_amendment2.json`). Option 2 still applies, being under 48 hours.
 - **What does not change:** everything else in the preregistration and amendment 1, including solver settings, decoys, replicate counts and the decision rule.
+
+#### Amendment 3 (2026-12-21): matched uniform control (Phase 8 finding R-04)
+
+- **File:** `configs/prereg/phase5_amendment3.yaml`, sha256 `7add18522458f4f7a3815ff99714b58e212d2fb644461f5926ce0b0395625b81`, loaded only by the C1m control solves and the amended analyses (not merged into earlier runs).
+- **Target output seen before this amendment:** yes. Written after the Phase 5 target results, because the adversarial review found the C1 control unmatched in distinct-symbol count and repeats. Disclosed in the file.
+- **What changes:** C1 is replaced by C1m_surjective (same length and exactly the same number of distinct symbols) in the amended analyses. The original C1 analysis is kept and reported (`reports/phase8_fixes.md`).
+- **What does not change:** solver, other control families, statistic, decision rule.
+
+#### Amendment 4 (2026-12-21): the "Radians" postscript as a test of Z32 (hypotheses H-011, H-012)
+
+- **File:** `configs/prereg/amendment4_radians.yaml`, sha256 `2759ea389825c6b3510c90c2dfff2c00a9f18513372d1a0254af6dbed7a25e56`, checked by `src/zodiac/phase5.py` (AMENDMENT4).
+- **Target output seen before this amendment:** Phase 5 target outputs exist in `private/` unread; no Z32 solve under any new configuration has run. The crib words come from the July 26, 1970 postscript.
+- **What it adds:** for Z32 only, homophonic family, three configurations (crib RADIANS, crib INCHES, letters plus digits), all four variants, the four amendment-3 control families at N = 30,000 replicates each (so the rule is attainable at B up to 26), a power gate on synthetic positives before any target solve, and the PC-009 prior-claim addition. Geometric or map readings are excluded by the safety rules.
+- **What does not change:** statistic, decision rule (corrected p < 0.001 against every family, on every variant, no exceptions), output-handling rules.
+

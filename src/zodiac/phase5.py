@@ -30,6 +30,17 @@ C1M = "C1m_surjective"
 AMENDMENT3 = ("configs/prereg/phase5_amendment3.yaml", "7add18522458f4f7a3815ff99714b58e212d2fb644461f5926ce0b0395625b81")
 
 
+# Amendment 4 (2026-12-21): radians/crib and letters+digits tests for Z32. Loaded only by its own steps.
+AMENDMENT4 = ("configs/prereg/amendment4_radians.yaml", "2759ea389825c6b3510c90c2dfff2c00a9f18513372d1a0254af6dbed7a25e56")
+
+
+def load_amendment4() -> Dict:
+    got = sha256_file(ROOT / AMENDMENT4[0])
+    if got != AMENDMENT4[1]:
+        raise RuntimeError(f"amendment 4 changed: sha256 {got} != {AMENDMENT4[1]}")
+    return yaml.safe_load((ROOT / AMENDMENT4[0]).read_text())
+
+
 def load_amendment3() -> Dict:
     got = sha256_file(ROOT / AMENDMENT3[0])
     if got != AMENDMENT3[1]:

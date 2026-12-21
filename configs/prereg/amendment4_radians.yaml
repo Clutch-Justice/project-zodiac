@@ -1,0 +1,123 @@
+# AMENDMENT 4 (FROZEN 2026-12-21): the "Radians" postscript as a test of Z32's cryptographic structure.
+# Drafted 2026-12-21 at the principal investigator's request ("I want to make sure we do the radians hint with the
+# puzzle"; "Draft it after Phase 8"; "Draft it now"). Approved and frozen 2026-12-21 (PI: "Freeze at 30,000").
+# Committed BEFORE any step below ran; src/zodiac/phase5.py checks this file's sha256 (AMENDMENT4).
+amendment: 4
+status: FROZEN
+date_drafted: 2026-12-21
+date_frozen: 2026-12-21
+target_output_seen_for_this_test: false   # no Z32 solve under any configuration below has run
+
+# ---------------------------------------------------------------- disclosure
+disclosure:
+  written_after: >-
+    Phases 5-8, including the Phase 5 target solves of Z32. Those target output strings sit unread in private/phase5/
+    and private/phase6/; nothing in this amendment was derived from them. Phase 7 claims were read for their
+    classifications only; the four location-bearing Z32 claims are in private/phase7/ and were not used here.
+  origin_of_hypothesis: >-
+    DOCUMENTED FACT: the postscript of the letter dated July 26, 1970 reads, in substance, that the "Mt. Diablo code
+    concerns Radians & # inches along the radians" (wording to be checked against a first-generation copy; see
+    sources below). The crib words below come from that postscript, not from any solver output or prior claim.
+  status_label: >-
+    The postscript was public before this project began and is discussed in prior solution claims, so this is a
+    preregistered test of a publicly known idea, not of a new observation. It is labelled HYPOTHESIS until tested.
+
+# ---------------------------------------------------------------- scope and safety
+scope:
+  tested: "Cryptographic consequences only: (a) Z32's plaintext contains a word from the postscript; (b) Z32's plaintext uses letters plus digits."
+  not_tested: >-
+    Any geometric reading (angles, radii, distances or positions on the 1970 map, or on any map). CLAUDE.md forbids
+    producing coordinates, bearings, distances or locations; no step here measures, converts or interprets an angle
+    or a length, and no map image is loaded by any script.
+safety:
+  - "Every Z32 output string, crib position and digit sequence from a target solve is written only to private/amendment4/ (git-ignored). results/ holds scores, p-values and sha256 hashes only."
+  - "Reports never print digits taken from a target output."
+  - "If any configuration meets the decision rule, the run stops, nothing about the output is published, and the PI is told so that a confidential referral can be considered (CLAUDE.md, Safety)."
+  - "Synthetic test plaintexts come from the frozen Brown corpus only; no place names or map-derived text are written into any template."
+
+# ---------------------------------------------------------------- sources
+sources:
+  postscript_image:
+    current: >-
+      Secondary web copy (https://www.praetorian.com/wp-content/uploads/2025/03/zodiac-along-the-radians.jpg.webp),
+      uncaptioned and uncredited (source_gaps.md, G-002 update of 2026-12-21). To be downloaded, hashed and recorded
+      in sources/SOURCES.md before step 1.
+    needed: "A first-generation copy (FBI Vault scan or 1970 newspaper printing). If one is obtained, the readings below are checked against it and any change is logged before step 1."
+  postscript_readings:   # the mark after "Radians" is ambiguous in the copies seen; recorded as three readings
+    P1: "Radians & # inches"
+    P2: "Radians 4 # inches"
+    P3: "Radians + # inches"
+    effect: >-
+      The word cribs RADIANS and INCHES are the same under all three readings, so the crib tests below are invariant
+      to the mark. No digit is used as a crib under any reading: a digit crib would steer the solver toward a
+      numeric, location-type output, which the safety rules exclude. The readings are recorded so that any claim
+      audit that depends on the mark (part B) uses all three.
+
+# ---------------------------------------------------------------- part A: hypotheses and configurations
+hypotheses:
+  H-011: "Z32 is a homophonic substitution whose plaintext contains the word RADIANS or the word INCHES, with a plaintext distinguishable from chance."
+  H-012: "Z32 is a homophonic substitution of a plaintext over letters plus the ten digits (36 symbols), with a plaintext distinguishable from chance."
+  falsifies: >-
+    Neither hypothesis can be falsified by a null result at 32 symbols unless step 2 shows adequate power. If power
+    is adequate and the rule is not met, the hypothesis is recorded as NOT SUPPORTED at that power; if power is
+    inadequate, as UNTESTABLE AT THIS LENGTH (which is itself the finding).
+families: [homophonic]     # Phase 3: 26-letter monoalphabetic is impossible for every Z32 variant; periodic p2/p3 add trials with little support
+configurations:            # one ledger row per configuration x transcription variant
+  A1_crib_RADIANS:  {plaintext_alphabet: letters26, crib: RADIANS, crib_position: "any (solver maximises over positions)"}
+  A2_crib_INCHES:   {plaintext_alphabet: letters26, crib: INCHES,  crib_position: "any"}
+  A3_letters_digits: {plaintext_alphabet: letters26+digits10, crib: none}
+transcription_variants: "All four frozen Z32 variants (Phase 1). The rule must hold on every one."
+scoring:
+  A1_A2: "Phase 5 frozen order-5 letter model (sha256 64395308...), unchanged; the crib letters are fixed, the rest solved as in Phase 5."
+  A3: >-
+    New order-5 model over 36 symbols, trained on the frozen Brown corpus with digits kept (letters lower-cased,
+    everything else removed), same smoothing as the Phase 5 model. Built and hashed in step 1, before any solve.
+solver: "Phase 5 homophonic solver under amendments 1 and 2 (restarts, sweeps), plus a crib constraint for A1/A2 and the 36-symbol alphabet for A3. Unit tests: the constraint is honoured; on enciphered corpus text with a known crib the solver recovers it at the Phase 5 gate rate (>= 90%)."
+
+# ---------------------------------------------------------------- controls, statistic, decision
+controls:
+  families: [C1m_surjective, C2_profile, C3_english, C4_zodiac_windows]   # as amendment 3; C3 drawn with digits kept for A3
+  same_treatment: "Each control gets exactly the configuration, crib constraint, alphabet, solver settings and budget the target gets (CLAUDE.md section 4)."
+statistic: "Phase 5 primary statistic (best language-model score per configuration, standardised against each control family), unchanged."
+decision_rule: >-
+  Unchanged from Phase 5: statistically promising only if corrected p < 0.001 against every control family, on
+  every Z32 variant, with no discretionary exceptions. B is read from the trial ledger at analysis time (CLAUDE.md).
+attainability:   # lesson of Phase 8 finding R-01
+  rule: "Replicates per control family per variant N must satisfy B_expected / (N + 1) < 0.001, so that a target beating every control can reach the threshold."
+  B_expected: "B for Z32 today (14, results/phase8/fixes/analysis_amendment3.json) plus the 12 new rows (3 configurations x 4 variants) = 26 at most."
+  N: 30000          # 26 / 30001 = 0.00087; a target must outscore every one of the 30,000 controls in every family
+  PI_choice: "N = 30,000 chosen by the PI on 2026-12-21 over the 260,000 alternative (about 4-5 days on Actions)."
+  note: "If the measured cost of N in step 3 exceeds the budget, the configuration is dropped before any target run and the reason is logged; N is never reduced below the attainability rule."
+
+# ---------------------------------------------------------------- order of work, gates and budget
+steps:
+  0: "PI approves; file frozen and committed. Postscript image downloaded, hashed, recorded. Part B claim entry logged."
+  1: "Build: 36-symbol model, crib constraint, unit tests, solver gate on enciphered corpus text (>= 90% per configuration, as Phase 5)."
+  2: >-
+    POWER GATE (controls and synthetic positives only; no target). Synthetic positives: 1,000 Brown windows of Z32's
+    length per configuration (A1: windows containing 'radians' if the corpus has at least 50, else the crib inserted
+    at a random position of a Brown window; A2: windows containing 'inches'; A3: windows with digits kept, at least
+    one digit), each enciphered with a random homophonic key matched to the variant's symbol count. Pilot null: 5,000
+    C1m replicates. Power proxy = share of synthetic positives whose statistic exceeds the pilot null's maximum (a
+    necessary condition for p < 1/5,001, so an upper bound on power at the real threshold). If the proxy is below
+    0.50 for a configuration, that configuration is declared UNTESTABLE AT THIS LENGTH and is not run against Z32.
+  3: "Pilot cost measurement on Actions; matrix sized to N from the attainability rule; amendment of budget only if needed (dated)."
+  4: "Control solves on Actions for configurations that passed step 2."
+  5: "Target solves, local only (refuse_on_ci), output strings to private/amendment4/."
+  6: "Analysis and generated report; registers, STATE, commit; STOP and report to the PI."
+budget:
+  basis: "Phase 5 measured about 1.6 CPU-seconds per Z32 configuration solve (results/phase5/controls_Z32_C1m_surjective.json); the crib and 36-symbol solvers are expected to cost more. Step 1 measures them."
+  power_gate: "at most 40 CPU-hours on Actions"
+  full_run: "set in step 3 from measured cost; above 2 days of Actions wall-clock the PI decides before it starts"
+seeds: {power_gate: 2026122201, controls_base: 2026122210, targets: 2026122230}
+
+# ---------------------------------------------------------------- part B: prior claim added to the Phase 7 audit
+part_B_phase7_addition:
+  claim: "PC-009: Praetorian blog post 'A Possible Solution to the Zodiac Killer Z32 Cipher' (Nathan Sportsman, dated April 1, 2026)."
+  why_late: "The site refused automated fetching during the Phase 7 search (HTTP 403); the PI supplied the URL on 2026-12-21 and it was read in the in-app browser."
+  how: >-
+    Logged change to configs/phase7/claims.yaml with date and reason; the frozen Phase 7 audit (checks K1 onward) is
+    run on it unchanged. Plaintext and any location content go only to private/phase7/; public files show WITHHELD.
+    Any map or geometric step in the claim is recorded as 'not executed (safety rule)' and is not reproduced; the
+    claim is classified on its cryptographic step alone, and the report says so.
+  order: "Run after this amendment is frozen and before step 5, so that the claim cannot influence the target analysis; its plaintext is not used as a crib or a configuration."
