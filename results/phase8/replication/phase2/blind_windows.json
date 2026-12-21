@@ -1,0 +1,1423 @@
+{
+  "meta": {
+    "experiment": "phase2_blind_windows",
+    "config_file": "configs/phase8/actions/phase2_blind_windows.yaml",
+    "config_hash": "2948ef31aabfe23fdc34341629c5158ad50e7a740d93c8fe4f39b5aef86793c3",
+    "seed": 21261217,
+    "git": {
+      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T03:06:02+00:00",
+    "budget_seconds": 7200.0,
+    "end_utc": "2026-12-21T03:33:14+00:00",
+    "wall_clock_seconds": 1632.041,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase2_blind_windows",
+    "output": "phase8/replication/phase2/blind_windows.json",
+    "budget_seconds": 7200,
+    "corpus_result": "results/phase2/corpus_lm.json",
+    "calibration_result": "results/phase8/replication/phase2/solver_calibration.json",
+    "reproduce_result": "results/phase2/reproduce.json",
+    "keyviz_dir": "sources/published/doranchak-zodiac-cipher-key-visualizer",
+    "z408": {
+      "ct": "z408.txt",
+      "pt": "z408-pt.txt",
+      "solved_length": 390
+    },
+    "z340": {
+      "ct": "z340.txt",
+      "pt": "z340-pt.txt"
+    },
+    "conditions": [
+      "Z408_as_written",
+      "Z340_reading_order",
+      "Z340_as_written"
+    ],
+    "window_lengths": [
+      13,
+      32
+    ],
+    "full_length": true,
+    "n_jobs": 4,
+    "z408_flag_positions": [
+      42,
+      106,
+      265,
+      353
+    ],
+    "confident_rule": "best per-character score >= median per-character score of held-out English windows of the same length (corpus_lm result) AND at least half the restarts ended at the same best plaintext",
+    "wrong_rule": "character accuracy < 0.5"
+  },
+  "result": {
+    "label": "OBSERVATION (blind solver output scored against hidden published plaintext)",
+    "solver_settings": {
+      "short": {
+        "restarts": 20,
+        "sweeps": 100,
+        "tau_start": 0.05,
+        "tau_end": 0.0025
+      },
+      "long": {
+        "restarts": 12,
+        "sweeps": 300,
+        "tau_start": 0.02,
+        "tau_end": 0.0025
+      },
+      "calibration_git_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0"
+    },
+    "confident_threshold_per_char": {
+      "13": -0.8202218426244396,
+      "32": -0.7837880387085719
+    },
+    "conditions": {
+      "Z408_as_written": {
+        "13": {
+          "all_windows": {
+            "n": 378,
+            "mean_char_accuracy": 0.06491656491656492,
+            "median_char_accuracy": 0.07692307692307693,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0,
+              "50": 0.07692307692307693,
+              "75": 0.07692307692307693,
+              "90": 0.15384615384615385
+            },
+            "share_acc_ge_0.5": 0.0026455026455026454,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.01006035026306037
+            ],
+            "best_ge_truth": 376,
+            "best_ge_truth_rate": 0.9947089947089947,
+            "truth_rank1": 2,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.01006035026306037
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 12.365079365079366,
+            "mean_distinct_restart_outputs": 19.994708994708994
+          },
+          "non_overlapping_windows": {
+            "n": 30,
+            "mean_char_accuracy": 0.06153846153846154,
+            "median_char_accuracy": 0.038461538461538464,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0,
+              "50": 0.038461538461538464,
+              "75": 0.07692307692307693,
+              "90": 0.16153846153846166
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "best_ge_truth": 30,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 12.366666666666667,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "unflagged_windows": {
+            "n": 326,
+            "mean_char_accuracy": 0.06701274185936763,
+            "median_char_accuracy": 0.07692307692307693,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0,
+              "50": 0.07692307692307693,
+              "75": 0.07692307692307693,
+              "90": 0.15384615384615385
+            },
+            "share_acc_ge_0.5": 0.003067484662576687,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.011646379549826056
+            ],
+            "best_ge_truth": 324,
+            "best_ge_truth_rate": 0.9938650306748467,
+            "truth_rank1": 2,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.011646379549826056
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 12.358895705521473,
+            "mean_distinct_restart_outputs": 19.996932515337424
+          },
+          "samples_non_overlapping": [
+            {
+              "start_1based": 1,
+              "truth": "ILIKEKILLINGP",
+              "best": "NTHELENGTHEIR",
+              "acc": 0.0,
+              "best_per_char": -0.598040135632038,
+              "truth_per_char": -0.9411304298423394,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 14,
+              "truth": "EOPLEBECAUSEI",
+              "best": "ICATIONALCHAN",
+              "acc": 0.0,
+              "best_per_char": -0.5687696552242263,
+              "truth_per_char": -0.5922096492857961,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 27,
+              "truth": "TISSOMUCHFUNI",
+              "best": "MENTOFTHEOTHE",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5253506920079314,
+              "truth_per_char": -0.9110039200254325,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 40,
+              "truth": "TISMOREFUNTHA",
+              "best": "ANDPURPOSEDTH",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5603661592817188,
+              "truth_per_char": -0.9809772586110613,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 53,
+              "truth": "NKILLINGWILDG",
+              "best": "OFTHESTREATER",
+              "acc": 0.0,
+              "best_per_char": -0.6024352230802867,
+              "truth_per_char": -0.9492334177112892,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 66,
+              "truth": "AMEINTHEFORRE",
+              "best": "ONOFTHEDIFFIC",
+              "acc": 0.0,
+              "best_per_char": -0.5897174202010683,
+              "truth_per_char": -0.7414928711466771,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 79,
+              "truth": "STBECAUSEMANI",
+              "best": "MPORTANTPOSSI",
+              "acc": 0.15384615384615385,
+              "best_per_char": -0.5989177122195901,
+              "truth_per_char": -0.7454060763908731,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 92,
+              "truth": "STHEMOATDANGE",
+              "best": "OTHERETHATHER",
+              "acc": 0.23076923076923078,
+              "best_per_char": -0.549632791919551,
+              "truth_per_char": -1.0749413317375627,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 105,
+              "truth": "ROUEANAMALOFA",
+              "best": "ATIONSTHATTHE",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.4886101433069359,
+              "truth_per_char": -1.5193107821806835,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 118,
+              "truth": "LLTOKILLSOMET",
+              "best": "ONDITIONOFCOU",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5856444286607422,
+              "truth_per_char": -0.9258472064285999,
+              "convergence": 0.05
+            }
+          ],
+          "most_confident_wrong": [
+            {
+              "start_1based": 193,
+              "truth": "OURROCKSOFFWI",
+              "best": "TIONOFTHEPRES",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.46606843930023073,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 91,
+              "truth": "ISTHEMOATDANG",
+              "best": "OVERNMENTTHAT",
+              "acc": 0.15384615384615385,
+              "best_per_char": -0.4664084355969243,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 290,
+              "truth": "ECOMEMYSLAVES",
+              "best": "ATIONOFTHEWAS",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.4805817299551241,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 348,
+              "truth": "OWNORSTOPMYCO",
+              "best": "FTHEMOSTOFTHE",
+              "acc": 0.0,
+              "best_per_char": -0.48775477403553774,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 42,
+              "truth": "SMOREFUNTHANK",
+              "best": "INDICATIONSOF",
+              "acc": 0.0,
+              "best_per_char": -0.4881093660770187,
+              "convergence": 0.05
+            }
+          ]
+        },
+        "32": {
+          "all_windows": {
+            "n": 359,
+            "mean_char_accuracy": 0.06815807799442897,
+            "median_char_accuracy": 0.0625,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.03125,
+              "50": 0.0625,
+              "75": 0.09375,
+              "90": 0.125
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.010587155153602403
+            ],
+            "best_ge_truth": 359,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.010587155153602403
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 27.643454038997213,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "non_overlapping_windows": {
+            "n": 12,
+            "mean_char_accuracy": 0.078125,
+            "median_char_accuracy": 0.0625,
+            "accuracy_quantiles": {
+              "10": 0.0031250000000000028,
+              "25": 0.03125,
+              "50": 0.0625,
+              "75": 0.125,
+              "90": 0.153125
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.24249400665524085
+            ],
+            "best_ge_truth": 12,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.24249400665524085
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 27.5,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "unflagged_windows": {
+            "n": 231,
+            "mean_char_accuracy": 0.06791125541125541,
+            "median_char_accuracy": 0.0625,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.03125,
+              "50": 0.0625,
+              "75": 0.09375,
+              "90": 0.125
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.016357668871522173
+            ],
+            "best_ge_truth": 231,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.016357668871522173
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 27.943722943722943,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "samples_non_overlapping": [
+            {
+              "start_1based": 1,
+              "truth": "ILIKEKILLINGPEOPLEBECAUSEITISSOM",
+              "best": "LACEMENTABLISHESTATESOMEPLACETHE",
+              "acc": 0.03125,
+              "best_per_char": -0.5829024141023018,
+              "truth_per_char": -0.6797940138012495,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 33,
+              "truth": "UCHFUNITISMOREFUNTHANKILLINGWILD",
+              "best": "EACHEDISCOVERNMENTHETURNEDDESIGN",
+              "acc": 0.1875,
+              "best_per_char": -0.5696118943738088,
+              "truth_per_char": -0.9426100204146894,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 65,
+              "truth": "GAMEINTHEFORRESTBECAUSEMANISTHEM",
+              "best": "ENTOFTHEHEADVISEDITOROFTHEUSEOFT",
+              "acc": 0.0625,
+              "best_per_char": -0.5516349165046783,
+              "truth_per_char": -0.7510774147589296,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 97,
+              "truth": "OATDANGEROUEANAMALOFALLTOKILLSOM",
+              "best": "NSOMEOFYOUCOMESOCIATEDINTHEDIDNO",
+              "acc": 0.0,
+              "best_per_char": -0.6193708382923908,
+              "truth_per_char": -1.2100018470116218,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 129,
+              "truth": "ETHINGGIVESMETHEMOATTHRILLINGEXP",
+              "best": "EHADBEENPITCHDISCUSSIANASSURETHE",
+              "acc": 0.03125,
+              "best_per_char": -0.5761005385555458,
+              "truth_per_char": -0.9899572098020821,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 161,
+              "truth": "ERENCEITISEVENBETTERTHANGETTINGY",
+              "best": "THEHEARTHATTHISDEATHERELATTERNAT",
+              "acc": 0.125,
+              "best_per_char": -0.5712148607577168,
+              "truth_per_char": -0.6926827979018292,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 193,
+              "truth": "OURROCKSOFFWITHAGIRLTHEBESTPARTO",
+              "best": "NTHEPARADITINTHESEARCHASISOFTHES",
+              "acc": 0.125,
+              "best_per_char": -0.5806072558974038,
+              "truth_per_char": -0.8810960858308128,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 225,
+              "truth": "FITIATHAEWHENIDIEIWILLBEREBORNIN",
+              "best": "STHATTHEARTHISCONTRASTTHESTATEST",
+              "acc": 0.0625,
+              "best_per_char": -0.5735443367413804,
+              "truth_per_char": -1.1961017882541016,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 257,
+              "truth": "PARADICESNDALLTHEIHAVEKILLEDWILL",
+              "best": "OTHEREWASSTILLHAVESTIONALLYRECEI",
+              "acc": 0.15625,
+              "best_per_char": -0.530116357334647,
+              "truth_per_char": -1.120743169734763,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 289,
+              "truth": "BECOMEMYSLAVESIWILLNOTGIVEYOUMYN",
+              "best": "BACKTOTHINKITWASATLEASTWITHINTHE",
+              "acc": 0.09375,
+              "best_per_char": -0.5712272201054716,
+              "truth_per_char": -0.9941826000751884,
+              "convergence": 0.05
+            }
+          ],
+          "most_confident_wrong": [
+            {
+              "start_1based": 179,
+              "truth": "ERTHANGETTINGYOURROCKSOFFWITHAGI",
+              "best": "TIONINTHEMOSTATIONOFTHISPRODUCTI",
+              "acc": 0.09375,
+              "best_per_char": -0.49568976036649925,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 59,
+              "truth": "NGWILDGAMEINTHEFORRESTBECAUSEMAN",
+              "best": "THERETHEHADBEENTHCENTRACTINGTHAT",
+              "acc": 0.03125,
+              "best_per_char": -0.5023354169815113,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 153,
+              "truth": "LLINGEXPERENCEITISEVENBETTERTHAN",
+              "best": "ANDALSOTHERTHATOFTHEUNITEDSTATES",
+              "acc": 0.03125,
+              "best_per_char": -0.5026540197804336,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 143,
+              "truth": "HEMOATTHRILLINGEXPERENCEITISEVEN",
+              "best": "ERECEIVEDTHEMANDEVELOPERATEDTHAT",
+              "acc": 0.0625,
+              "best_per_char": -0.5091836852494805,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 91,
+              "truth": "ISTHEMOATDANGEROUEANAMALOFALLTOK",
+              "best": "THEPRESSTHEREISEXPRESENTERESTION",
+              "acc": 0.0625,
+              "best_per_char": -0.5092522733816316,
+              "convergence": 0.05
+            }
+          ]
+        },
+        "full_text": {
+          "length": 390,
+          "distinct_symbols": 54,
+          "char_accuracy": 0.3641025641025641,
+          "exact": false,
+          "best_ge_truth": false,
+          "best_score_per_char": -1.0818072511360723,
+          "truth_score_per_char": -0.9171476929223974,
+          "convergence": 0.08333333333333333,
+          "best_plaintext_head": "ESASESITSIRTSOESTERESASSEETAHSESSSHESSITIESARERSSTHENSESTARTSISNTISEISTHEEASMOSTRESASHESASESTHESEATTENTERESEIRASATARESTT"
+        }
+      },
+      "Z340_reading_order": {
+        "13": {
+          "all_windows": {
+            "n": 328,
+            "mean_char_accuracy": 0.08137898686679175,
+            "median_char_accuracy": 0.07692307692307693,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0,
+              "50": 0.07692307692307693,
+              "75": 0.15384615384615385,
+              "90": 0.15384615384615385
+            },
+            "share_acc_ge_0.5": 0.009146341463414634,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.011576187117625359
+            ],
+            "best_ge_truth": 326,
+            "best_ge_truth_rate": 0.9939024390243902,
+            "truth_rank1": 2,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.011576187117625359
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 11.768292682926829,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "non_overlapping_windows": {
+            "n": 26,
+            "mean_char_accuracy": 0.06804733727810651,
+            "median_char_accuracy": 0.07692307692307693,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0,
+              "50": 0.07692307692307693,
+              "75": 0.07692307692307693,
+              "90": 0.15384615384615385
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.1287289218592153
+            ],
+            "best_ge_truth": 26,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 20.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.1287289218592153
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 11.76923076923077,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "samples_non_overlapping": [
+            {
+              "start_1based": 1,
+              "truth": "IHOPEYOUAREHA",
+              "best": "INGFORMATIONS",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5394825762907136,
+              "truth_per_char": -0.8351570897496643,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 14,
+              "truth": "VINGLOTSOFFAN",
+              "best": "SCHOOLSWILLBE",
+              "acc": 0.0,
+              "best_per_char": -0.5645778289379428,
+              "truth_per_char": -0.9249814220686705,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 27,
+              "truth": "INTRYINGTOCAT",
+              "best": "IONALPOLITICA",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5250267979386007,
+              "truth_per_char": -0.8348534006690402,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 40,
+              "truth": "CHMETHATWASNT",
+              "best": "STIGATIONOFTH",
+              "acc": 0.0,
+              "best_per_char": -0.4792260544656536,
+              "truth_per_char": -0.8450520303162447,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 53,
+              "truth": "MEONTHETVSHOW",
+              "best": "EDTOREPRESENT",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5617344256641608,
+              "truth_per_char": -0.9205220740165186,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 66,
+              "truth": "WHICHBRINGOUP",
+              "best": "FTERTHEPROBLE",
+              "acc": 0.0,
+              "best_per_char": -0.5740448816213289,
+              "truth_per_char": -0.858391370530168,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 79,
+              "truth": "APOINTABOUTME",
+              "best": "EDATTHEWASHIN",
+              "acc": 0.0,
+              "best_per_char": -0.6529448632903482,
+              "truth_per_char": -0.7722366083916252,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 92,
+              "truth": "IAMNOTAFRAIDO",
+              "best": "EYWEREPORTUNI",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5780860527835595,
+              "truth_per_char": -0.7979638513419892,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 105,
+              "truth": "FTHEGASCHAMBE",
+              "best": "THEPRESSEDTHE",
+              "acc": 0.15384615384615385,
+              "best_per_char": -0.5159174403120025,
+              "truth_per_char": -0.8160233665653573,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 118,
+              "truth": "RBECAASEITWIL",
+              "best": "HEGREATDEGREA",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5638466408586916,
+              "truth_per_char": -1.3288444162302098,
+              "convergence": 0.05
+            }
+          ],
+          "most_confident_wrong": [
+            {
+              "start_1based": 102,
+              "truth": "IDOFTHEGASCHA",
+              "best": "ATIONOFTHECON",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.46655536546654414,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 6,
+              "truth": "YOUAREHAVINGL",
+              "best": "HESAIDTHATTHE",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.4718712702389105,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 40,
+              "truth": "CHMETHATWASNT",
+              "best": "STIGATIONOFTH",
+              "acc": 0.0,
+              "best_per_char": -0.4792260544656536,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 268,
+              "truth": "IAMNOTAFRAIDB",
+              "best": "HEFACTTHATTHE",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.48096613053131754,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 32,
+              "truth": "INGTOCATCHMET",
+              "best": "CREASONEOFTHE",
+              "acc": 0.0,
+              "best_per_char": -0.485668597241071,
+              "convergence": 0.05
+            }
+          ]
+        },
+        "32": {
+          "all_windows": {
+            "n": 309,
+            "mean_char_accuracy": 0.07999595469255663,
+            "median_char_accuracy": 0.0625,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.03125,
+              "50": 0.0625,
+              "75": 0.125,
+              "90": 0.1875
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.012279251078725687
+            ],
+            "best_ge_truth": 307,
+            "best_ge_truth_rate": 0.9935275080906149,
+            "truth_rank1": 2,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.012279251078725687
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 24.864077669902912,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "non_overlapping_windows": {
+            "n": 10,
+            "mean_char_accuracy": 0.075,
+            "median_char_accuracy": 0.0625,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0390625,
+              "50": 0.0625,
+              "75": 0.1171875,
+              "90": 0.15625
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "best_ge_truth": 10,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 25.2,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "samples_non_overlapping": [
+            {
+              "start_1based": 1,
+              "truth": "IHOPEYOUAREHAVINGLOTSOFFANINTRYI",
+              "best": "THEAMERICANHAVEBEENAGREEACHINGTH",
+              "acc": 0.15625,
+              "best_per_char": -0.5277475667987733,
+              "truth_per_char": -0.8748398847381487,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 33,
+              "truth": "NGTOCATCHMETHATWASNTMEONTHETVSHO",
+              "best": "IVERSITSINATIONWITHINGTHEIRECTIO",
+              "acc": 0.125,
+              "best_per_char": -0.6226101749087933,
+              "truth_per_char": -0.8897154990552807,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 65,
+              "truth": "WWHICHBRINGOUPAPOINTABOUTMEIAMNO",
+              "best": "STHATHERHAPSTAIRSAGAINSTANDCONSI",
+              "acc": 0.09375,
+              "best_per_char": -0.6083779635097055,
+              "truth_per_char": -0.8511640022601813,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 97,
+              "truth": "TAFRAIDOFTHEGASCHAMBERBECAASEITW",
+              "best": "WARDTOHERMONTHEGOVERNMENGLANDTHE",
+              "acc": 0.0625,
+              "best_per_char": -0.5891371826534233,
+              "truth_per_char": -0.9598042402134519,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 129,
+              "truth": "ILLSENDMETOPARADLCEALLTHESOOHERB",
+              "best": "GENERALOFFICESTHEIRFEELINESSINCE",
+              "acc": 0.0,
+              "best_per_char": -0.5903552513920514,
+              "truth_per_char": -1.3192666327332536,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 161,
+              "truth": "ECAUSEENOWHAVEENOUGHSLAVESTOWORV",
+              "best": "OFTHEPRESENTTOOURMINESSTHEYWERET",
+              "acc": 0.0,
+              "best_per_char": -0.5820626553477418,
+              "truth_per_char": -0.9254761160798886,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 193,
+              "truth": "FORMEWHEREEVERYONEELSEHASNOTHING",
+              "best": "ITEDSTATEANDTELLENSHESAIDBUTALSO",
+              "acc": 0.03125,
+              "best_per_char": -0.625472687725557,
+              "truth_per_char": -0.6976390120451514,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 225,
+              "truth": "WHENTHEYREACHPARADICESOTHEYAREAF",
+              "best": "ATIENTIALANDTOCONSIDENTATIONSINT",
+              "acc": 0.0625,
+              "best_per_char": -0.5925838857197774,
+              "truth_per_char": -0.7976544327426741,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 257,
+              "truth": "RAIDOFDEATHIAMNOTAFRAIDBECAUSEIV",
+              "best": "EAREARETHEYCANBEFORMORETHATSONTH",
+              "acc": 0.0625,
+              "best_per_char": -0.610718605036336,
+              "truth_per_char": -0.8711584234869568,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 289,
+              "truth": "NOWTHATMYNEWLIFEISLIFEWILLBEANEA",
+              "best": "ANDGOVERNMENTSTEXCEPTEDSTATETHER",
+              "acc": 0.15625,
+              "best_per_char": -0.5643549222033577,
+              "truth_per_char": -0.7799892580842582,
+              "convergence": 0.05
+            }
+          ],
+          "most_confident_wrong": [
+            {
+              "start_1based": 103,
+              "truth": "DOFTHEGASCHAMBERBECAASEITWILLSEN",
+              "best": "INGINTHEWINDUSTRATIONOFTHETREATE",
+              "acc": 0.03125,
+              "best_per_char": -0.5005397937512703,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 277,
+              "truth": "AIDBECAUSEIVNOWTHATMYNEWLIFEISLI",
+              "best": "NTOFTHEWESTERSWERETHEFACTTHATTHE",
+              "acc": 0.0625,
+              "best_per_char": -0.5167063713036569,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 60,
+              "truth": "TVSHOWWHICHBRINGOUPAPOINTABOUTME",
+              "best": "NTHEDEPENDENCEAGAINSTANCESTATEST",
+              "acc": 0.03125,
+              "best_per_char": -0.5182572396595185,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 67,
+              "truth": "HICHBRINGOUPAPOINTABOUTMEIAMNOTA",
+              "best": "ETHEREFERENCEBETWEENEMENTIONOFTH",
+              "acc": 0.0625,
+              "best_per_char": -0.5213627833187884,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 76,
+              "truth": "OUPAPOINTABOUTMEIAMNOTAFRAIDOFTH",
+              "best": "IMMEDICATEDINTHEOTHERAGAINSTEADO",
+              "acc": 0.09375,
+              "best_per_char": -0.5239785231280581,
+              "convergence": 0.05
+            }
+          ]
+        },
+        "full_text": {
+          "length": 340,
+          "distinct_symbols": 63,
+          "char_accuracy": 0.19411764705882353,
+          "exact": false,
+          "best_ge_truth": false,
+          "best_score_per_char": -1.0155388565145418,
+          "truth_score_per_char": -0.8894672690069804,
+          "convergence": 0.08333333333333333,
+          "best_plaintext_head": "STERESENATETITARIESSSESSTESREENTRISESEASTREATESSENTERESTSTESTSTESSTASTHETHISARAHSAREASSHERESTRESSESSISTESSTEIASSTERSESHE"
+        }
+      },
+      "Z340_as_written": {
+        "13": {
+          "all_windows": {
+            "n": 328,
+            "mean_char_accuracy": 0.0698874296435272,
+            "median_char_accuracy": 0.07692307692307693,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0,
+              "50": 0.07692307692307693,
+              "75": 0.07692307692307693,
+              "90": 0.15384615384615385
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.011576187117625359
+            ],
+            "best_ge_truth": 328,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.011576187117625359
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 12.423780487804878,
+            "mean_distinct_restart_outputs": 19.996951219512194
+          },
+          "non_overlapping_windows": {
+            "n": 26,
+            "mean_char_accuracy": 0.053254437869822494,
+            "median_char_accuracy": 0.07692307692307693,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.0,
+              "50": 0.07692307692307693,
+              "75": 0.07692307692307693,
+              "90": 0.11538461538461539
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.1287289218592153
+            ],
+            "best_ge_truth": 26,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.1287289218592153
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 12.461538461538462,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "samples_non_overlapping": [
+            {
+              "start_1based": 1,
+              "truth": "IRONCAOOIIERG",
+              "best": "THISMORETHERE",
+              "acc": 0.15384615384615385,
+              "best_per_char": -0.5676382710682739,
+              "truth_per_char": -2.217620229590442,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 14,
+              "truth": "RTMLECHETTATN",
+              "best": "ESTOPPEDINTHE",
+              "acc": 0.0,
+              "best_per_char": -0.5616407935215183,
+              "truth_per_char": -2.023768812302255,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 27,
+              "truth": "WNNIAABWEITEO",
+              "best": "RODUCTIONOFTH",
+              "acc": 0.0,
+              "best_per_char": -0.4463644782691754,
+              "truth_per_char": -1.8875820753410923,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 40,
+              "truth": "HSRTWTWGTAISD",
+              "best": "OMMUNITEDTHES",
+              "acc": 0.0,
+              "best_per_char": -0.5533046416908263,
+              "truth_per_char": -2.610130480336154,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 53,
+              "truth": "CCLOAPAOYCAHH",
+              "best": "EEDINTHEREALL",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.6754910648296618,
+              "truth_per_char": -2.51285676359327,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 66,
+              "truth": "OAMBNOHALPLEV",
+              "best": "HERHUSBANDOTH",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5117008388179437,
+              "truth_per_char": -2.0712496057933487,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 79,
+              "truth": "FIHSEIUCPOOFA",
+              "best": "EREWASNOTTHES",
+              "acc": 0.0,
+              "best_per_char": -0.5859366278660834,
+              "truth_per_char": -2.362807830322495,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 92,
+              "truth": "ASALYIFNMNTTV",
+              "best": "THEPARTICLESA",
+              "acc": 0.0,
+              "best_per_char": -0.5428349329785965,
+              "truth_per_char": -2.596764629581958,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 105,
+              "truth": "HAUTTMSERTONA",
+              "best": "TIONOFTHECOUL",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.47260426832359603,
+              "truth_per_char": -1.8046366514585297,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 118,
+              "truth": "GETTMSBPTAHBE",
+              "best": "ANDTHESAMERIC",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.5300243051986413,
+              "truth_per_char": -2.3338140020583293,
+              "convergence": 0.05
+            }
+          ],
+          "most_confident_wrong": [
+            {
+              "start_1based": 248,
+              "truth": "RNOSRVSHEENYA",
+              "best": "HISCOVERNMENT",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.440169765039639,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 27,
+              "truth": "WNNIAABWEITEO",
+              "best": "RODUCTIONOFTH",
+              "acc": 0.0,
+              "best_per_char": -0.4463644782691754,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 105,
+              "truth": "HAUTTMSERTONA",
+              "best": "TIONOFTHECOUL",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.47260426832359603,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 205,
+              "truth": "ADNDITHEEVFEE",
+              "best": "ANDTHEPRESENT",
+              "acc": 0.15384615384615385,
+              "best_per_char": -0.4797642461758477,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 217,
+              "truth": "ETTPOATFEOBVM",
+              "best": "TOTHEREWASTHE",
+              "acc": 0.07692307692307693,
+              "best_per_char": -0.4798172059780254,
+              "convergence": 0.05
+            }
+          ]
+        },
+        "32": {
+          "all_windows": {
+            "n": 309,
+            "mean_char_accuracy": 0.06472491909385113,
+            "median_char_accuracy": 0.0625,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.03125,
+              "50": 0.0625,
+              "75": 0.09375,
+              "90": 0.125
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.012279251078725687
+            ],
+            "best_ge_truth": 309,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.012279251078725687
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 26.77346278317152,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "non_overlapping_windows": {
+            "n": 10,
+            "mean_char_accuracy": 0.0625,
+            "median_char_accuracy": 0.0625,
+            "accuracy_quantiles": {
+              "10": 0.0,
+              "25": 0.03125,
+              "50": 0.0625,
+              "75": 0.0859375,
+              "90": 0.128125
+            },
+            "share_acc_ge_0.5": 0.0,
+            "share_acc_ge_0.8": 0.0,
+            "exact": 0,
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "best_ge_truth": 10,
+            "best_ge_truth_rate": 1.0,
+            "truth_rank1": 0,
+            "truth_rank_median": 21.0,
+            "confident": 0,
+            "confident_rate": 0.0,
+            "confident_wrong": 0,
+            "confident_wrong_rate": 0.0,
+            "confident_wrong_ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "wrong_given_confident": null,
+            "mean_distinct_symbols": 27.2,
+            "mean_distinct_restart_outputs": 20.0
+          },
+          "samples_non_overlapping": [
+            {
+              "start_1based": 1,
+              "truth": "IRONCAOOIIERGRTMLECHETTATNWNNIAA",
+              "best": "THEUSEOFTHEPOINTERSOFTHEONLYWERE",
+              "acc": 0.125,
+              "best_per_char": -0.5596491333937763,
+              "truth_per_char": -2.353360534094074,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 33,
+              "truth": "BWEITEOHSRTWTWGTAISDCCLOAPAOYCAH",
+              "best": "CERTAINEDINTHEFOUNDAPPLICACCEPTE",
+              "acc": 0.03125,
+              "best_per_char": -0.55584513104271,
+              "truth_per_char": -2.7458725163925,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 65,
+              "truth": "HOAMBNOHALPLEVFIHSEIUCPOOFAASALY",
+              "best": "ASTHESTATESTIONWASNOTHESYNDICATI",
+              "acc": 0.0625,
+              "best_per_char": -0.5908718312362657,
+              "truth_per_char": -2.410593749777172,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 97,
+              "truth": "IFNMNTTVHAUTTMSERTONAGETTMSBPTAH",
+              "best": "ARIOUSNESSORTOOKTHATTHESHORTANTS",
+              "acc": 0.0625,
+              "best_per_char": -0.6018415940649736,
+              "truth_per_char": -2.4753433317387588,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 129,
+              "truth": "BENAHUGNLIOHEHROMFEEIDDEASAASOHO",
+              "best": "ORTANTPLAYINANALYSISOFTHELASTING",
+              "acc": 0.0625,
+              "best_per_char": -0.5806944406148951,
+              "truth_per_char": -2.1945269890933368,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 161,
+              "truth": "SHACLIFEISSHOUVLRENNECEROAAMIEAO",
+              "best": "EDASITSEEMEDTOTHEREYESWELLAFTERT",
+              "acc": 0.15625,
+              "best_per_char": -0.5804849089071522,
+              "truth_per_char": -1.9545303563138896,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 193,
+              "truth": "SEAVREONHSEFADNDITHEEVFEETTPOATF",
+              "best": "IONSOFANORDERTHEPROPOSEDTHEVALUE",
+              "acc": 0.03125,
+              "best_per_char": -0.5761198706316666,
+              "truth_per_char": -2.2615127453700223,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 225,
+              "truth": "EOBVMEENEOELHHIERRATENYRNOSRVSHE",
+              "best": "TEDTOTHERETHEENGINTOTRANGEOFTHES",
+              "acc": 0.0,
+              "best_per_char": -0.5734838168507509,
+              "truth_per_char": -2.3484266526197843,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 257,
+              "truth": "ENYAEATACONBOUTMOERHGRDYIHFAWEEW",
+              "best": "INVITABLEANDPOSITIVEBEENSEANDTHE",
+              "acc": 0.09375,
+              "best_per_char": -0.5781126244520655,
+              "truth_per_char": -2.1461133574694666,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 289,
+              "truth": "GHHWWYAWEIADIRUTWCEFILWILLEBNAEA",
+              "best": "ILLIAMSANDOTHEREISAMEBACKINGCONT",
+              "acc": 0.0,
+              "best_per_char": -0.6000333437726237,
+              "truth_per_char": -2.448807505946726,
+              "convergence": 0.05
+            }
+          ],
+          "most_confident_wrong": [
+            {
+              "start_1based": 7,
+              "truth": "OOIIERGRTMLECHETTATNWNNIAABWEITE",
+              "best": "SINDEPENDEDINTHEFIRSTATESINTHECO",
+              "acc": 0.03125,
+              "best_per_char": -0.509343219841603,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 123,
+              "truth": "SBPTAHBENAHUGNLIOHEHROMFEEIDDEAS",
+              "best": "AINSTRUCTUREOFTHERFRAMERICANCEOF",
+              "acc": 0.03125,
+              "best_per_char": -0.513656365216449,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 169,
+              "truth": "ISSHOUVLRENNECEROAAMIEAOSEAVREON",
+              "best": "ECTEDTHECROSSTHATTHESUNDERTHATTH",
+              "acc": 0.0,
+              "best_per_char": -0.5204559668689163,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 122,
+              "truth": "MSBPTAHBENAHUGNLIOHEHROMFEEIDDEA",
+              "best": "NDSTATESTATEMENTSWEREMENTOFTHECO",
+              "acc": 0.03125,
+              "best_per_char": -0.520750484564435,
+              "convergence": 0.05
+            },
+            {
+              "start_1based": 164,
+              "truth": "CLIFEISSHOUVLRENNECEROAAMIEAOSEA",
+              "best": "ANDTHEREWASUNDERTHATWAITEDSTATES",
+              "acc": 0.0625,
+              "best_per_char": -0.5209237235647579,
+              "convergence": 0.05
+            }
+          ]
+        },
+        "full_text": {
+          "length": 340,
+          "distinct_symbols": 63,
+          "char_accuracy": 0.12941176470588237,
+          "exact": false,
+          "best_ge_truth": true,
+          "best_score_per_char": -1.0543256267693635,
+          "truth_score_per_char": -2.3617352735553068,
+          "convergence": 0.08333333333333333,
+          "best_plaintext_head": "TRNSSEDTIMESRESEEESEESENTATTERSTATESISTERESTSTRESTSASSODEASTASNEENTESTTESTREESSIERSMASANDSENSSEEMSSEASESETOTHERSASTESRES"
+        }
+      }
+    }
+  }
+}

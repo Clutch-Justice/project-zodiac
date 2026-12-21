@@ -5,13 +5,13 @@
     "config_hash": "54946f9406909893ce1598e13d5aeac81d3cef9ac389fc2f5be5824831f3ba10",
     "seed": 0,
     "git": {
-      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "commit": "56cf20dd1c1ca7cc8434bb22dfa1f6fc26c564b1",
       "dirty": false
     },
-    "start_utc": "2026-12-21T03:03:03+00:00",
+    "start_utc": "2026-12-21T12:18:34+00:00",
     "budget_seconds": 1800.0,
-    "end_utc": "2026-12-21T03:03:03+00:00",
-    "wall_clock_seconds": 0.099,
+    "end_utc": "2026-12-21T12:18:35+00:00",
+    "wall_clock_seconds": 1.612,
     "status": "complete"
   },
   "config": {
@@ -36,18 +36,2078 @@
   },
   "result": {
     "ks": {
-      "tests": 0,
-      "threshold": 0.001,
+      "tests": 112,
+      "threshold": 8.92857142857143e-06,
       "divergent": [],
-      "min_p": null,
-      "all": []
+      "min_p": 0.0037787594942529598,
+      "all": [
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.canonical",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.012812500000000004,
+          "p": 0.14357315255678338,
+          "median": [
+            -0.7638294999999999,
+            -0.7649554999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.canonical",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010312500000000058,
+          "p": 0.3609439523982788,
+          "median": [
+            -0.713962,
+            -0.713962
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.005249999999999977,
+          "p": 0.9798865171480826,
+          "median": [
+            -0.6010965,
+            -0.601194
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.013500000000000012,
+          "p": 0.10742977695421371,
+          "median": [
+            -0.5587265,
+            -0.5594435
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.008874999999999966,
+          "p": 0.5524947640024627,
+          "median": [
+            -0.7141385,
+            -0.71487
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009812500000000002,
+          "p": 0.42259074937780117,
+          "median": [
+            -0.682011,
+            -0.683196
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.006750000000000034,
+          "p": 0.8581922737416865,
+          "median": [
+            -0.580112,
+            -0.5800274999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.00825000000000009,
+          "p": 0.6458703442385391,
+          "median": [
+            -0.5461185,
+            -0.546287
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.005624999999999991,
+          "p": 0.9614644284540772,
+          "median": [
+            -0.710573,
+            -0.7110190000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.012750000000000039,
+          "p": 0.14729640357165474,
+          "median": [
+            -0.6709115,
+            -0.672806
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010624999999999996,
+          "p": 0.3255043195330199,
+          "median": [
+            -0.5842715,
+            -0.5842655
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.011187500000000017,
+          "p": 0.2678654856034255,
+          "median": [
+            -0.5494105,
+            -0.5500285
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.008437499999999987,
+          "p": 0.61758670161126,
+          "median": [
+            -0.780853,
+            -0.7820320000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009812500000000002,
+          "p": 0.42259074937780117,
+          "median": [
+            -0.746207,
+            -0.746207
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01293749999999999,
+          "p": 0.13635450495393264,
+          "median": [
+            -0.6011635,
+            -0.6012945000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C1_uniform.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.007500000000000062,
+          "p": 0.7576330042201409,
+          "median": [
+            -0.5568420000000001,
+            -0.5574325
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.canonical",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009875000000000078,
+          "p": 0.4145636658596467,
+          "median": [
+            -0.683198,
+            -0.6832455
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.canonical",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009687500000000016,
+          "p": 0.4389080264998553,
+          "median": [
+            -0.6389484999999999,
+            -0.639609
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.006687500000000068,
+          "p": 0.8656583004897532,
+          "median": [
+            -0.5735095,
+            -0.5737365
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.017124999999999946,
+          "p": 0.01810020806306786,
+          "median": [
+            -0.5438405,
+            -0.5426255
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.005125000000000046,
+          "p": 0.984357690479206,
+          "median": [
+            -0.620957,
+            -0.6209635
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.00824999999999998,
+          "p": 0.6458703442385558,
+          "median": [
+            -0.5673090000000001,
+            -0.567032
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009937500000000044,
+          "p": 0.4066261492183716,
+          "median": [
+            -0.549642,
+            -0.5500484999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.008812500000000001,
+          "p": 0.5616747852611664,
+          "median": [
+            -0.528709,
+            -0.528702
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010187500000000016,
+          "p": 0.3757949898036155,
+          "median": [
+            -0.6255975,
+            -0.6255745
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009125000000000008,
+          "p": 0.5163152265615502,
+          "median": [
+            -0.559707,
+            -0.5594604999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.011062499999999975,
+          "p": 0.2799911961576069,
+          "median": [
+            -0.5532555,
+            -0.553868
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.013062499999999977,
+          "p": 0.12943295652703496,
+          "median": [
+            -0.5313435,
+            -0.53188
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01012500000000005,
+          "p": 0.3833628998441568,
+          "median": [
+            -0.700465,
+            -0.70142
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01287500000000008,
+          "p": 0.13992618706410748,
+          "median": [
+            -0.6675035,
+            -0.6671055
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.014624999999999999,
+          "p": 0.06467245550836563,
+          "median": [
+            -0.573865,
+            -0.572622
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C2_profile.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.006437499999999985,
+          "p": 0.8937065792578599,
+          "median": [
+            -0.5412845,
+            -0.5410565
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.canonical",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.008000000000000007,
+          "p": 0.683601704252527,
+          "median": [
+            -0.6514234999999999,
+            -0.65119
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.canonical",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.011062499999999975,
+          "p": 0.2799911961576069,
+          "median": [
+            -0.6080155,
+            -0.608676
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01056249999999992,
+          "p": 0.33239766562932566,
+          "median": [
+            -0.581686,
+            -0.5813900000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010437499999999988,
+          "p": 0.3464768939671607,
+          "median": [
+            -0.5561210000000001,
+            -0.5564205
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.0075625000000000275,
+          "p": 0.7485711771115504,
+          "median": [
+            -0.610325,
+            -0.6102485
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.006250000000000033,
+          "p": 0.9126648512598219,
+          "median": [
+            -0.55967,
+            -0.559563
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01106250000000003,
+          "p": 0.27999119615760143,
+          "median": [
+            -0.5565359999999999,
+            -0.556458
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.013062499999999977,
+          "p": 0.12943295652703496,
+          "median": [
+            -0.5384215,
+            -0.539307
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.006500000000000006,
+          "p": 0.8869797867983761,
+          "median": [
+            -0.6164195,
+            -0.6161265
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010687500000000016,
+          "p": 0.31870877048502017,
+          "median": [
+            -0.552523,
+            -0.5530685
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.007249999999999979,
+          "p": 0.7930365524405758,
+          "median": [
+            -0.5593565,
+            -0.559786
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010687499999999961,
+          "p": 0.31870877048502616,
+          "median": [
+            -0.5400765000000001,
+            -0.5404085
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01475000000000004,
+          "p": 0.06097302152067367,
+          "median": [
+            -0.6595725,
+            -0.658371
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.00868749999999996,
+          "p": 0.5801707177393514,
+          "median": [
+            -0.627927,
+            -0.627927
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.012312500000000004,
+          "p": 0.17557778250374034,
+          "median": [
+            -0.582827,
+            -0.5833630000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C3_english.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010687500000000016,
+          "p": 0.31870877048502017,
+          "median": [
+            -0.5563659999999999,
+            -0.556254
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.canonical",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.014437500000000048,
+          "p": 0.07058017164013224,
+          "median": [
+            -0.6075254999999999,
+            -0.6071195
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.canonical",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01474999999999993,
+          "p": 0.06097302152067689,
+          "median": [
+            -0.5104515000000001,
+            -0.509597
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.008437499999999987,
+          "p": 0.61758670161126,
+          "median": [
+            -0.540205,
+            -0.540183
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009312500000000057,
+          "p": 0.48984075761070855,
+          "median": [
+            -0.52473,
+            -0.524768
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.0071249999999999925,
+          "p": 0.8101245431811224,
+          "median": [
+            -0.5913945,
+            -0.59177
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.0114375000000001,
+          "p": 0.24476960278244977,
+          "median": [
+            -0.508943,
+            -0.508943
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.006750000000000034,
+          "p": 0.8581922737416865,
+          "median": [
+            -0.533875,
+            -0.534051
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct+crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.010437499999999988,
+          "p": 0.3464768939671607,
+          "median": [
+            -0.521339,
+            -0.520997
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.01418750000000002,
+          "p": 0.07916559278713926,
+          "median": [
+            -0.607042,
+            -0.607507
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.009312500000000001,
+          "p": 0.4898407576107161,
+          "median": [
+            -0.509751,
+            -0.510016
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.008937500000000043,
+          "p": 0.5433652262550116,
+          "median": [
+            -0.540318,
+            -0.540829
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.circles_distinct",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.014062499999999978,
+          "p": 0.0837790972852279,
+          "median": [
+            -0.524706,
+            -0.525186
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "monoalphabetic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.0073124999999999996,
+          "p": 0.7843275136334455,
+          "median": [
+            -0.591669,
+            -0.5915575
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.012124999999999997,
+          "p": 0.18893935928787609,
+          "median": [
+            -0.508238,
+            -0.5088495
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.008125000000000049,
+          "p": 0.6647525273485264,
+          "median": [
+            -0.53392,
+            -0.534184
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z13_C4_zodiac_windows.json",
+          "variant": "Z13.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            16000,
+            16000
+          ],
+          "D": 0.012125000000000052,
+          "p": 0.18893935928787203,
+          "median": [
+            -0.520997,
+            -0.521431
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.canonical",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.015000000000000013,
+          "p": 0.2089333747207313,
+          "median": [
+            -0.651541,
+            -0.6505369999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.009399999999999964,
+          "p": 0.7671114552577407,
+          "median": [
+            -0.7088080000000001,
+            -0.7088805
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.025000000000000022,
+          "p": 0.0037787594942529598,
+          "median": [
+            -0.6403760000000001,
+            -0.6395554999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.009299999999999975,
+          "p": 0.7783527931514741,
+          "median": [
+            -0.655304,
+            -0.6551415
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.007200000000000005,
+          "p": 0.9571918370458251,
+          "median": [
+            -0.7017005000000001,
+            -0.701746
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.018299999999999983,
+          "p": 0.06943817656516733,
+          "median": [
+            -0.6348165,
+            -0.63574
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.012700000000000045,
+          "p": 0.39332556667363877,
+          "median": [
+            -0.6500915,
+            -0.65018
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.014800000000000035,
+          "p": 0.22175993394255458,
+          "median": [
+            -0.7012944999999999,
+            -0.7004355
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.011700000000000044,
+          "p": 0.49817178535463885,
+          "median": [
+            -0.6345339999999999,
+            -0.635009
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.012300000000000033,
+          "p": 0.43364421737670383,
+          "median": [
+            -0.6557545,
+            -0.655621
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.012399999999999994,
+          "p": 0.4233503753202108,
+          "median": [
+            -0.709877,
+            -0.709802
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C1_uniform.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.010499999999999954,
+          "p": 0.637715845192183,
+          "median": [
+            -0.6408995,
+            -0.6405835
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.canonical",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.012600000000000056,
+          "p": 0.4031884421022744,
+          "median": [
+            -0.5505405,
+            -0.5500674999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.012600000000000056,
+          "p": 0.4031884421022744,
+          "median": [
+            -0.7144729999999999,
+            -0.7138055000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.008299999999999974,
+          "p": 0.8798779460932709,
+          "median": [
+            -0.6272945,
+            -0.627194
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.009199999999999986,
+          "p": 0.789442894560617,
+          "median": [
+            -0.5574645,
+            -0.5577545
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.011400000000000021,
+          "p": 0.532009706268361,
+          "median": [
+            -0.6992545,
+            -0.699298
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.014699999999999935,
+          "p": 0.22839341262291507,
+          "median": [
+            -0.6218535000000001,
+            -0.6220565
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.0116,
+          "p": 0.5093468382854136,
+          "median": [
+            -0.5498620000000001,
+            -0.549926
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.015600000000000003,
+          "p": 0.1738633788193028,
+          "median": [
+            -0.7007030000000001,
+            -0.7013834999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.008600000000000052,
+          "p": 0.8519301582274762,
+          "median": [
+            -0.6213569999999999,
+            -0.621083
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.012500000000000011,
+          "p": 0.41319753017736466,
+          "median": [
+            -0.557957,
+            -0.558163
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.0069999999999999785,
+          "p": 0.9665523866256652,
+          "median": [
+            -0.7115724999999999,
+            -0.711535
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C2_profile.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.016700000000000048,
+          "p": 0.12177556955797993,
+          "median": [
+            -0.6281140000000001,
+            -0.6276619999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.canonical",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.010400000000000076,
+          "p": 0.6496610466654694,
+          "median": [
+            -0.5490889999999999,
+            -0.548727
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.01830000000000004,
+          "p": 0.06943817656516588,
+          "median": [
+            -0.710291,
+            -0.7093565
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.006599999999999995,
+          "p": 0.9810440776301946,
+          "median": [
+            -0.6282559999999999,
+            -0.628131
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.007099999999999995,
+          "p": 0.9620541816506687,
+          "median": [
+            -0.555137,
+            -0.5549975
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.015100000000000002,
+          "p": 0.20273729954175154,
+          "median": [
+            -0.695549,
+            -0.6952195
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.009500000000000064,
+          "p": 0.7557343977716424,
+          "median": [
+            -0.6248530000000001,
+            -0.6246659999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.013299999999999979,
+          "p": 0.337321272419436,
+          "median": [
+            -0.5485930000000001,
+            -0.5483195000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.014700000000000005,
+          "p": 0.22839341262291024,
+          "median": [
+            -0.697279,
+            -0.6977469999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.016600000000000004,
+          "p": 0.12591039730903567,
+          "median": [
+            -0.6229515,
+            -0.6224255000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.011600000000000055,
+          "p": 0.5093468382854073,
+          "median": [
+            -0.5552055,
+            -0.5551550000000001
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.012900000000000023,
+          "p": 0.3740468341038811,
+          "median": [
+            -0.705767,
+            -0.706235
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C3_english.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.015900000000000025,
+          "p": 0.15816008249764255,
+          "median": [
+            -0.6293135,
+            -0.630098
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.canonical",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.019100000000000006,
+          "p": 0.05143053666389378,
+          "median": [
+            -0.5610014999999999,
+            -0.561803
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.011499999999999955,
+          "p": 0.5206281853511259,
+          "median": [
+            -0.7092235,
+            -0.7087654999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.canonical",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.007599999999999996,
+          "p": 0.9340550990877963,
+          "median": [
+            -0.628433,
+            -0.6283595
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.007899999999999963,
+          "p": 0.912879254738754,
+          "median": [
+            -0.5585770000000001,
+            -0.5584965
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.01090000000000002,
+          "p": 0.5901743515907439,
+          "median": [
+            -0.6983465,
+            -0.697851
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.crosshair_null+squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.017000000000000015,
+          "p": 0.11003419120401861,
+          "median": [
+            -0.622721,
+            -0.6221924999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.007800000000000029,
+          "p": 0.9202926814455534,
+          "median": [
+            -0.5583475,
+            -0.5586255
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.013600000000000056,
+          "p": 0.31141062989028867,
+          "median": [
+            -0.6978975000000001,
+            -0.697627
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.crosshair_null",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.010300000000000004,
+          "p": 0.6616081627864173,
+          "median": [
+            -0.622004,
+            -0.622402
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "homophonic",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.00820000000000004,
+          "p": 0.8886096129961351,
+          "median": [
+            -0.5610839999999999,
+            -0.5607895
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p2",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.009299999999999975,
+          "p": 0.7783527931514741,
+          "median": [
+            -0.709216,
+            -0.7090434999999999
+          ],
+          "diverges": false
+        },
+        {
+          "file": "phase5/controls_Z32_C4_zodiac_windows.json",
+          "variant": "Z32.squares_merged",
+          "configuration": "periodic_p3",
+          "n": [
+            10000,
+            10000
+          ],
+          "D": 0.009599999999999997,
+          "p": 0.7442369426048542,
+          "median": [
+            -0.628464,
+            -0.6281915
+          ],
+          "diverges": false
+        }
+      ]
     },
     "proportions": {
-      "tests": 0,
-      "threshold": 0.001,
+      "tests": 19,
+      "threshold": 5.2631578947368424e-05,
       "divergent": [],
-      "min_p": null,
-      "all": []
+      "min_p": 0.0786401793488283,
+      "all": [
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z408_as_written|13|best_ge_truth_rate",
+          "original": [
+            376,
+            378
+          ],
+          "replication": [
+            376,
+            378
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z408_as_written|13|exact_rate",
+          "original": [
+            0,
+            378
+          ],
+          "replication": [
+            0,
+            378
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z408_as_written|32|best_ge_truth_rate",
+          "original": [
+            359,
+            359
+          ],
+          "replication": [
+            359,
+            359
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z408_as_written|32|exact_rate",
+          "original": [
+            0,
+            359
+          ],
+          "replication": [
+            0,
+            359
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_reading_order|13|best_ge_truth_rate",
+          "original": [
+            327,
+            328
+          ],
+          "replication": [
+            326,
+            328
+          ],
+          "p": 0.5628085045616701,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_reading_order|13|exact_rate",
+          "original": [
+            0,
+            328
+          ],
+          "replication": [
+            0,
+            328
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_reading_order|32|best_ge_truth_rate",
+          "original": [
+            308,
+            309
+          ],
+          "replication": [
+            307,
+            309
+          ],
+          "p": 0.5627533330653693,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_reading_order|32|exact_rate",
+          "original": [
+            0,
+            309
+          ],
+          "replication": [
+            0,
+            309
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_as_written|13|best_ge_truth_rate",
+          "original": [
+            328,
+            328
+          ],
+          "replication": [
+            328,
+            328
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_as_written|13|exact_rate",
+          "original": [
+            0,
+            328
+          ],
+          "replication": [
+            0,
+            328
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_as_written|32|best_ge_truth_rate",
+          "original": [
+            309,
+            309
+          ],
+          "replication": [
+            309,
+            309
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase2/blind_windows.json",
+          "item": "Z340_as_written|32|exact_rate",
+          "original": [
+            0,
+            309
+          ],
+          "replication": [
+            0,
+            309
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase5/solver_gate_amendment1.json",
+          "item": "Z13.canonical|monoalphabetic",
+          "original": [
+            191,
+            200
+          ],
+          "replication": [
+            197,
+            200
+          ],
+          "p": 0.0786401793488283,
+          "diverges": false
+        },
+        {
+          "file": "phase5/solver_gate_amendment1.json",
+          "item": "Z13.canonical|homophonic",
+          "original": [
+            192,
+            200
+          ],
+          "replication": [
+            195,
+            200
+          ],
+          "p": 0.39760302663170055,
+          "diverges": false
+        },
+        {
+          "file": "phase5/solver_gate_amendment1.json",
+          "item": "Z13.canonical|periodic_p2",
+          "original": [
+            186,
+            200
+          ],
+          "replication": [
+            192,
+            200
+          ],
+          "p": 0.18820647083319653,
+          "diverges": false
+        },
+        {
+          "file": "phase5/solver_gate_amendment1.json",
+          "item": "Z13.canonical|periodic_p3",
+          "original": [
+            193,
+            200
+          ],
+          "replication": [
+            188,
+            200
+          ],
+          "p": 0.23986175332841148,
+          "diverges": false
+        },
+        {
+          "file": "phase5/solver_gate_amendment1.json",
+          "item": "Z32.canonical|homophonic",
+          "original": [
+            200,
+            200
+          ],
+          "replication": [
+            199,
+            200
+          ],
+          "p": 0.3167048239469135,
+          "diverges": false
+        },
+        {
+          "file": "phase5/solver_gate_amendment1.json",
+          "item": "Z32.canonical|periodic_p2",
+          "original": [
+            200,
+            200
+          ],
+          "replication": [
+            200,
+            200
+          ],
+          "p": 1.0,
+          "diverges": false
+        },
+        {
+          "file": "phase5/solver_gate_amendment1.json",
+          "item": "Z32.canonical|periodic_p3",
+          "original": [
+            192,
+            200
+          ],
+          "replication": [
+            194,
+            200
+          ],
+          "p": 0.5863523190162276,
+          "diverges": false
+        }
+      ]
     },
     "files": {
       "environment.json": {
@@ -177,6 +2237,49 @@
         "identical": true,
         "first_difference": null
       },
+      "phase2/blind_windows.json": {
+        "original": "results/phase2/blind_windows.json",
+        "original_seed": 20261214,
+        "replication_seed": 21261217,
+        "original_status": "incomplete_over_budget",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 6,
+        "decision_differences": [],
+        "numbers_compared": 812,
+        "numbers_identical": 563,
+        "largest_differences": [
+          {
+            "path": "conditions/Z340_as_written/13/most_confident_wrong/1/start_1based",
+            "original": 305,
+            "replication": 27
+          },
+          {
+            "path": "conditions/Z340_reading_order/32/most_confident_wrong/3/start_1based",
+            "original": 307,
+            "replication": 67
+          },
+          {
+            "path": "conditions/Z340_reading_order/32/most_confident_wrong/4/start_1based",
+            "original": 309,
+            "replication": 76
+          },
+          {
+            "path": "conditions/Z340_as_written/32/most_confident_wrong/0/start_1based",
+            "original": 240,
+            "replication": 7
+          },
+          {
+            "path": "conditions/Z340_reading_order/32/most_confident_wrong/2/start_1based",
+            "original": 266,
+            "replication": 60
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
       "phase2/corpus_lm.json": {
         "original": "results/phase2/corpus_lm.json",
         "original_seed": 20261211,
@@ -243,6 +2346,49 @@
         "kind": "deterministic",
         "identical": true,
         "first_difference": null
+      },
+      "phase2/solver_calibration.json": {
+        "original": "results/phase2/solver_calibration.json",
+        "original_seed": 20261213,
+        "replication_seed": 21261216,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 0,
+        "decision_differences": [],
+        "numbers_compared": 168,
+        "numbers_identical": 91,
+        "largest_differences": [
+          {
+            "path": "by_class/short/grid/0.02/all/search_adequate",
+            "original": 183,
+            "replication": 189
+          },
+          {
+            "path": "by_class/short/grid/0.02/32/search_adequate",
+            "original": 88,
+            "replication": 93
+          },
+          {
+            "path": "by_class/short/grid/0.05/32/search_adequate",
+            "original": 95,
+            "replication": 99
+          },
+          {
+            "path": "by_class/long/grid/0.05/all/exact",
+            "original": 2,
+            "replication": 5
+          },
+          {
+            "path": "by_class/long/grid/0.05/390/exact",
+            "original": 2,
+            "replication": 5
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
       },
       "phase3/limits.json": {
         "original": "results/phase3/limits.json",
@@ -325,6 +2471,49 @@
             "path": "C3_acceptance_running_text/N32_S28/homophonic_accept_rate",
             "original": 0.10045,
             "replication": 0.10335
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/admissibility_controls.json": {
+        "original": "results/phase5/admissibility_controls.json",
+        "original_seed": 2026122140,
+        "replication_seed": 2027122143,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 1,
+        "decision_differences": [],
+        "numbers_compared": 28,
+        "numbers_identical": 28,
+        "largest_differences": [
+          {
+            "path": "controls_C3/Z32.squares_merged|periodic_p3/replicates",
+            "original": 100,
+            "replication": 100
+          },
+          {
+            "path": "controls_C3/Z32.squares_merged|periodic_p2/replicates",
+            "original": 100,
+            "replication": 100
+          },
+          {
+            "path": "controls_C3/Z32.squares_merged|homophonic/replicates",
+            "original": 100,
+            "replication": 100
+          },
+          {
+            "path": "controls_C3/Z32.crosshair_null|periodic_p3/replicates",
+            "original": 100,
+            "replication": 100
+          },
+          {
+            "path": "controls_C3/Z32.crosshair_null|periodic_p2/replicates",
+            "original": 100,
+            "replication": 100
           }
         ],
         "structure_only_in_original": 0,
@@ -415,6 +2604,436 @@
         ],
         "structure_only_in_original": 0,
         "structure_only_in_replication": 3
+      },
+      "phase5/analysis_reptargets_repcontrols.json": {
+        "original": "results/phase5/analysis.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "56cf20dd1c1ca7cc8434bb22dfa1f6fc26c564b1",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 60,
+        "decision_differences": [],
+        "numbers_compared": 836,
+        "numbers_identical": 89,
+        "largest_differences": [
+          {
+            "path": "ciphers/Z13/variants/Z13.crosshair_null/families/C4_zodiac_windows/z_target_by_config/periodic_p2",
+            "original": 2.6307170930987547,
+            "replication": -2.3106746276829266
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.circles_distinct/families/C4_zodiac_windows/z_target_by_config/periodic_p2",
+            "original": 2.4963041541538464,
+            "replication": -0.7171587441339755
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.crosshair_null/families/C2_profile/z_target_by_config/periodic_p2",
+            "original": 2.699171174608591,
+            "replication": -0.4349008377495733
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.circles_distinct/families/C4_zodiac_windows/T_target",
+            "original": 2.4963041541538464,
+            "replication": -0.3991870519914164
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.circles_distinct/families/C2_profile/z_target_by_config/periodic_p2",
+            "original": 2.5492775114945405,
+            "replication": -0.14281639586600553
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 3
+      },
+      "phase5/controls_Z13_C1_uniform.json": {
+        "original": "results/phase5/controls_Z13_C1_uniform.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 804,
+        "numbers_identical": 65,
+        "largest_differences": [
+          {
+            "path": "variants/Z13.circles_distinct/own_T_top_samples/6/replicate",
+            "original": 499,
+            "replication": 15248
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/5/replicate",
+            "original": 804,
+            "replication": 14962
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/7/replicate",
+            "original": 14493,
+            "replication": 523
+          },
+          {
+            "path": "variants/Z13.circles_distinct+crosshair_null/own_T_top_samples/13/replicate",
+            "original": 1512,
+            "replication": 15288
+          },
+          {
+            "path": "variants/Z13.circles_distinct/own_T_top_samples/13/replicate",
+            "original": 624,
+            "replication": 13954
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/controls_Z13_C2_profile.json": {
+        "original": "results/phase5/controls_Z13_C2_profile.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 804,
+        "numbers_identical": 83,
+        "largest_differences": [
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/15/replicate",
+            "original": 503,
+            "replication": 15774
+          },
+          {
+            "path": "variants/Z13.crosshair_null/own_T_top_samples/19/replicate",
+            "original": 206,
+            "replication": 14358
+          },
+          {
+            "path": "variants/Z13.crosshair_null/own_T_top_samples/4/replicate",
+            "original": 14021,
+            "replication": 77
+          },
+          {
+            "path": "variants/Z13.circles_distinct/own_T_top_samples/14/replicate",
+            "original": 2113,
+            "replication": 15825
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/13/replicate",
+            "original": 15107,
+            "replication": 2138
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/controls_Z13_C3_english.json": {
+        "original": "results/phase5/controls_Z13_C3_english.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 996,
+        "numbers_identical": 175,
+        "largest_differences": [
+          {
+            "path": "variants/Z13.canonical/c3/total_tries",
+            "original": 2590097,
+            "replication": 2604402
+          },
+          {
+            "path": "variants/Z13.circles_distinct+crosshair_null/own_T_top_samples/7/replicate",
+            "original": 14618,
+            "replication": 396
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/7/replicate",
+            "original": 1956,
+            "replication": 15959
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/4/replicate",
+            "original": 14320,
+            "replication": 2705
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/9/replicate",
+            "original": 13972,
+            "replication": 2856
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/controls_Z13_C4_zodiac_windows.json": {
+        "original": "results/phase5/controls_Z13_C4_zodiac_windows.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 812,
+        "numbers_identical": 113,
+        "largest_differences": [
+          {
+            "path": "variants/Z13.circles_distinct+crosshair_null/own_T_top_samples/4/replicate",
+            "original": 14336,
+            "replication": 1431
+          },
+          {
+            "path": "variants/Z13.crosshair_null/own_T_top_samples/8/replicate",
+            "original": 13697,
+            "replication": 1093
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/2/replicate",
+            "original": 2342,
+            "replication": 14857
+          },
+          {
+            "path": "variants/Z13.circles_distinct/own_T_top_samples/19/replicate",
+            "original": 12262,
+            "replication": 151
+          },
+          {
+            "path": "variants/Z13.canonical/own_T_top_samples/14/replicate",
+            "original": 15161,
+            "replication": 3204
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/controls_Z32_C1_uniform.json": {
+        "original": "results/phase5/controls_Z32_C1_uniform.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 644,
+        "numbers_identical": 17,
+        "largest_differences": [
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/3/replicate",
+            "original": 612,
+            "replication": 9971
+          },
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/8/replicate",
+            "original": 88,
+            "replication": 8957
+          },
+          {
+            "path": "variants/Z32.crosshair_null+squares_merged/own_T_top_samples/12/replicate",
+            "original": 9689,
+            "replication": 917
+          },
+          {
+            "path": "variants/Z32.squares_merged/own_T_top_samples/17/replicate",
+            "original": 1582,
+            "replication": 9886
+          },
+          {
+            "path": "variants/Z32.crosshair_null/own_T_top_samples/8/replicate",
+            "original": 8293,
+            "replication": 12
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/controls_Z32_C2_profile.json": {
+        "original": "results/phase5/controls_Z32_C2_profile.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 644,
+        "numbers_identical": 26,
+        "largest_differences": [
+          {
+            "path": "variants/Z32.crosshair_null/own_T_top_samples/8/replicate",
+            "original": 9772,
+            "replication": 121
+          },
+          {
+            "path": "variants/Z32.crosshair_null+squares_merged/own_T_top_samples/2/replicate",
+            "original": 517,
+            "replication": 9106
+          },
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/2/replicate",
+            "original": 1189,
+            "replication": 9236
+          },
+          {
+            "path": "variants/Z32.squares_merged/own_T_top_samples/11/replicate",
+            "original": 9753,
+            "replication": 2562
+          },
+          {
+            "path": "variants/Z32.crosshair_null/own_T_top_samples/7/replicate",
+            "original": 8688,
+            "replication": 1656
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/controls_Z32_C3_english.json": {
+        "original": "results/phase5/controls_Z32_C3_english.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 832,
+        "numbers_identical": 24,
+        "largest_differences": [
+          {
+            "path": "variants/Z32.canonical/c3/total_tries",
+            "original": 196405520,
+            "replication": 204825911
+          },
+          {
+            "path": "variants/Z32.crosshair_null/c3/total_tries",
+            "original": 59519600,
+            "replication": 59006416
+          },
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/4/tries",
+            "original": 399348,
+            "replication": 91149
+          },
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/0/tries",
+            "original": 124423,
+            "replication": 67
+          },
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/10/tries",
+            "original": 143800,
+            "replication": 38663
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/controls_Z32_C4_zodiac_windows.json": {
+        "original": "results/phase5/controls_Z32_C4_zodiac_windows.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 2,
+        "decision_differences": [],
+        "numbers_compared": 652,
+        "numbers_identical": 33,
+        "largest_differences": [
+          {
+            "path": "variants/Z32.squares_merged/own_T_top_samples/16/replicate",
+            "original": 9213,
+            "replication": 223
+          },
+          {
+            "path": "variants/Z32.squares_merged/own_T_top_samples/8/replicate",
+            "original": 361,
+            "replication": 9086
+          },
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/13/replicate",
+            "original": 334,
+            "replication": 8462
+          },
+          {
+            "path": "variants/Z32.crosshair_null/own_T_top_samples/18/replicate",
+            "original": 7600,
+            "replication": 132
+          },
+          {
+            "path": "variants/Z32.canonical/own_T_top_samples/18/replicate",
+            "original": 7808,
+            "replication": 577
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/solver_gate_amendment1.json": {
+        "original": "results/phase5/solver_gate_amendment1.json",
+        "original_seed": 2026122103,
+        "replication_seed": 2027122106,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 8,
+        "decision_differences": [],
+        "numbers_compared": 50,
+        "numbers_identical": 40,
+        "largest_differences": [
+          {
+            "path": "gate_by_config/Z13.canonical|homophonic/exact_recovery_rate",
+            "original": 0.0,
+            "replication": 0.045
+          },
+          {
+            "path": "gate_by_config/Z13.canonical|monoalphabetic/best_ge_truth_rate",
+            "original": 0.955,
+            "replication": 0.985
+          },
+          {
+            "path": "gate_by_config/Z13.canonical|periodic_p2/best_ge_truth_rate",
+            "original": 0.93,
+            "replication": 0.96
+          },
+          {
+            "path": "gate_by_config/Z13.canonical|periodic_p3/best_ge_truth_rate",
+            "original": 0.965,
+            "replication": 0.94
+          },
+          {
+            "path": "gate_by_config/Z13.canonical|periodic_p2/exact_recovery_rate",
+            "original": 0.06,
+            "replication": 0.035
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 1
       },
       "phase5/structural.json": {
         "original": "results/phase5/structural.json",
@@ -632,7 +3251,7 @@
       }
     },
     "summary": {
-      "files_compared": 25,
+      "files_compared": 38,
       "deterministic": 15,
       "deterministic_not_identical": [
         "environment.json",
@@ -640,7 +3259,7 @@
         "phase0/prior_rerun.json",
         "phase1/build_transcriptions.json"
       ],
-      "stochastic": 10,
+      "stochastic": 23,
       "stochastic_with_decision_differences": [],
       "ks_divergent": 0,
       "proportion_divergent": 0,

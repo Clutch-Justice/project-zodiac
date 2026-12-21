@@ -1,0 +1,1517 @@
+{
+  "meta": {
+    "experiment": "phase5_analysis",
+    "config_file": "configs/phase8/analysis_repcontrols.yaml",
+    "config_hash": "2b3a30cd6774e38bfb3dcd129a2b86fa6a51435d695f298c5f240dc419900195",
+    "seed": 0,
+    "git": {
+      "commit": "56cf20dd1c1ca7cc8434bb22dfa1f6fc26c564b1",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T12:18:33+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-21T12:18:34+00:00",
+    "wall_clock_seconds": 0.573,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_analysis",
+    "output": "phase8/replication/phase5/analysis_reptargets_repcontrols.json",
+    "budget_seconds": 1800,
+    "targets_result": "results/phase8/replication/phase5/targets.json",
+    "meaningful_cov_threshold": 0.8,
+    "discretionary_exceptions": [],
+    "ledger_phases": [
+      "pre-0 (external)",
+      "0",
+      "5"
+    ],
+    "controls_results": {
+      "Z13": {
+        "C1_uniform": "results/phase8/replication/phase5/controls_Z13_C1_uniform.json",
+        "C2_profile": "results/phase8/replication/phase5/controls_Z13_C2_profile.json",
+        "C3_english": "results/phase8/replication/phase5/controls_Z13_C3_english.json",
+        "C4_zodiac_windows": "results/phase8/replication/phase5/controls_Z13_C4_zodiac_windows.json"
+      },
+      "Z32": {
+        "C1_uniform": "results/phase8/replication/phase5/controls_Z32_C1_uniform.json",
+        "C2_profile": "results/phase8/replication/phase5/controls_Z32_C2_profile.json",
+        "C3_english": "results/phase8/replication/phase5/controls_Z32_C3_english.json",
+        "C4_zodiac_windows": "results/phase8/replication/phase5/controls_Z32_C4_zodiac_windows.json"
+      }
+    }
+  },
+  "result": {
+    "amendments_applied": [
+      {
+        "file": "configs/prereg/phase5_amendment1.yaml",
+        "sha256": "679a921db28da0f854a156cb53062b48ab356fef9c735ed0095baa8c2142e995"
+      },
+      {
+        "file": "configs/prereg/phase5_amendment2.yaml",
+        "sha256": "5009115bd73465d5b00106605eb89320897d2461739647eec7d4a8171a02b9cc"
+      }
+    ],
+    "ledger_phases": [
+      "pre-0 (external)",
+      "0",
+      "5"
+    ],
+    "ciphers": {
+      "Z13": {
+        "B": 15,
+        "B_sensitivity_all_counted_rows": 18,
+        "variants": {
+          "Z13.canonical": {
+            "target_s": {
+              "monoalphabetic": -0.687104,
+              "homophonic": -0.601398,
+              "periodic_p2": -0.543943,
+              "periodic_p3": -0.493143
+            },
+            "target_cov": {
+              "monoalphabetic": 0.2308,
+              "homophonic": 0.7692,
+              "periodic_p2": 0.6923,
+              "periodic_p3": 1.0
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 16000,
+                "T_target": 1.8741825107130012,
+                "p": 0.07237047684519718,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": 0.9730147601757486,
+                  "homophonic": 1.8741825107130012,
+                  "periodic_p2": 1.1877291105832355,
+                  "periodic_p3": 1.7503134853956839
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.778452721125,
+                  "homophonic": -0.7090024145625,
+                  "periodic_p2": -0.6056728826875,
+                  "periodic_p3": -0.5610769224374998
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.09388215355386825,
+                  "homophonic": 0.05741405329919749,
+                  "periodic_p2": 0.05197303167654744,
+                  "periodic_p3": 0.03881243160401201
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7925477049455968,
+                  2.620666995559484,
+                  3.267714837655876
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.2878125,
+                  "homophonic": 0.2518125,
+                  "periodic_p2": 0.4295,
+                  "periodic_p3": 0.477875
+                },
+                "target_percentile": 0.9276875
+              },
+              "C2_profile": {
+                "replicates": 16000,
+                "T_target": 1.5391238097848983,
+                "p": 0.2074245359665021,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -0.07499848702700534,
+                  "homophonic": 0.9230762870321835,
+                  "periodic_p2": 0.8036299832923179,
+                  "periodic_p3": 1.5391238097848983
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6837812683125001,
+                  "homophonic": -0.6400183376874999,
+                  "periodic_p2": -0.5740219381874999,
+                  "periodic_p3": -0.5426874024999999
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.044303982909728895,
+                  "homophonic": 0.0418387279903697,
+                  "periodic_p2": 0.037428840153863246,
+                  "periodic_p3": 0.03219000458899018
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9223442288260103,
+                  2.951063018223606,
+                  4.020829203448031
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.360125,
+                  "homophonic": 0.4251875,
+                  "periodic_p2": 0.455125,
+                  "periodic_p3": 0.50675
+                },
+                "target_percentile": 0.792625
+              },
+              "C3_english": {
+                "replicates": 16000,
+                "T_target": 1.5079950859985325,
+                "p": 0.1960502468595713,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -0.8699382169571215,
+                  "homophonic": 0.1159022914234568,
+                  "periodic_p2": 0.921938551701417,
+                  "periodic_p3": 1.5079950859985325
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6482182633749999,
+                  "homophonic": -0.606220053875,
+                  "periodic_p2": -0.5837498621874999,
+                  "periodic_p3": -0.5624666683125
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.04469942332343449,
+                  "homophonic": 0.04160447404255635,
+                  "periodic_p2": 0.04317734854892149,
+                  "periodic_p3": 0.0459707521305328
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.8731044043366681,
+                  3.083085964366806,
+                  4.2882420215794115
+                ],
+                "false_positive_rate_loo": 6.25e-05,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.4183125,
+                  "homophonic": 0.4985625,
+                  "periodic_p2": 0.462375,
+                  "periodic_p3": 0.484
+                },
+                "target_percentile": 0.804
+              },
+              "C4_zodiac_windows": {
+                "replicates": 16000,
+                "T_target": 1.175224739580988,
+                "p": 0.38766327104555964,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -2.761345647746143,
+                  "homophonic": -3.4309759838822593,
+                  "periodic_p2": -0.21343536202561236,
+                  "periodic_p3": 1.175224739580988
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6046168365625,
+                  "homophonic": -0.508755401875,
+                  "periodic_p2": -0.5383817394375001,
+                  "periodic_p3": -0.5223425076875001
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.029872089176821267,
+                  "homophonic": 0.027001820636521012,
+                  "periodic_p2": 0.026055947382479582,
+                  "periodic_p3": 0.024845892622981074
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9376183264011932,
+                  3.4046860563120984,
+                  5.06351329761182
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.4821875,
+                  "homophonic": 0.529625,
+                  "periodic_p2": 0.5481875,
+                  "periodic_p3": 0.5684375
+                },
+                "target_percentile": 0.612375
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.19599999999999995
+          },
+          "Z13.circles_distinct": {
+            "target_s": {
+              "monoalphabetic": -0.670687,
+              "homophonic": -0.561651,
+              "periodic_p2": -0.557244,
+              "periodic_p3": -0.533034
+            },
+            "target_cov": {
+              "monoalphabetic": 0.8462,
+              "homophonic": 0.8462,
+              "periodic_p2": 0.8462,
+              "periodic_p3": 0.8462
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 16000,
+                "T_target": 1.650986306007422,
+                "p": 0.12724204737203926,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": 0.6367676485018089,
+                  "homophonic": 1.650986306007422,
+                  "periodic_p2": 0.6614157635918296,
+                  "periodic_p3": 0.5092193534446455
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.7236440350625001,
+                  "homophonic": -0.6710264683125,
+                  "periodic_p2": -0.5876237473125,
+                  "periodic_p3": -0.5512094184375
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.08316539822193811,
+                  "homophonic": 0.06624856179273986,
+                  "periodic_p2": 0.045931392907121386,
+                  "periodic_p3": 0.03569270946705246
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.8291571443369784,
+                  2.58312318687154,
+                  3.2339898584626123
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.3319375,
+                  "homophonic": 0.34525,
+                  "periodic_p2": 0.448,
+                  "periodic_p3": 0.49775
+                },
+                "target_percentile": 0.8728125
+              },
+              "C2_profile": {
+                "replicates": 16000,
+                "T_target": -0.07845494230097629,
+                "p": 0.9435660271233048,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -1.4377681921973327,
+                  "homophonic": -0.11271495293317513,
+                  "periodic_p2": -0.14281639586600553,
+                  "periodic_p3": -0.07845494230097629
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6226837369374999,
+                  "homophonic": -0.5583927940000001,
+                  "periodic_p2": -0.5528498146249999,
+                  "periodic_p3": -0.5308076835625
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.033387345277917875,
+                  "homophonic": 0.0289065994813626,
+                  "periodic_p2": 0.030768073569947655,
+                  "periodic_p3": 0.028377006880704034
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9580439933052504,
+                  3.332933736109151,
+                  4.7317422914607485
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.4260625,
+                  "homophonic": 0.5105,
+                  "periodic_p2": 0.4854375,
+                  "periodic_p3": 0.5473125
+                },
+                "target_percentile": 0.0564375
+              },
+              "C3_english": {
+                "replicates": 16000,
+                "T_target": 0.2385548175999452,
+                "p": 0.8522592337978876,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -1.7157367118984976,
+                  "homophonic": -0.3859806676023695,
+                  "periodic_p2": 0.04578717056571302,
+                  "periodic_p3": 0.2385548175999452
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6129769788125,
+                  "homophonic": -0.550656628875,
+                  "periodic_p2": -0.5587168118750001,
+                  "periodic_p3": -0.5406124561874999
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.03363570924797821,
+                  "homophonic": 0.02848425335210369,
+                  "periodic_p2": 0.032166474949274056,
+                  "periodic_p3": 0.03176819593812974
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9416479376342248,
+                  3.3503380200157693,
+                  4.54292262829692
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.429,
+                  "homophonic": 0.527875,
+                  "periodic_p2": 0.47625,
+                  "periodic_p3": 0.5201875
+                },
+                "target_percentile": 0.14775
+              },
+              "C4_zodiac_windows": {
+                "replicates": 16000,
+                "T_target": -0.3991870519914164,
+                "p": 0.9763139803762265,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -2.2045242176147584,
+                  "homophonic": -1.947898634989764,
+                  "periodic_p2": -0.7171587441339755,
+                  "periodic_p3": -0.3991870519914164
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.60503127975,
+                  "homophonic": -0.5092123811875,
+                  "periodic_p2": -0.5387100080625,
+                  "periodic_p3": -0.523062532625
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.02978226309577034,
+                  "homophonic": 0.0269206096613829,
+                  "periodic_p2": 0.025843639346378136,
+                  "periodic_p3": 0.024979435894164223
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9251465965052682,
+                  3.4762007033668194,
+                  5.065267813135835
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.487125,
+                  "homophonic": 0.5279375,
+                  "periodic_p2": 0.550125,
+                  "periodic_p3": 0.566
+                },
+                "target_percentile": 0.0236875
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.85225
+          },
+          "Z13.crosshair_null": {
+            "target_s": {
+              "monoalphabetic": -0.648647,
+              "homophonic": -0.648647,
+              "periodic_p2": -0.592128,
+              "periodic_p3": -0.483764
+            },
+            "target_cov": {
+              "monoalphabetic": 0.5833,
+              "homophonic": 0.5833,
+              "periodic_p2": 0.75,
+              "periodic_p3": 1.0
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 16000,
+                "T_target": 1.8708837150866695,
+                "p": 0.07924504718455097,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": 1.441600449770159,
+                  "homophonic": 1.4154856565161726,
+                  "periodic_p2": 0.2676727800516912,
+                  "periodic_p3": 1.8708837150866695
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.7961460455,
+                  "homophonic": -0.7271588253125,
+                  "periodic_p2": -0.6073103405625,
+                  "periodic_p3": -0.5599315964374999
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.10231617611073615,
+                  "homophonic": 0.05546635174370838,
+                  "periodic_p2": 0.05671977763136055,
+                  "periodic_p3": 0.040712095478350654
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7962645021487157,
+                  2.664061014780214,
+                  3.3203025171633023
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.3264375,
+                  "homophonic": 0.25125,
+                  "periodic_p2": 0.465125,
+                  "periodic_p3": 0.5340625
+                },
+                "target_percentile": 0.9208125
+              },
+              "C2_profile": {
+                "replicates": 16000,
+                "T_target": 1.7125858869797086,
+                "p": 0.14199112555465285,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": 1.079405665540769,
+                  "homophonic": 0.41117268956937175,
+                  "periodic_p2": -0.4349008377495733,
+                  "periodic_p3": 1.7125858869797086
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.7022303750625,
+                  "homophonic": -0.6678677891875,
+                  "periodic_p2": -0.5740859933125,
+                  "periodic_p3": -0.541758287875
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.0496415543971185,
+                  "homophonic": 0.046746269086184435,
+                  "periodic_p2": 0.041485334406021625,
+                  "periodic_p3": 0.03386357923180009
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.8988999105751554,
+                  2.8348591572440487,
+                  3.587407168138925
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.39025,
+                  "homophonic": 0.418875,
+                  "periodic_p2": 0.5090625,
+                  "periodic_p3": 0.543125
+                },
+                "target_percentile": 0.8580625
+              },
+              "C3_english": {
+                "replicates": 16000,
+                "T_target": 1.5273938044208555,
+                "p": 0.14217861383663521,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": 0.08739251874889563,
+                  "homophonic": -0.5370499401627832,
+                  "periodic_p2": -0.09071403828748383,
+                  "periodic_p3": 1.5273938044208555
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6535282163125,
+                  "homophonic": -0.6220042833125,
+                  "periodic_p2": -0.5876907438125,
+                  "periodic_p3": -0.5638681609375
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.05585393786995904,
+                  "homophonic": 0.04960938396050167,
+                  "periodic_p2": 0.048914768554761186,
+                  "periodic_p3": 0.05244499532841384
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7995996372258845,
+                  3.4650236615920447,
+                  3.4650236615920447
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.4943125,
+                  "homophonic": 0.5751875,
+                  "periodic_p2": 0.510125,
+                  "periodic_p3": 0.544125
+                },
+                "target_percentile": 0.857875
+              },
+              "C4_zodiac_windows": {
+                "replicates": 16000,
+                "T_target": 1.4115332265121145,
+                "p": 0.2958565089681895,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -2.0347390128755496,
+                  "homophonic": -5.252928187378703,
+                  "periodic_p2": -2.3106746276829266,
+                  "periodic_p3": 1.4115332265121145
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.5896298251250001,
+                  "homophonic": -0.507875535625,
+                  "periodic_p2": -0.5322946780000001,
+                  "periodic_p3": -0.518723899375
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.029004788575609605,
+                  "homophonic": 0.026798665306948972,
+                  "periodic_p2": 0.025894308650456305,
+                  "periodic_p3": 0.02476732302036242
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9614613721537555,
+                  3.5949420976517437,
+                  4.086953575555166
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.5586875,
+                  "homophonic": 0.584875,
+                  "periodic_p2": 0.599375,
+                  "periodic_p3": 0.574375
+                },
+                "target_percentile": 0.7041875
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.14212499999999995
+          },
+          "Z13.circles_distinct+crosshair_null": {
+            "target_s": {
+              "monoalphabetic": -0.629688,
+              "homophonic": -0.514154,
+              "periodic_p2": -0.569157,
+              "periodic_p3": -0.506165
+            },
+            "target_cov": {
+              "monoalphabetic": 0.4167,
+              "homophonic": 1.0,
+              "periodic_p2": 0.75,
+              "periodic_p3": 0.5
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 16000,
+                "T_target": 2.447386220206697,
+                "p": 0.012061746140866195,
+                "p_corrected": 0.18092619211299293,
+                "pass": false,
+                "p_bonferroni_all_rows": 0.2171114305355915,
+                "z_target_by_config": {
+                  "monoalphabetic": 1.092239607283014,
+                  "homophonic": 2.447386220206697,
+                  "periodic_p2": 0.3164442547893961,
+                  "periodic_p3": 1.1175950947957325
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.7286659988124999,
+                  "homophonic": -0.6817368274999999,
+                  "periodic_p2": -0.5847366308125,
+                  "periodic_p3": -0.5477253895000002
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.09061930930953081,
+                  "homophonic": 0.06847420571234827,
+                  "periodic_p2": 0.04923341339493988,
+                  "periodic_p3": 0.037187340650950466
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.8142646116959973,
+                  2.5263948122068993,
+                  3.2029428634818604
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.377,
+                  "homophonic": 0.3650625,
+                  "periodic_p2": 0.496,
+                  "periodic_p3": 0.5395
+                },
+                "target_percentile": 0.988
+              },
+              "C2_profile": {
+                "replicates": 16000,
+                "T_target": 1.69710182774072,
+                "p": 0.18461346165864634,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -0.3328952049990858,
+                  "homophonic": 1.69710182774072,
+                  "periodic_p2": -0.6350504581853592,
+                  "periodic_p3": 0.760939252673689
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6182659550625001,
+                  "homophonic": -0.565884707875,
+                  "periodic_p2": -0.5489329944374999,
+                  "periodic_p3": -0.52787574925
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.034311232982557505,
+                  "homophonic": 0.030481793743553334,
+                  "periodic_p2": 0.03184629709628072,
+                  "periodic_p3": 0.028531514406328302
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9453088003094977,
+                  3.28110309768605,
+                  4.128592710466658
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.4743125,
+                  "homophonic": 0.5471875,
+                  "periodic_p2": 0.5576875,
+                  "periodic_p3": 0.5566875
+                },
+                "target_percentile": 0.8154375
+              },
+              "C3_english": {
+                "replicates": 16000,
+                "T_target": 1.4743185698702836,
+                "p": 0.24892194237860132,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -0.6496240759815473,
+                  "homophonic": 1.4743185698702836,
+                  "periodic_p2": -0.38535893873685745,
+                  "periodic_p3": 0.9945887127929969
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.6073480644374999,
+                  "homophonic": -0.5576224485,
+                  "periodic_p2": -0.5560647427500001,
+                  "periodic_p3": -0.5400074214375
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.03438902034033404,
+                  "homophonic": 0.029483755674205817,
+                  "periodic_p2": 0.033974188565378045,
+                  "periodic_p3": 0.03402654886607752
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9178362770899962,
+                  3.3112962126942387,
+                  4.0264230288380185
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.4815,
+                  "homophonic": 0.5763125,
+                  "periodic_p2": 0.53325,
+                  "periodic_p3": 0.552375
+                },
+                "target_percentile": 0.751125
+              },
+              "C4_zodiac_windows": {
+                "replicates": 16000,
+                "T_target": 0.4822111053947805,
+                "p": 0.7394537841384914,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "monoalphabetic": -1.3787492259850938,
+                  "homophonic": -0.23512839873763208,
+                  "periodic_p2": -1.4291729358755902,
+                  "periodic_p3": 0.4822111053947805
+                },
+                "null_s_mean": {
+                  "monoalphabetic": -0.5896203246875,
+                  "homophonic": -0.5079517459375,
+                  "periodic_p2": -0.5319331708750001,
+                  "periodic_p3": -0.518244917125
+                },
+                "null_s_sd": {
+                  "monoalphabetic": 0.02906088689469421,
+                  "homophonic": 0.026378158043855647,
+                  "periodic_p2": 0.026045713706574294,
+                  "periodic_p3": 0.025051096894813985
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.9597038175494801,
+                  3.561118201713075,
+                  4.374013709495829
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "monoalphabetic": 0.5521875,
+                  "homophonic": 0.588375,
+                  "periodic_p2": 0.6044375,
+                  "periodic_p3": 0.565625
+                },
+                "target_percentile": 0.2605625
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.24887499999999996
+          }
+        },
+        "control_runs": {
+          "C1_uniform": {
+            "file": "results/phase8/replication/phase5/controls_Z13_C1_uniform.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 31.240208251139165,
+              "cpu_hours_budget": 60,
+              "within": true
+            }
+          },
+          "C2_profile": {
+            "file": "results/phase8/replication/phase5/controls_Z13_C2_profile.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 35.404154400205556,
+              "cpu_hours_budget": 60,
+              "within": true
+            }
+          },
+          "C3_english": {
+            "file": "results/phase8/replication/phase5/controls_Z13_C3_english.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 34.9231466660025,
+              "cpu_hours_budget": 60,
+              "within": true
+            }
+          },
+          "C4_zodiac_windows": {
+            "file": "results/phase8/replication/phase5/controls_Z13_C4_zodiac_windows.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 34.484028028812226,
+              "cpu_hours_budget": 60,
+              "within": true
+            }
+          }
+        },
+        "discretionary_exceptions": [],
+        "statistically_promising": false,
+        "compatible_with_enciphered_language_all_variants": false
+      },
+      "Z32": {
+        "B": 2,
+        "B_sensitivity_all_counted_rows": 4,
+        "variants": {
+          "Z32.canonical": {
+            "target_s": {
+              "homophonic": -0.548203,
+              "periodic_p2": -0.679718,
+              "periodic_p3": -0.623302
+            },
+            "target_cov": {
+              "homophonic": 0.9375,
+              "periodic_p2": 0.9062,
+              "periodic_p3": 0.875
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 10000,
+                "T_target": 2.6900746092424113,
+                "p": 0.020097990200979902,
+                "p_corrected": 0.040195980401959805,
+                "pass": false,
+                "p_bonferroni_all_rows": 0.08039196080391961,
+                "z_target_by_config": {
+                  "homophonic": 2.6900746092424113,
+                  "periodic_p2": 1.0439380611977849,
+                  "periodic_p3": 0.6351338827994074
+                },
+                "null_s_mean": {
+                  "homophonic": -0.65243934,
+                  "periodic_p2": -0.7072171686,
+                  "periodic_p3": -0.6382984251000001
+                },
+                "null_s_sd": {
+                  "homophonic": 0.0387484940536112,
+                  "periodic_p2": 0.02634176262186296,
+                  "periodic_p3": 0.023611439266792163
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7677569429821213,
+                  3.0103423301250056,
+                  3.9696098612325073
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.5758,
+                  "periodic_p2": 0.4791,
+                  "periodic_p3": 0.5665
+                },
+                "target_percentile": 0.98
+              },
+              "C2_profile": {
+                "replicates": 10000,
+                "T_target": 1.2790360066048823,
+                "p": 0.2882711728827117,
+                "p_corrected": 0.5765423457654234,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": 0.013680224776519813,
+                  "periodic_p2": 1.2790360066048823,
+                  "periodic_p3": 0.08498176063359454
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5484562492,
+                  "periodic_p2": -0.7119570981,
+                  "periodic_p3": -0.625043599
+                },
+                "null_s_sd": {
+                  "homophonic": 0.018512064248731804,
+                  "periodic_p2": 0.025205778362390675,
+                  "periodic_p3": 0.020493797575093394
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7596414172214878,
+                  3.383010399308443,
+                  4.404062090946533
+                ],
+                "false_positive_rate_loo": 0.0004,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6492,
+                  "periodic_p2": 0.5011,
+                  "periodic_p3": 0.6278
+                },
+                "target_percentile": 0.7118
+              },
+              "C3_english": {
+                "replicates": 10000,
+                "T_target": 1.09332514052533,
+                "p": 0.35536446355364465,
+                "p_corrected": 0.7107289271072893,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.05616179730761257,
+                  "periodic_p2": 1.09332514052533,
+                  "periodic_p3": 0.13725649195218712
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5471831876000001,
+                  "periodic_p2": -0.7075565961,
+                  "periodic_p3": -0.6261383404
+                },
+                "null_s_sd": {
+                  "homophonic": 0.018158471574799447,
+                  "periodic_p2": 0.025462321379186276,
+                  "periodic_p3": 0.020664526388945278
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7584059676445907,
+                  3.3574294702539396,
+                  4.511502639107433
+                ],
+                "false_positive_rate_loo": 0.0002,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6583,
+                  "periodic_p2": 0.5129,
+                  "periodic_p3": 0.6225
+                },
+                "target_percentile": 0.6447
+              },
+              "C4_zodiac_windows": {
+                "replicates": 10000,
+                "T_target": 1.0829656885368644,
+                "p": 0.35526447355264473,
+                "p_corrected": 0.7105289471052895,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": 0.5284294864476482,
+                  "periodic_p2": 1.0829656885368644,
+                  "periodic_p3": 0.15266009660652774
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5613816151,
+                  "periodic_p2": -0.7069343024,
+                  "periodic_p3": -0.6264876763999999
+                },
+                "null_s_sd": {
+                  "homophonic": 0.024939212208979506,
+                  "periodic_p2": 0.025131269335753752,
+                  "periodic_p3": 0.02086777403404102
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7877955600051335,
+                  3.19998768568321,
+                  4.31884556795478
+                ],
+                "false_positive_rate_loo": 0.0002,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6536,
+                  "periodic_p2": 0.5028,
+                  "periodic_p3": 0.6225
+                },
+                "target_percentile": 0.6448
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.35529999999999995
+          },
+          "Z32.crosshair_null": {
+            "target_s": {
+              "homophonic": -0.550904,
+              "periodic_p2": -0.711179,
+              "periodic_p3": -0.618471
+            },
+            "target_cov": {
+              "homophonic": 0.7742,
+              "periodic_p2": 0.7419,
+              "periodic_p3": 0.9355
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 10000,
+                "T_target": 2.5929714124457757,
+                "p": 0.0244975502449755,
+                "p_corrected": 0.048995100489951,
+                "pass": false,
+                "p_bonferroni_all_rows": 0.097990200979902,
+                "z_target_by_config": {
+                  "homophonic": 2.5929714124457757,
+                  "periodic_p2": -0.46048079229408273,
+                  "periodic_p3": 0.632718251441611
+                },
+                "null_s_mean": {
+                  "homophonic": -0.6522094436,
+                  "periodic_p2": -0.6988712465000001,
+                  "periodic_p3": -0.6337414495999999
+                },
+                "null_s_sd": {
+                  "homophonic": 0.03906924816592769,
+                  "periodic_p2": 0.026728049694936352,
+                  "periodic_p3": 0.024134675371236865
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7614809393092916,
+                  3.0135287747506685,
+                  3.939717445436147
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.5938,
+                  "periodic_p2": 0.5094,
+                  "periodic_p3": 0.5952
+                },
+                "target_percentile": 0.9756
+              },
+              "C2_profile": {
+                "replicates": 10000,
+                "T_target": 0.02713732028023167,
+                "p": 0.829017098290171,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.15598739311718554,
+                  "periodic_p2": -0.4983660304277129,
+                  "periodic_p3": 0.02713732028023167
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5479907339000001,
+                  "periodic_p2": -0.6988267311,
+                  "periodic_p3": -0.6190310125
+                },
+                "null_s_sd": {
+                  "homophonic": 0.018676291986053487,
+                  "periodic_p2": 0.024785535421422825,
+                  "periodic_p3": 0.020636249055437657
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.751955232810837,
+                  3.4727781092887584,
+                  4.3251051238287435
+                ],
+                "false_positive_rate_loo": 0.0001,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6798,
+                  "periodic_p2": 0.5456,
+                  "periodic_p3": 0.6546
+                },
+                "target_percentile": 0.171
+              },
+              "C3_english": {
+                "replicates": 10000,
+                "T_target": 0.09246852753960216,
+                "p": 0.803919608039196,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.2445477283240448,
+                  "periodic_p2": -0.6263004371335567,
+                  "periodic_p3": 0.09246852753960216
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5464112058,
+                  "periodic_p2": -0.6956301801,
+                  "periodic_p3": -0.6204285254
+                },
+                "null_s_sd": {
+                  "homophonic": 0.018371850071110148,
+                  "periodic_p2": 0.024826455448703884,
+                  "periodic_p3": 0.021169639574521018
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7651353934980168,
+                  3.3471767504857612,
+                  4.447208630474486
+                ],
+                "false_positive_rate_loo": 0.0003,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6749,
+                  "periodic_p2": 0.5514,
+                  "periodic_p3": 0.6321
+                },
+                "target_percentile": 0.1961
+              },
+              "C4_zodiac_windows": {
+                "replicates": 10000,
+                "T_target": 0.3111312367999612,
+                "p": 0.7324267573242675,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": 0.3111312367999612,
+                  "periodic_p2": -0.6375299587657537,
+                  "periodic_p3": 0.07559289275454445
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5585913592,
+                  "periodic_p2": -0.6954750376,
+                  "periodic_p3": -0.620066734
+                },
+                "null_s_sd": {
+                  "homophonic": 0.024707770518530705,
+                  "periodic_p2": 0.02463250892617287,
+                  "periodic_p3": 0.021109577128917107
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7807090677174866,
+                  3.23144218458929,
+                  4.227800749155906
+                ],
+                "false_positive_rate_loo": 0.0001,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.675,
+                  "periodic_p2": 0.5509,
+                  "periodic_p3": 0.6346
+                },
+                "target_percentile": 0.2676
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.8039000000000001
+          },
+          "Z32.squares_merged": {
+            "target_s": {
+              "homophonic": -0.567654,
+              "periodic_p2": -0.716896,
+              "periodic_p3": -0.627025
+            },
+            "target_cov": {
+              "homophonic": 0.8125,
+              "periodic_p2": 0.8125,
+              "periodic_p3": 0.75
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 10000,
+                "T_target": 2.3321001272493334,
+                "p": 0.04279572042795721,
+                "p_corrected": 0.08559144085591441,
+                "pass": false,
+                "p_bonferroni_all_rows": 0.17118288171182883,
+                "z_target_by_config": {
+                  "homophonic": 2.3321001272493334,
+                  "periodic_p2": -0.3243805540351955,
+                  "periodic_p3": 0.5045797325383359
+                },
+                "null_s_mean": {
+                  "homophonic": -0.6576121153,
+                  "periodic_p2": -0.7081672652000001,
+                  "periodic_p3": -0.6390293536000001
+                },
+                "null_s_sd": {
+                  "homophonic": 0.03857386492496093,
+                  "periodic_p2": 0.02690893363186266,
+                  "periodic_p3": 0.023790796232759967
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7613786297810994,
+                  3.024762302865215,
+                  4.005379568546718
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.5816,
+                  "periodic_p2": 0.484,
+                  "periodic_p3": 0.5708
+                },
+                "target_percentile": 0.9573
+              },
+              "C2_profile": {
+                "replicates": 10000,
+                "T_target": -0.07870648615114681,
+                "p": 0.8705129487051295,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.5977377570254295,
+                  "periodic_p2": -0.2962829419323121,
+                  "periodic_p3": -0.07870648615114681
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5564666137000001,
+                  "periodic_p2": -0.7095025260000001,
+                  "periodic_p3": -0.6253880937
+                },
+                "null_s_sd": {
+                  "homophonic": 0.018716211530074033,
+                  "periodic_p2": 0.024954099455678388,
+                  "periodic_p3": 0.02079760360355215
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7623944154391514,
+                  3.4268800895804774,
+                  4.6005661709468315
+                ],
+                "false_positive_rate_loo": 0.0002,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6587,
+                  "periodic_p2": 0.5028,
+                  "periodic_p3": 0.6222
+                },
+                "target_percentile": 0.1295
+              },
+              "C3_english": {
+                "replicates": 10000,
+                "T_target": 0.031461267236086145,
+                "p": 0.821017898210179,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.7637984209433043,
+                  "periodic_p2": -0.5016882135303642,
+                  "periodic_p3": 0.031461267236086145
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5534406243,
+                  "periodic_p2": -0.7039791546,
+                  "periodic_p3": -0.6276905467
+                },
+                "null_s_sd": {
+                  "homophonic": 0.018608804771350882,
+                  "periodic_p2": 0.02574675874704031,
+                  "periodic_p3": 0.02115447845777109
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7521538350380798,
+                  3.3499663286131356,
+                  4.5421564465326245
+                ],
+                "false_positive_rate_loo": 0.0004,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6418,
+                  "periodic_p2": 0.5073,
+                  "periodic_p3": 0.6039
+                },
+                "target_percentile": 0.179
+              },
+              "C4_zodiac_windows": {
+                "replicates": 10000,
+                "T_target": -0.029221967239084257,
+                "p": 0.8736126387361264,
+                "p_corrected": 1.0,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.26715590133204,
+                  "periodic_p2": -0.3895800379510191,
+                  "periodic_p3": -0.029221967239084257
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5609103982000001,
+                  "periodic_p2": -0.7068927107,
+                  "periodic_p3": -0.6264262594
+                },
+                "null_s_sd": {
+                  "homophonic": 0.02524219665886575,
+                  "periodic_p2": 0.02567710951672947,
+                  "periodic_p3": 0.020489400836754025
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7851822529659875,
+                  3.269337898413707,
+                  4.525027636609706
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6514,
+                  "periodic_p2": 0.5143,
+                  "periodic_p3": 0.6174
+                },
+                "target_percentile": 0.1264
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.821
+          },
+          "Z32.crosshair_null+squares_merged": {
+            "target_s": {
+              "homophonic": -0.570198,
+              "periodic_p2": -0.663994,
+              "periodic_p3": -0.631476
+            },
+            "target_cov": {
+              "homophonic": 0.7742,
+              "periodic_p2": 0.8387,
+              "periodic_p3": 0.8065
+            },
+            "families": {
+              "C1_uniform": {
+                "replicates": 10000,
+                "T_target": 2.2064953434277688,
+                "p": 0.051394860513948606,
+                "p_corrected": 0.10278972102789721,
+                "pass": false,
+                "p_bonferroni_all_rows": 0.20557944205579443,
+                "z_target_by_config": {
+                  "homophonic": 2.2064953434277688,
+                  "periodic_p2": 1.3363921520651711,
+                  "periodic_p3": 0.12444864938654374
+                },
+                "null_s_mean": {
+                  "homophonic": -0.656855609,
+                  "periodic_p2": -0.7000859501000001,
+                  "periodic_p3": -0.6344803306
+                },
+                "null_s_sd": {
+                  "homophonic": 0.03927386896968395,
+                  "periodic_p2": 0.027007005424437742,
+                  "periodic_p3": 0.024141126599681585
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7577010373452,
+                  3.0387519389965334,
+                  4.216456103641106
+                ],
+                "false_positive_rate_loo": 0.0004,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.5917,
+                  "periodic_p2": 0.5037,
+                  "periodic_p3": 0.5992
+                },
+                "target_percentile": 0.9487
+              },
+              "C2_profile": {
+                "replicates": 10000,
+                "T_target": 1.3281424325081304,
+                "p": 0.26877312268773124,
+                "p_corrected": 0.5375462453754625,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.7571668396749817,
+                  "periodic_p2": 1.3281424325081304,
+                  "periodic_p3": -0.5548637865767793
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5557880736,
+                  "periodic_p2": -0.6967784164999999,
+                  "periodic_p3": -0.6199845472000001
+                },
+                "null_s_sd": {
+                  "homophonic": 0.019031375444526183,
+                  "periodic_p2": 0.02468441313036603,
+                  "periodic_p3": 0.020710403306181235
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7537111132333442,
+                  3.37001038041699,
+                  4.509417971436715
+                ],
+                "false_positive_rate_loo": 0.0003,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6741,
+                  "periodic_p2": 0.543,
+                  "periodic_p3": 0.6411
+                },
+                "target_percentile": 0.7313
+              },
+              "C3_english": {
+                "replicates": 10000,
+                "T_target": 1.161272552983632,
+                "p": 0.32356764323567644,
+                "p_corrected": 0.6471352864713529,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.892832403106035,
+                  "periodic_p2": 1.161272552983632,
+                  "periodic_p3": -0.41038534596974136
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5534259485,
+                  "periodic_p2": -0.6927969342,
+                  "periodic_p3": -0.6226279929
+                },
+                "null_s_sd": {
+                  "homophonic": 0.01878521819061718,
+                  "periodic_p2": 0.024802906196307897,
+                  "periodic_p3": 0.021560241336327793
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.7534788751910351,
+                  3.407587104816457,
+                  4.446432237592133
+                ],
+                "false_positive_rate_loo": 0.0002,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6716,
+                  "periodic_p2": 0.5487,
+                  "periodic_p3": 0.63
+                },
+                "target_percentile": 0.6765
+              },
+              "C4_zodiac_windows": {
+                "replicates": 10000,
+                "T_target": 1.271349317320828,
+                "p": 0.2872712728727127,
+                "p_corrected": 0.5745425457454254,
+                "pass": false,
+                "p_bonferroni_all_rows": 1.0,
+                "z_target_by_config": {
+                  "homophonic": -0.48061658224988396,
+                  "periodic_p2": 1.271349317320828,
+                  "periodic_p3": -0.539158809332115
+                },
+                "null_s_mean": {
+                  "homophonic": -0.5583091861,
+                  "periodic_p2": -0.69560335,
+                  "periodic_p3": -0.620236213
+                },
+                "null_s_sd": {
+                  "homophonic": 0.024736586999028438,
+                  "periodic_p2": 0.024862836334086213,
+                  "periodic_p3": 0.020846894839617634
+                },
+                "null_T_quantiles_50_99_999": [
+                  0.777439546284896,
+                  3.2309201943251398,
+                  4.160159298242655
+                ],
+                "false_positive_rate_loo": 0.0,
+                "share_meaningful_looking_cov_ge_0.80": {
+                  "homophonic": 0.6724,
+                  "periodic_p2": 0.5382,
+                  "periodic_p3": 0.6345
+                },
+                "target_percentile": 0.7128
+              }
+            },
+            "all_families_pass": false,
+            "compatibility_pass_C1_C2": false,
+            "share_C3_ge_target": 0.3235
+          }
+        },
+        "control_runs": {
+          "C1_uniform": {
+            "file": "results/phase8/replication/phase5/controls_Z32_C1_uniform.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 47.80547200860639,
+              "cpu_hours_budget": 110,
+              "within": true
+            }
+          },
+          "C2_profile": {
+            "file": "results/phase8/replication/phase5/controls_Z32_C2_profile.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 52.45378070440528,
+              "cpu_hours_budget": 110,
+              "within": true
+            }
+          },
+          "C3_english": {
+            "file": "results/phase8/replication/phase5/controls_Z32_C3_english.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 53.31545767883445,
+              "cpu_hours_budget": 110,
+              "within": true
+            }
+          },
+          "C4_zodiac_windows": {
+            "file": "results/phase8/replication/phase5/controls_Z32_C4_zodiac_windows.json",
+            "status": "complete",
+            "git": {
+              "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+              "dirty": false
+            },
+            "budget": {
+              "cpu_hours": 56.970008719480276,
+              "cpu_hours_budget": 110,
+              "within": true
+            }
+          }
+        },
+        "discretionary_exceptions": [],
+        "statistically_promising": false,
+        "compatible_with_enciphered_language_all_variants": false
+      }
+    }
+  }
+}

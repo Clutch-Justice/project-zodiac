@@ -1,0 +1,17 @@
+experiment: phase8_report
+output: phase8/report_build.json
+budget_seconds: 120
+report: reports/phase8_review_replication.md
+compare: results/phase8/compare.json
+review_checks: results/phase8/review_checks.json
+findings: registers/review_findings.csv
+attempt1_collect: results/phase8/replication_attempt1/collect_build.json
+analyses:
+  original: results/phase5/analysis.json
+  reptargets_origcontrols: results/phase8/replication/phase5/analysis_reptargets_origcontrols.json
+  reptargets_repcontrols: results/phase8/replication/phase5/analysis_reptargets_repcontrols.json
+deterministic_explanations:
+  environment.json: "The original environment record (Phase 0) predates pillow being pinned in Phase 1; the replication lists it. The original record is stale (finding P8-REP-01)."
+  phase0/env_migration_diff.json: "This seed-0 step compares Phase 0 simulation results with a baseline; in the replication those simulations ran with the new seed, so differences are expected. It should have been classed as stochastic-by-input."
+  phase0/prior_rerun.json: "Only ledger bookkeeping fields differ (each checkout's own ledger). The prior AI package re-ran byte-identically in both runs."
+  phase1/build_transcriptions.json: "Only file hashes differ, because each transcription file embeds its build time and commit. The rebuilt transcriptions are identical after removing those fields (transcriptions/*.json rows)."
