@@ -81,3 +81,10 @@ phase6: test
 phase7: test
 	$(PY) experiments/phase7_audit.py --seed 0 --config configs/phase7/audit.yaml
 	$(PY) experiments/phase7_report.py --seed 0 --config configs/phase7/report.yaml
+
+phase8-claims:
+	$(PY) experiments/phase8_claims.py --seed 0 --config configs/phase8/claims.yaml
+
+phase8-compare:
+	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/analysis_repcontrols.yaml
+	$(PY) experiments/phase8_compare.py --seed 0 --config configs/phase8/compare.yaml

@@ -1,0 +1,26 @@
+# Phase 8 replication copy of configs/phase2/blind_windows.yaml (configs/phase8/protocol.yaml); only the lines marked P8 differ.
+experiment: phase2_blind_windows
+output: phase8/replication/phase2/blind_windows.json   # P8
+budget_seconds: 7200   # P8: 4-core runner
+# BLIND test (CLAUDE.md Phase 2): every window of 13 and 32 symbols from the solved part of Z408 and
+# from Z340 is solved with no plaintext or key information; truth is used only to score results.
+# Solver: annealed Gibbs homophonic solver + Brown 5-gram model; settings frozen from the
+# calibration run on held-out English.
+corpus_result: results/phase2/corpus_lm.json
+calibration_result: results/phase8/replication/phase2/solver_calibration.json   # P8
+reproduce_result: results/phase2/reproduce.json
+keyviz_dir: sources/published/doranchak-zodiac-cipher-key-visualizer
+z408: {ct: z408.txt, pt: z408-pt.txt, solved_length: 390}
+z340: {ct: z340.txt, pt: z340-pt.txt}
+# Conditions. Z340_reading_order gives the solver the published transposition (method knowledge,
+# not key knowledge): it is labelled PARTLY BLIND. Z340_as_written gives nothing: the true letters
+# in that order are not readable English, which is what an unknown transposition looks like.
+conditions: [Z408_as_written, Z340_reading_order, Z340_as_written]
+window_lengths: [13, 32]
+full_length: true                 # also solve each full text once (long-class settings)
+n_jobs: 4   # P8: 4-core runner
+# Z408 windows touching an unresolved source disagreement (1-based positions) are flagged.
+z408_flag_positions: [42, 106, 265, 353]
+# Definitions fixed before the run:
+confident_rule: "best per-character score >= median per-character score of held-out English windows of the same length (corpus_lm result) AND at least half the restarts ended at the same best plaintext"
+wrong_rule: "character accuracy < 0.5"

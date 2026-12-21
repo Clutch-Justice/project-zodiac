@@ -1,0 +1,13 @@
+experiment: phase5_analysis
+output: phase8/replication/phase5/analysis_reptargets_origcontrols.json
+budget_seconds: 1800
+# Phase 8 confirmatory re-run (configs/phase8/protocol.yaml), run INSIDE the replication worktree: replicated targets
+# (the worktree's results/phase5/targets.json) against the original controls.
+# Identical to configs/phase5/analysis.yaml except the input paths.
+targets_result: results/phase5/targets.json
+meaningful_cov_threshold: 0.80
+discretionary_exceptions: []
+ledger_phases: ['pre-0 (external)', '0', '5']   # P8: denominator as at Phase 5 (rows added in Phases 6-8 excluded)
+controls_results:
+  Z13: {C1_uniform: results/phase5/controls_Z13_C1_uniform.json, C2_profile: results/phase5/controls_Z13_C2_profile.json, C3_english: results/phase5/controls_Z13_C3_english.json, C4_zodiac_windows: results/phase5/controls_Z13_C4_zodiac_windows.json}
+  Z32: {C1_uniform: results/phase5/controls_Z32_C1_uniform.json, C2_profile: results/phase5/controls_Z32_C2_profile.json, C3_english: results/phase5/controls_Z32_C3_english.json, C4_zodiac_windows: results/phase5/controls_Z32_C4_zodiac_windows.json}

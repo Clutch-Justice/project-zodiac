@@ -1,0 +1,7 @@
+# Phase 8 replication copy of configs/phase5/chunk.yaml (configs/phase8/protocol.yaml); only the lines marked P8 differ.
+experiment: phase5_controls_chunk
+mode: chunk
+output: phase5/chunks/_unused.json   # the script names chunk files from --cipher/--family/--variant/--part/--parts
+budget_seconds: 21000                # wall; GitHub's hard limit per job is 6 h. The preregistered budget is CPU time (merge result).
+task_size: 25
+seed_offset: 1000003   # P8

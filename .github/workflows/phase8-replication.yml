@@ -1,0 +1,152 @@
+# Phase 8: replication of the control-only heavy steps on fresh runners, with new seeds
+# (original seed + 1000003; configs/phase8/protocol.yaml). No Z13/Z32 sequence is solved here.
+# Triggered by pushing branch run/phase8-replication. Merged files are pushed to branch results/phase8-replication.
+name: phase8-replication
+on:
+  push:
+    branches: [run/phase8-replication]
+permissions:
+  contents: write
+env:
+  P8_OFFSET: "1000003"
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(python3 -c 'import json;print(json.dumps(json.load(open("configs/phase5/actions_matrix.json"))))')" >> "$GITHUB_OUTPUT"
+  phase2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/phase8/actions/prepare_inputs.yaml
+      - run: python experiments/phase2_solver_calibration.py --seed $((20261213 + P8_OFFSET)) --config configs/phase8/actions/phase2_solver_calibration.yaml
+      - run: python experiments/phase2_blind_windows.py --seed $((20261214 + P8_OFFSET)) --config configs/phase8/actions/phase2_blind_windows.yaml
+        if: ${{ !cancelled() }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: p8-phase2
+          path: results/phase8/replication/phase2/
+          retention-days: 90
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - run: python experiments/phase5_controls.py --config configs/phase8/actions/phase5_gate.yaml --seed $((2026122103 + P8_OFFSET)) --n-jobs 4
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: p8-gate
+          path: results/phase8/replication/phase5/solver_gate_amendment1.json
+          retention-days: 90
+  chunk:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - name: Solve chunk (replication seed)
+        run: |
+          SEED=$(python -c "import sys; sys.path.insert(0,'experiments'); import phase5_controls as c; from zodiac import phase5 as P; print(c.family_seed(P.load_prereg(), '${{ matrix.cipher }}', '${{ matrix.family }}') + ${P8_OFFSET})")
+          python experiments/phase5_controls.py --config configs/phase8/actions/phase5_chunk.yaml --seed "$SEED" --cipher "${{ matrix.cipher }}" --family "${{ matrix.family }}" --variant "${{ matrix.variant }}" --part ${{ matrix.part }} --parts ${{ matrix.parts }} --n-jobs 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p8-chunk-${{ matrix.cipher }}-${{ matrix.family }}-${{ matrix.variant }}-p${{ matrix.part }}of${{ matrix.parts }}
+          path: results/phase5/chunks/
+          retention-days: 90
+  admissibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - run: python experiments/phase5_admissibility.py --config configs/phase8/actions/phase5_admissibility_controls.yaml --seed $((2026122140 + P8_OFFSET))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p8-admissibility
+          path: results/phase8/replication/phase5/admissibility_controls.json
+          retention-days: 90
+  merge:
+    needs: [chunk, admissibility, phase2, gate]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p8-chunk-*
+          merge-multiple: true
+          path: results/phase5/chunks
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: p8-phase2
+          path: results/phase8/replication/phase2
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: p8-gate
+          path: results/phase8/replication/phase5
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: p8-admissibility
+          path: results/phase8/replication/phase5
+      - name: Merge and check completeness
+        run: |
+          fail=0
+          for c in Z13 Z32; do for f in C1_uniform C2_profile C3_english C4_zodiac_windows; do
+            python experiments/phase5_controls.py --config configs/phase8/actions/phase5_merge.yaml --seed 0 --cipher $c --family $f || fail=1
+          done; done
+          echo "fail=$fail" >> "$GITHUB_ENV"
+      - name: Push results branch (merged files only)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B results/phase8-replication
+          git add -f results/phase8/replication/
+          git commit -m "Actions: phase8 replication (run ${{ github.run_id }}, commit ${{ github.sha }}, fail=${{ env.fail }})"
+          git push -f origin results/phase8-replication
+      - run: test "${{ env.fail }}" = "0"

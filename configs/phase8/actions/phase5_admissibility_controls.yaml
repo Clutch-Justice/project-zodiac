@@ -1,0 +1,6 @@
+# Phase 8 replication copy of configs/phase5/admissibility_controls.yaml (configs/phase8/protocol.yaml); only the lines marked P8 differ.
+experiment: phase5_admissibility_controls
+side: controls
+output: phase8/replication/phase5/admissibility_controls.json   # P8
+budget_seconds: 21000
+meaningful_cov_threshold: 0.80

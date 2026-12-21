@@ -1,0 +1,8 @@
+# Phase 8 replication copy of configs/phase5/merge.yaml (configs/phase8/protocol.yaml); only the lines marked P8 differ.
+experiment: phase5_controls_merge
+mode: merge
+output: phase5/_unused.json          # the script writes results/phase5/controls_<cipher>_<family>.json
+budget_seconds: 1800
+sample_top: 20
+seed_offset: 1000003   # P8
+merged_dir: phase8/replication/phase5   # P8

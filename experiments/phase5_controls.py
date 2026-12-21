@@ -75,7 +75,7 @@ def main() -> None:
         out = args.chunk_dir / f"{args.cipher}_{args.family}_{args.variant}_p{args.part}of{args.parts}.json"
     elif mode == "merge":
         cfg = {**cfg, "cipher": args.cipher, "family": args.family}
-        out = RESULTS / "phase5" / f"controls_{args.cipher}_{args.family}.json"
+        out = RESULTS / cfg.get("merged_dir", "phase5") / f"controls_{args.cipher}_{args.family}.json"
     else:
         out = None
     with Run(f"phase5_{mode}", args, cfg, out_path=out) as run:
@@ -184,9 +184,10 @@ def chunk(run, cfg, pr, ctx, args, n_jobs):
     seq = P.load_variants(pr, cipher)[vid]
     n = cfg.get("replicates_override") or pr["replicates_per_family"][cipher]
     lo, hi = args.part * n // args.parts, (args.part + 1) * n // args.parts
-    seed = family_seed(pr, cipher, fam)
+    # seed_offset is 0 for the confirmatory run; Phase 8 replication sets it in its own config (configs/phase8/).
+    seed = family_seed(pr, cipher, fam) + cfg.get("seed_offset", 0)
     if args.seed != seed:
-        raise ValueError(f"--seed must be the preregistered family seed {seed} for {cipher}/{fam}")
+        raise ValueError(f"--seed must be {seed} for {cipher}/{fam} (preregistered family seed + seed_offset)")
     tasks = [{"prereg": pr, "ctx": ctx, "family": fam, "variant_seq": seq, "variant_index": vi, "cipher": cipher,
               "configs": pr["configurations"][cipher], "replicates": ch, "seed": seed}
              for ch in chunks(list(range(lo, hi)), cfg["task_size"])]
@@ -226,7 +227,7 @@ def merge(run, cfg, pr, args):
             problems.append(f"{fpath.name}: dirty working tree")
         if r["prereg_sha256"] != P.PREREG_SHA256 or r["amendments_applied"] != pr["amendments_applied"]:
             problems.append(f"{fpath.name}: preregistration or amendments differ")
-        if r["seed"] != family_seed(pr, cipher, fam) or r["n_total"] != n:
+        if r["seed"] != family_seed(pr, cipher, fam) + cfg.get("seed_offset", 0) or r["n_total"] != n:
             problems.append(f"{fpath.name}: seed or replicate count differs")
         commits.add(m["git"]["commit"])
         cpu += r["cpu_seconds"]

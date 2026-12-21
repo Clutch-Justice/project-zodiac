@@ -1,0 +1,18 @@
+# Phase 8 replication copy of configs/phase5/gate_amendment1.yaml (configs/phase8/protocol.yaml); only the lines marked P8 differ.
+experiment: phase5_gate
+mode: gate
+output: phase8/replication/phase5/solver_gate_amendment1.json   # P8
+budget_seconds: 21000
+# Amendment 1 gate (PREREGISTRATION.md section 13): every preregistered configuration, C3 controls enciphered
+# by that configuration and matched to the cipher's canonical variant, fresh seed 2026122103 (not used before).
+# Stop rule: if any configuration is below the threshold, no controls or targets are run.
+replicates: 200
+threshold: 0.9
+gate_configs:
+  - {cipher: Z13, family: monoalphabetic}
+  - {cipher: Z13, family: homophonic}
+  - {cipher: Z13, family: periodic_p2}
+  - {cipher: Z13, family: periodic_p3}
+  - {cipher: Z32, family: homophonic}
+  - {cipher: Z32, family: periodic_p2}
+  - {cipher: Z32, family: periodic_p3}

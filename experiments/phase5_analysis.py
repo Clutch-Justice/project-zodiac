@@ -27,6 +27,9 @@ def main() -> None:
         targets = tg["result"]["targets"]
         rows = ledger.read_rows()
         ledger.validate(rows)
+        if cfg.get("ledger_phases"):  # Phase 8 replication: use the denominator as it stood at Phase 5
+            rows = [r for r in rows if r["phase"] in cfg["ledger_phases"]]
+            run.result["ledger_phases"] = cfg["ledger_phases"]
         out = {}
         for cipher in ["Z13", "Z32"]:
             counted = [r for r in rows if r["cipher"] == cipher and r["counts_toward_denominator"] == "1"]

@@ -1,0 +1,27 @@
+# Phase 8 replication copy of configs/phase2/solver_calibration.yaml (configs/phase8/protocol.yaml); only the lines marked P8 differ.
+experiment: phase2_solver_calibration
+output: phase8/replication/phase2/solver_calibration.json   # P8
+budget_seconds: 7200   # P8: 4-core runner
+# Solver settings are chosen here, on held-out Brown English only (never on Z408/Z340), and frozen
+# for the blind test. Text is enciphered with random homophonic keys: homophones per letter in
+# proportion to English letter frequency, homophone chosen uniformly at random per letter.
+corpus_result: results/phase2/corpus_lm.json
+corpus_file: corpora/brown_raw/brown.zip
+n_symbols: 54                     # same symbol count as Z408's key
+n_jobs: 4   # P8: 4-core runner
+classes:
+  short:
+    lengths: [13, 32]
+    windows_per_length: 100
+    restarts: 20
+    sweeps: 100
+  long:
+    lengths: [390]
+    windows_per_length: 8
+    restarts: 12
+    sweeps: 300
+tau_end: 0.0025                   # temperature per character at the last sweep (log10 units)
+tau_start_grid: [0.02, 0.05]      # temperature per character at the first sweep
+# Selection rule (per class): the tau_start with the highest share of runs whose best score is at
+# least the true plaintext's score (search adequacy); ties go to the higher mean accuracy, then to
+# the first grid value.
