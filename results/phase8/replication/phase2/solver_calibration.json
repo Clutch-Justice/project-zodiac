@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "experiment": "phase2_solver_calibration",
+    "config_file": "configs/phase8/actions/phase2_solver_calibration.yaml",
+    "config_hash": "118bfcd13b4be160383b60e2538b8ed928e7b5f2bd8b483b9a0ed57ad4b6ffe3",
+    "seed": 21261216,
+    "git": {
+      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T02:59:33+00:00",
+    "budget_seconds": 7200.0,
+    "end_utc": "2026-12-21T03:06:01+00:00",
+    "wall_clock_seconds": 388.681,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase2_solver_calibration",
+    "output": "phase8/replication/phase2/solver_calibration.json",
+    "budget_seconds": 7200,
+    "corpus_result": "results/phase2/corpus_lm.json",
+    "corpus_file": "corpora/brown_raw/brown.zip",
+    "n_symbols": 54,
+    "n_jobs": 4,
+    "classes": {
+      "short": {
+        "lengths": [
+          13,
+          32
+        ],
+        "windows_per_length": 100,
+        "restarts": 20,
+        "sweeps": 100
+      },
+      "long": {
+        "lengths": [
+          390
+        ],
+        "windows_per_length": 8,
+        "restarts": 12,
+        "sweeps": 300
+      }
+    },
+    "tau_end": 0.0025,
+    "tau_start_grid": [
+      0.02,
+      0.05
+    ]
+  },
+  "result": {
+    "label": "OBSERVATION (held-out English, random homophonic keys; no Zodiac data)",
+    "homophones_per_letter": {
+      "A": 4,
+      "B": 1,
+      "C": 2,
+      "D": 2,
+      "E": 5,
+      "F": 1,
+      "G": 1,
+      "H": 3,
+      "I": 3,
+      "J": 1,
+      "K": 1,
+      "L": 2,
+      "M": 2,
+      "N": 3,
+      "O": 4,
+      "P": 1,
+      "Q": 1,
+      "R": 3,
+      "S": 3,
+      "T": 4,
+      "U": 2,
+      "V": 1,
+      "W": 1,
+      "X": 1,
+      "Y": 1,
+      "Z": 1
+    },
+    "by_class": {
+      "short": {
+        "grid": {
+          "0.02": {
+            "all": {
+              "n": 200,
+              "mean_char_accuracy": 0.08475961538461538,
+              "median_char_accuracy": 0.07692307692307693,
+              "exact": 0,
+              "exact_rate": 0.0,
+              "exact_ci95": [
+                0.0,
+                0.018845326377266575
+              ],
+              "search_adequate": 189,
+              "search_adequate_rate": 0.945,
+              "truth_rank1_rate": 0.055
+            },
+            "13": {
+              "n": 100,
+              "mean_char_accuracy": 0.08076923076923076,
+              "median_char_accuracy": 0.07692307692307693,
+              "exact": 0,
+              "exact_rate": 0.0,
+              "exact_ci95": [
+                0.0,
+                0.03699349820698568
+              ],
+              "search_adequate": 96,
+              "search_adequate_rate": 0.96,
+              "truth_rank1_rate": 0.04
+            },
+            "32": {
+              "n": 100,
+              "mean_char_accuracy": 0.08875,
+              "median_char_accuracy": 0.0625,
+              "exact": 0,
+              "exact_rate": 0.0,
+              "exact_ci95": [
+                0.0,
+                0.03699349820698568
+              ],
+              "search_adequate": 93,
+              "search_adequate_rate": 0.93,
+              "truth_rank1_rate": 0.07
+            }
+          },
+          "0.05": {
+            "all": {
+              "n": 200,
+              "mean_char_accuracy": 0.08210336538461538,
+              "median_char_accuracy": 0.0625,
+              "exact": 0,
+              "exact_rate": 0.0,
+              "exact_ci95": [
+                0.0,
+                0.018845326377266575
+              ],
+              "search_adequate": 196,
+              "search_adequate_rate": 0.98,
+              "truth_rank1_rate": 0.02
+            },
+            "13": {
+              "n": 100,
+              "mean_char_accuracy": 0.09076923076923078,
+              "median_char_accuracy": 0.07692307692307693,
+              "exact": 0,
+              "exact_rate": 0.0,
+              "exact_ci95": [
+                0.0,
+                0.03699349820698568
+              ],
+              "search_adequate": 97,
+              "search_adequate_rate": 0.97,
+              "truth_rank1_rate": 0.03
+            },
+            "32": {
+              "n": 100,
+              "mean_char_accuracy": 0.0734375,
+              "median_char_accuracy": 0.0625,
+              "exact": 0,
+              "exact_rate": 0.0,
+              "exact_ci95": [
+                0.0,
+                0.03699349820698568
+              ],
+              "search_adequate": 99,
+              "search_adequate_rate": 0.99,
+              "truth_rank1_rate": 0.01
+            }
+          }
+        },
+        "chosen_tau_start": 0.05,
+        "samples": [
+          {
+            "L": 13,
+            "truth": "ETTERSECURITY",
+            "best": "THEOTHERATION",
+            "acc": 0.15384615384615385
+          },
+          {
+            "L": 13,
+            "truth": "SEDFORILLUSTR",
+            "best": "THEYREALLYTHE",
+            "acc": 0.15384615384615385
+          },
+          {
+            "L": 13,
+            "truth": "ANDAFADJACENT",
+            "best": "EPRESENTEREST",
+            "acc": 0.15384615384615385
+          },
+          {
+            "L": 13,
+            "truth": "ERLYOFSCOTLAN",
+            "best": "TIONSFORTHERE",
+            "acc": 0.07692307692307693
+          },
+          {
+            "L": 13,
+            "truth": "RMORANDIDIDNT",
+            "best": "ETHEBASISISAN",
+            "acc": 0.15384615384615385
+          },
+          {
+            "L": 13,
+            "truth": "EROFTHEWALDOR",
+            "best": "THELABORATORS",
+            "acc": 0.07692307692307693
+          },
+          {
+            "L": 13,
+            "truth": "GOODBYEALFRED",
+            "best": "OFTHEFOUNDTOT",
+            "acc": 0.0
+          },
+          {
+            "L": 13,
+            "truth": "ATASTROPHICAL",
+            "best": "INTOTHEREINTH",
+            "acc": 0.15384615384615385
+          },
+          {
+            "L": 13,
+            "truth": "YEESCONTRIBUT",
+            "best": "OTHERMORETHAT",
+            "acc": 0.07692307692307693
+          },
+          {
+            "L": 13,
+            "truth": "TSINTHECAUCAS",
+            "best": "ECHILDRENDENT",
+            "acc": 0.0
+          },
+          {
+            "L": 13,
+            "truth": "THEPOSSIBILIT",
+            "best": "HEOTHERINTOTH",
+            "acc": 0.07692307692307693
+          },
+          {
+            "L": 13,
+            "truth": "ANOXIDATIONPO",
+            "best": "RACTERILIZATI",
+            "acc": 0.07692307692307693
+          }
+        ]
+      },
+      "long": {
+        "grid": {
+          "0.02": {
+            "all": {
+              "n": 8,
+              "mean_char_accuracy": 0.9977564102564103,
+              "median_char_accuracy": 1.0,
+              "exact": 5,
+              "exact_rate": 0.625,
+              "exact_ci95": [
+                0.30574239460262737,
+                0.8631557141764026
+              ],
+              "search_adequate": 8,
+              "search_adequate_rate": 1.0,
+              "truth_rank1_rate": 0.625
+            },
+            "390": {
+              "n": 8,
+              "mean_char_accuracy": 0.9977564102564103,
+              "median_char_accuracy": 1.0,
+              "exact": 5,
+              "exact_rate": 0.625,
+              "exact_ci95": [
+                0.30574239460262737,
+                0.8631557141764026
+              ],
+              "search_adequate": 8,
+              "search_adequate_rate": 1.0,
+              "truth_rank1_rate": 0.625
+            }
+          },
+          "0.05": {
+            "all": {
+              "n": 8,
+              "mean_char_accuracy": 0.9977564102564103,
+              "median_char_accuracy": 1.0,
+              "exact": 5,
+              "exact_rate": 0.625,
+              "exact_ci95": [
+                0.30574239460262737,
+                0.8631557141764026
+              ],
+              "search_adequate": 8,
+              "search_adequate_rate": 1.0,
+              "truth_rank1_rate": 0.625
+            },
+            "390": {
+              "n": 8,
+              "mean_char_accuracy": 0.9977564102564103,
+              "median_char_accuracy": 1.0,
+              "exact": 5,
+              "exact_rate": 0.625,
+              "exact_ci95": [
+                0.30574239460262737,
+                0.8631557141764026
+              ],
+              "search_adequate": 8,
+              "search_adequate_rate": 1.0,
+              "truth_rank1_rate": 0.625
+            }
+          }
+        },
+        "chosen_tau_start": 0.02,
+        "samples": [
+          {
+            "L": 390,
+            "truth": "ONEABOUTTHEMEXCEPTTHATWEMUSTLEARNTORECOGNIZEWHENITISTHEYRATHERTHANPRETEXTSFORTHEMTHATARECAUSINGTHETROUBLEANDDOEVERYTHINGPOSSIBLETONURTURETHEHEALTHYPERSONALITIESTHATWILLPREVENTTHEDEVELOPMENTOFSUCHDEFICIENCIESWHILETHEPERSONALITYFACTORSTHATAGGRAVATEINTERFAITHCONFLICTMAYBEPERENNIALNATIONALISMISMOREVARIABLETHESPECIFICINSTANCEIHAVEINMINDISTHEAFROASIANVERSIONWHICHHASGAINEDPROMINENCEONLYINTHISSE",
+            "best": "ONEABOUTTHEMENCEPTTHATWEMUSTLEARNTORECOGNIZEWHENITISTHEYRATHERTHANPRETENTSFORTHEMTHATARECAUSINGTHETROUBLEANDDOEVERYTHINGPOSSIBLETONURTURETHEHEALTHYPERSONALITIESTHATWILLPREVENTTHEDEVELOPMENTOFSUCHDEFICIENCIESWHILETHEPERSONALITYFACTORSTHATAGGRAVATEINTERFAITHCONFLICTMAYBEPERENNIALNATIONALISMISMOREVARIABLETHESPECIFICINSTANCEIHAVEINMINDISTHEAFROASIANVERSIONWHICHHASGAINEDPROMINENCEONLYINTHISSE",
+            "acc": 0.9948717948717949
+          },
+          {
+            "L": 390,
+            "truth": "HEHOPESANDDREAMSOFEDUCATORSBUDGETMAKINGADJUSTSTHEMTOTHECOLDREALITIESOFDOLLARSANDCENTSWHENTHEBUDGETGOESTOTRUSTEESFORAPPROVALITISTHEPRESIDENTSBUDGETTOWHICHHISFAITHANDCREDITARECOMMITTEDITSPRINCIPALFEATURESSHOULDBEAPRODUCTOFHISMOSTCONSIDEREDJUDGMENTHECANNOTOFCOURSEEXAMINEEACHPROPOSALFROMSCRATCHHEREVIEWSANDSHAPESTHEWORKOFOTHERSTOMOLDASINGLEJOINTPRODUCTTHATWILLBESTPROMOTETHEAIMSOFTHEINSTITUTIO",
+            "best": "HEHOPESANDDREAMSOFEDUCATORSBUDGETMAKINGADJUSTSTHEMTOTHECOLDREALITIESOFDOLLARSANDCENTSWHENTHEBUDGETGOESTOTRUSTEESFORAPPROVALITISTHEPRESIDENTSBUDGETTOWHICHHISFAITHANDCREDITARECOMMITTEDITSPRINCIPALFEATURESSHOULDBEAPRODUCTOFHISMOSTCONSIDEREDJUDGMENTHECANNOTOFCOURSEEXAMINEEACHPROPOSALFROMSCRATCHHEREVIEWSANDSHAPESTHEWORKOFOTHERSTOMOLDASINGLEJOINTPRODUCTTHATWILLBESTPROMOTETHEAIMSOFTHEINSTITUTIO",
+            "acc": 1.0
+          },
+          {
+            "L": 390,
+            "truth": "SWHICHWERESOONENOUGHDISARRANGEDIHADHADDIFFICULTIESFROMTHEVERYFIRSTDAYWHENINMYENTHUSIASMIPROPOSEDTHEPARTYMYCITYEDITORWHODISLIKEDTHECLUBANDMANYOFITSMEMBERSTRIEDTOBLOCKMYPARTICIPATIONINTHEGALAEVENTEVENEARLIERTHANTHATHEHADRESENTEDTHEFACTTHATIHADBEENCHOSENTOEDITTHECLUBSREPORTERCITYEDITORVICTORWATSONOFTHENEWYORKAMERICANWASAMANOFBROODINGSUSPICIONSANDMYSTERIOUSSHIFTSOFMOODMRHEARSTSTELEGRAPHICCOD",
+            "best": "SWHICHWERESOONENOUGHDISARRANGEDIHADHADDIFFICULTIESFROMTHEVERYFIRSTDAYWHENINMYENTHUSIASMIPROPOSEDTHEPARTYMYCITYEDITORWHODISLIKEDTHECLUBANDMANYOFITSMEMBERSTRIEDTOBLOCKMYPARTICIPATIONINTHEGALAEVENTEVENEARLIERTHANTHATHEHADRESENTEDTHEFACTTHATIHADBEENCHOSENTOEDITTHECLUBSREPORTERCITYEDITORVICTORWATSONOFTHENEWYORKAMERICANWASAMANOFBROODINGSUSPICIONSANDMYSTERIOUSSHIFTSOFMOODMRHEARSTSTELEGRAPHICCOD",
+            "acc": 1.0
+          },
+          {
+            "L": 390,
+            "truth": "DSOURCESTHENISPENTTHENEXTTWODAYSATTHEBASEBALLPARKANDATJACKDOYLESPOOLPARLORSWHENIRETURNEDTOMAKEMYREPORTTHEHETMANDIDNOTREMEMBERHAVINGSENTMEONTHESECRETMISSIONHEWASBUSYHESAIDINHAVINGSOMEONESUBMITTOAMONKEYGLANDOPERATIONANDIWASTOGOTOWORKONTHATODDMATTERISHALLTELLOFITLATERONTHEHETMANHADASTRONGLIKINGFORASTORYANYSTORYWHICHWASTOBEHADBYMEANSOFMUCHSLEUTHINGORBYROUNDABOUTMETHODSMOSTOFMYSTORIESWEREOBTA",
+            "best": "DSOURCESTHENISPENTTHENEXTTWODAYSATTHEBASEBALLPARKANDATTACKDOYLESPOOLPARLORSWHENIRETURNEDTOMAKEMYREPORTTHEHETMANDIDNOTREMEMBERHAVINGSENTMEONTHESECRETMISSIONHEWASBUSYHESAIDINHAVINGSOMEONESUBMITTOAMONKEYGLANDOPERATIONANDIWASTOGOTOWORKONTHATODDMATTERISHALLTELLOFITLATERONTHEHETMANHADASTRONGLIKINGFORASTORYANYSTORYWHICHWASTOBEHADBYMEANSOFMUCHSLEUTHINGORBYROUNDABOUTMETHODSMOSTOFMYSTORIESWEREOBTA",
+            "acc": 0.9974358974358974
+          },
+          {
+            "L": 390,
+            "truth": "TERHISPAINSGOTWORSETOMDECIDEDTOSEEAREALDOCTORFROMWHOMHELEARNEDHEWASSUFFERINGFROMCANCEROFTHELUNGYESTOMCAUGHTITINTIMETOSTAYALIVEBUTHESAWELFARECASENOWAHUMANWRECKTHANKSTOTHISMODERNWITCHDOCTORBUTTHEMACHINEQUACKCANCAUSEFARMORETHANJUSTSUFFERINGINSUCHDISEASESASCANCERTUBERCULOSISANDHEARTDISEASEEARLYDIAGNOSISANDTREATMENTARESOVITALTHATTHEWASTEOFTIMEBYTHEPATIENTWITHDOCTORFRAUDSCUREALLGADGETCANPROVEF",
+            "best": "TERHISPAINSGOTWORSETOMDECIDEDTOSEEAREALDOCTORFROMWHOMHELEARNEDHEWASSUFFERINGFROMCANCEROFTHELUNGYESTOMCAUGHTITINTIMETOSTAYALIVEBUTHESAWELFARECASENOWAHUMANWRECKTHANKSTOTHISMODERNWITCHDOCTORBUTTHEMACHINEQUACKCANCAUSEFARMORETHANJUSTSUFFERINGINSUCHDISEASESASCANCERTUBERCULOSISANDHEARTDISEASEEARLYDIAGNOSISANDTREATMENTARESOVITALTHATTHEWASTEOFTIMEBYTHEPATIENTWITHDOCTORFRAUDSCUREALLGADGETCANPROVEF",
+            "acc": 1.0
+          },
+          {
+            "L": 390,
+            "truth": "APPEARANCEWASTHATOFAFRUSTRATEDGNOMEHESEEMEDTIMIDATFIRSTWORENOSEGLASSESFROMWHICHABLACKRIBBONDANGLEDANDWASNOBIGGERTHANAJOCKEYROBINSONASKEDHERFORDTOESCORTHIMTOTHECLUBSLAVATORYBEFORETHEYSATDOWNFORAHIGHBALLANDAGAMEOFCARDSINTHEJAKESAFTERROBBIEANDHISCRUTCHESWEREPROPERLYSTOWEDMRHERFORDWENTTOTHEADJOININGFACILITYHEHADBARELYASSUMEDHISSTANCETHEREWHENAFATFELLOWCHARGEDTHROUGHTHEDOORWAYWITHOUTANYREGARD",
+            "best": "APPEARANCEWASTHATOFAFRUSTRATEDGNOMEHESEEMEDTIMIDATFIRSTWORENOSEGLASSESFROMWHICHABLACKRIBBONDANGLEDANDWASNOBIGGERTHANACOCKEYROBINSONASKEDHERFORDTOESCORTHIMTOTHECLUBSLAPATORYBEFORETHEYSATDOWNFORAHIGHBALLANDAGAMEOFCARDSINTHECAKESAFTERROBBIEANDHISCRUTCHESWEREPROPERLYSTOWEDMRHERFORDWENTTOTHEADCOININGFACILITYHEHADBARELYASSUMEDHISSTANCETHEREWHENAFATFELLOWCHARGEDTHROUGHTHEDOORWAYWITHOUTANYREGARD",
+            "acc": 0.9897435897435898
+          },
+          {
+            "L": 390,
+            "truth": "VEUPMARTINCALLEDFORPATIENCEONTHEPARTOFAMERICANSTHECOUNTRIESARETRYINGTOBUILDINADECADETHEKINDOFSOCIETYWETOOKACENTURYTOBUILDHESAIDBYLEAVINGOURDOORSOPENTHEUNITEDSTATESGIVESOTHERPEOPLESTHEOPPORTUNITYTOSEEUSANDTOCOMPAREHESAIDINDIVIDUALHELPBESTWEHAVENOREASONTOFEARFAILUREBUTWEMUSTBEEXTRAORDINARILYPATIENTTHEASSISTANTSECRETARYSAIDECONOMICALLYMARTINSAIDTHEUNITEDSTATESCOULDBESTHELPFOREIGNCOUNTRIESBY",
+            "best": "VEUPMARTINCALLEDFORPATIENCEONTHEPARTOFAMERICANSTHECOUNTRIESARETRYINGTOBUILDINADECADETHEKINDOFSOCIETYWETOOKACENTURYTOBUILDHESAIDBYLEAVINGOURDOORSOPENTHEUNITEDSTATESGIVESOTHERPEOPLESTHEOPPORTUNITYTOSEEUSANDTOCOMPAREHESAIDINDIVIDUALHELPBESTWEHAVENOREASONTOFEARFAILUREBUTWEMUSTBEEXTRAORDINARILYPATIENTTHEASSISTANTSECRETARYSAIDECONOMICALLYMARTINSAIDTHEUNITEDSTATESCOULDBESTHELPFOREIGNCOUNTRIESBY",
+            "acc": 1.0
+          },
+          {
+            "L": 390,
+            "truth": "HEMANWHOCOULDSEESOSHORTADISTANCEAHEADTHATAFTERAVISITTORUSSIAHEGAVEVOICETOTHEFAMOUSEXCLAMATIONIHAVESEENTHEFUTUREANDITWORKSTHEFAVORITEEXCUSEOFTHOSEWHOHAVENOWRECANTEDTHEIRAPPROVALOFCOMMUNISMISTHATTHEYDIDNOTKNOWHOWTHINGSWOULDDEVELOPWITHTHISEXCUSEIHAVENEVERBEENMUCHIMPRESSEDTHEREWASITSEEMSTOMEENOUGHINTHEOPENLYDECLAREDPRINCIPLESANDINTENTIONSOFRUSSIANLEADERSTOALIENATEHONORABLEMENWITHOUTTHEIRHAVI",
+            "best": "HEMANWHOCOULDSEESOSHORTADISTANCEAHEADTHATAFTERAVISITTORUSSIAHEGAVEVOICETOTHEFAMOUSEXCLAMATIONIHAVESEENTHEFUTUREANDITWORKSTHEFAVORITEEXCUSEOFTHOSEWHOHAVENOWRECANTEDTHEIRAPPROVALOFCOMMUNISMISTHATTHEYDIDNOTKNOWHOWTHINGSWOULDDEVELOPWITHTHISEXCUSEIHAVENEVERBEENMUCHIMPRESSEDTHEREWASITSEEMSTOMEENOUGHINTHEOPENLYDECLAREDPRINCIPLESANDINTENTIONSOFRUSSIANLEADERSTOALIENATEHONORABLEMENWITHOUTTHEIRHAVI",
+            "acc": 1.0
+          }
+        ]
+      }
+    }
+  }
+}
