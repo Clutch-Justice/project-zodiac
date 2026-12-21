@@ -41,7 +41,7 @@ def main() -> None:
         w("| Variant / key | Keyed positions | LM score per letter | p (score) | p x tests | Word coverage | Null share with coverage >= 0.80 |")
         w("|---|---|---|---|---|---|---|")
         for k, v in K["E1_key_reuse"]["results"].items():
-            w(f"| {k} | {v['keyed_positions']} of {v['N']} | {f(v['s'])} | {f(v['p_score'], 4)} | {f(v['p_score_bonferroni_within_E1'])} | "
+            w(f"| {k.replace('|', ' / ')} | {v['keyed_positions']} of {v['N']} | {f(v['s'])} | {f(v['p_score'], 4)} | {f(v['p_score_bonferroni_within_E1'])} | "
               f"{f(v['word_coverage'], 2)} | {f(v['null_share_cov_ge_threshold'], 3)} |")
         w("")
         best = min(K["E1_key_reuse"]["results"].items(), key=lambda kv: kv[1]["p_score"])
@@ -50,7 +50,7 @@ def main() -> None:
         w("- **Power (positive control).** The same test applied to random windows of the solved ciphers with their own key:\n")
         w("| Cipher / window length | Windows | Median p | Share p < 0.01 | Share p < 0.05 | Note |\n|---|---|---|---|---|---|")
         for k, v in K["E1_positive_control"].items():
-            w(f"| {k} | {v['windows']} | {f(v['median_p'], 4)} | {f(v['share_p_lt_0.01'])} | {f(v['share_p_lt_0.05'])} | {v['note']} |")
+            w(f"| {k.replace('|', ' / ')} | {v['windows']} | {f(v['median_p'], 4)} | {f(v['share_p_lt_0.01'])} | {f(v['share_p_lt_0.05'])} | {v['note']} |")
         w("")
         w("- **CONCLUSION (exploratory).** Direct reuse of the Z408 key would very probably have been detected (the test "
           "flags most 13- and 32-symbol Z408 windows). The test has little power for the Z340 key, because Z340 as written is "
@@ -69,8 +69,10 @@ def main() -> None:
               f" | {f(v['chance_two_random_symbols_same_letter'])} |")
         w("\n- **OBSERVATION.** Mirrored letters (K/k, F/f) and the open/filled triangles stand for different letters in both keys. "
           "The filled square (`#`) and the part-filled square (`%`) stand for the same letter in both keys. "
-          "The four pairs were chosen because they occur in Z13/Z32, before the keys were consulted; with four pairs per key, "
-          "one match per key is not remarkable alone, but the same pair matching in both keys is.")
+          "The four pairs are those of this kind that occur in Z13/Z32 (from `transcriptions/symbols.json`), but they were "
+          "listed AFTER the key letters for every Z13/Z32 glyph code had been printed during this phase, so the choice is not "
+          "blind. Chance that a given pair shares a letter in one key is about 0.05; with four pairs per key and a post-hoc "
+          "choice, no probability is claimed.")
         w("- **HYPOTHESIS H-008 (exploratory).** `#` and `%` are one symbol (or deliberate equivalents) in the author's system. "
           "This bears on Z32, whose frozen variants already include `squares_merged`. Not evidence until tested on glyph images (G-006).\n")
         w("## E4. Glyph inventory\n")
