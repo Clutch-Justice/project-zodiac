@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 7 DONE. Stopped for the principal investigator before Phase 8.
-**Last updated:** 2026-12-21 (Phase 7 complete)
+**Current phase:** Phase 8 DONE. Stopped for the principal investigator before Phase 9.
+**Last updated:** 2026-12-21 (Phase 8 complete)
 **Preregistration:** LOCKED at commit `b4ce446839ad8dae52c9eba72d8610129d70b806` (`PREREGISTRATION.md`; frozen parameters `configs/prereg/phase5.yaml`, sha256 `37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13`). Amendments only by dated entry in its section 13.
 
 ## Phase 0: done
@@ -93,9 +93,16 @@
 - OBSERVATION (`results/phase7/audit.json`): INVALID 7, VALID_BUT_NONUNIQUE 1, POTENTIALLY_CORROBORATED 0. Every scorable claim scores below a reading the solver finds for the same cipher. 8 ledger rows (P7-PC-*).
 - Z13 canonical admits no held-out running-text or name fit as a substitution; the circles-split variant admits about a hundred; Z32 homophonic about a hundred in 389k windows.
 
+## Phase 8: done (report `reports/phase8_review_replication.md`, generated)
+- Protocol committed before either agent ran (`configs/phase8/protocol.yaml`, commit 007e97c), plus one dated note after replication attempt 1 (setup flaws: duplicate trial IDs, transcription rebuild dirtying the checkout).
+- Adversarial review (separate agent, no narrative): 15 findings, all CONFIRMED by `experiments/phase8_review_checks.py`; plus P8-REP-01 from replication. Logged in `registers/review_findings.csv`. Main points: the Phase 5 rule and the secondary test almost never pass for genuine enciphered English at these lengths, and the rule is now unattainable at the current denominator; C1 control not matched in repeat structure; ledger undercounts (variant missing from parameters_hash; admissibility target runs unlogged); Phase 3 uniqueness counts lean on a rule added after the first run.
+- Replication (fresh clone locally + GitHub Actions run 50717929956, seeds + 1000003): 38 results compared, 0 decision changes, 0 divergent KS (112) or proportion (19) tests; 4 of 15 deterministic results differ, all explained (stale environment record; seed-dependent inputs; ledger bookkeeping; embedded build metadata). Smallest Z32 corrected p moves 0.0086 -> 0.040-0.045 with the solver seed.
+- Replication ledger rows: 67, phase 8, suffix -P8R, none counted.
+
 ## Next
-- Phase 8 (adversarial review and replication), when the PI approves.
-- PI decisions pending: release of `private/phase5/`, `private/phase6/` target outputs; whether to preregister candidate amendments A-1 to A-4 (Phase 6).
+- PI decisions pending: apply the record-changing fixes (R-03 re-state p-values with current B; R-04 matched C1 control; R-06/R-07 ledger corrections; P8-REP-01 environment record); release of `private/phase5/`, `private/phase6/` outputs; candidate amendments A-1 to A-4.
+- Radians amendment (PI request 2026-12-20): draft after Phase 8 as a dated, preregistered amendment (numeric/mixed plaintext alphabet for Z32, crib test with the postscript's words, the ambiguous "4/&/+" mark as variants), sized so its decision rule is attainable (finding R-01). Safety rules unchanged: no angles, distances or locations derived. Needs: provenance of the postscript image the PI supplied (source gap G-002).
+- Phase 9 (final reports), when the PI approves.
 
 ## Reproduce
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`, then the Phase 5 Actions workflows and `make phase5-local`, then `make phase6`, then `make phase7` (needs the git-ignored `sources/prior_claims/` pages and `private/phase7/claims_private.yaml`).
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`, then the Phase 5 Actions workflows and `make phase5-local`, then `make phase6`, then `make phase7`, then `make phase8-claims` and `make phase8-compare` (Phase 8 replication: `configs/phase8/protocol.yaml`) (needs the git-ignored `sources/prior_claims/` pages and `private/phase7/claims_private.yaml`).
