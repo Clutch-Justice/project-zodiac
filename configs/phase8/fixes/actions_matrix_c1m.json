@@ -1,0 +1,132 @@
+{
+ "include": [
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.circles_distinct",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.circles_distinct",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z13",
+   "family": "C1m_surjective",
+   "variant": "Z13.circles_distinct+crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 1.571
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.canonical",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.canonical",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.crosshair_null",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.crosshair_null",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 0,
+   "parts": 2,
+   "expected_hours": 2.307
+  },
+  {
+   "cipher": "Z32",
+   "family": "C1m_surjective",
+   "variant": "Z32.crosshair_null+squares_merged",
+   "part": 1,
+   "parts": 2,
+   "expected_hours": 2.307
+  }
+ ]
+}

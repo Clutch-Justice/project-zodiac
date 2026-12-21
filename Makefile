@@ -88,3 +88,8 @@ phase8-claims:
 phase8-compare:
 	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/analysis_repcontrols.yaml
 	$(PY) experiments/phase8_compare.py --seed 0 --config configs/phase8/compare.yaml
+
+phase8-fixes:
+	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/fixes/analysis_current_ledger.yaml
+	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/fixes/analysis_amendment3.yaml
+	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/fixes/analysis_amendment3_phase5ledger.yaml

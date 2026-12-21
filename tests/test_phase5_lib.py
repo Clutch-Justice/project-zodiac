@@ -95,3 +95,16 @@ def test_batched_solver_consistent():
                     assert len(set(k)) == len(k)
     # search quality is measured on real controls by the solver gate (experiments/phase5_controls.py --mode gate),
     # not here: on a toy model both samplers stall in local optima.
+
+
+def test_c1m_surjective_matches_length_and_distinct_count():
+    """Amendment 3: every C1m replicate has length N and exactly S distinct symbols."""
+    import numpy as np
+    from zodiac import phase5 as P
+    rng = np.random.default_rng(0)
+    for seq in (list("ABCDEFGHAABBC"), [str(i) for i in range(29)] + ["0", "1", "2"]):
+        ids = P.to_ids(seq)
+        N, S = len(ids), int(ids.max()) + 1
+        for _ in range(200):
+            x = P.make_control(P.C1M, seq, [], rng, {})["ids"]
+            assert len(x) == N and len(set(x.tolist())) == S and x.max() == S - 1

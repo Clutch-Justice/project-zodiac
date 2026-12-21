@@ -1,0 +1,33 @@
+# AMENDMENT 3 to the Phase 5 preregistration (PREREGISTRATION.md section 13), dated 2026-12-21.
+# Applies Phase 8 adversarial-review finding R-04 (registers/review_findings.csv), confirmed by
+# results/phase8/review_checks.json (R04_C1_matching): the C1 control draws symbols uniformly from S, so it does not match
+# the target's distinct-symbol count or repeat structure, which CLAUDE.md section 4 requires of every control.
+# DISCLOSURE: written AFTER the Phase 5 target results were known (unlike amendments 1 and 2). The motivation is a
+# design defect found by review, not any target score. The original C1-based analysis (results/phase5/analysis.json)
+# is kept and reported; results under this amendment are labelled AMENDED and reported alongside it.
+# Loaded only by the steps named below (it is NOT merged into earlier runs' settings; src/zodiac/phase5.py checks
+# this file's sha256 through AMENDMENT3).
+amendment: 3
+date: 2026-12-21
+target_output_seen: true
+new_control_family:
+  name: C1m_surjective
+  definition: >-
+    For a variant with N glyphs and S distinct glyphs: put each of the S symbols once, add N - S further symbols drawn
+    uniformly at random from the S, and shuffle the N positions uniformly. Every replicate has length N and exactly S
+    distinct symbols; its repeat structure is random around the target's (for Z32, N - S = 3 or 4 extra symbols).
+  replicates_per_variant: {Z13: 16000, Z32: 10000}     # as C1
+  seeds: {Z13: 2026122118, Z32: 2026122119}            # unused by any earlier run
+  budget_cpu_hours: {Z13: 60, Z32: 110}                # as C1 under amendments 1 and 2
+  solver: "unchanged (amendments 1 and 2)"
+  where: "GitHub Actions, workflow .github/workflows/phase8-c1m.yml (controls only)"
+analysis:
+  control_families: [C1m_surjective, C2_profile, C3_english, C4_zodiac_windows]   # C1m replaces C1
+  decision_rule: "unchanged (corrected p < 0.001 against every family, every variant, no discretionary exceptions)"
+  secondary_test: "unchanged, with C1m in place of C1 (C1m and C2)"
+  denominator: "the current ledger (as re-stated under finding R-03); also reported at the Phase 5 denominator"
+  stated_in_advance: >-
+    At the current denominator the decision rule cannot be met by any data (finding R-01), so this amendment cannot
+    change either cipher's classification. Its purpose is valid comparison values: the per-variant p-values and the
+    secondary test against a control matched as required.
+falsification: "unchanged (Phase 5 preregistration)"

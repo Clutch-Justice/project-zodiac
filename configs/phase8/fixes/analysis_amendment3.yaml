@@ -1,0 +1,10 @@
+experiment: phase5_analysis
+output: phase8/fixes/analysis_amendment3.json   # AMENDED (configs/prereg/phase5_amendment3.yaml): C1m replaces C1; current ledger
+budget_seconds: 1800
+targets_result: results/phase5/targets.json
+meaningful_cov_threshold: 0.80
+discretionary_exceptions: []
+control_families: [C1m_surjective, C2_profile, C3_english, C4_zodiac_windows]
+controls_results:
+  Z13: {C1m_surjective: results/phase5/controls_Z13_C1m_surjective.json, C2_profile: results/phase5/controls_Z13_C2_profile.json, C3_english: results/phase5/controls_Z13_C3_english.json, C4_zodiac_windows: results/phase5/controls_Z13_C4_zodiac_windows.json}
+  Z32: {C1m_surjective: results/phase5/controls_Z32_C1m_surjective.json, C2_profile: results/phase5/controls_Z32_C2_profile.json, C3_english: results/phase5/controls_Z32_C3_english.json, C4_zodiac_windows: results/phase5/controls_Z32_C4_zodiac_windows.json}

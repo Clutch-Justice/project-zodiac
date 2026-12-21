@@ -24,6 +24,17 @@ from .solver import gibbs_anneal, gibbs_anneal_batched
 PREREG_FILE = ROOT / "configs" / "prereg" / "phase5.yaml"
 PREREG_SHA256 = "37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13"
 CONTROL_FAMILIES = ["C1_uniform", "C2_profile", "C3_english", "C4_zodiac_windows"]
+# Amendment 3 (2026-12-21, Phase 8 finding R-04): matched replacement for C1. Loaded only where named; not merged
+# into earlier runs' settings, so their results, seeds and ledger keys are unchanged.
+C1M = "C1m_surjective"
+AMENDMENT3 = ("configs/prereg/phase5_amendment3.yaml", "7add18522458f4f7a3815ff99714b58e212d2fb644461f5926ce0b0395625b81")
+
+
+def load_amendment3() -> Dict:
+    got = sha256_file(ROOT / AMENDMENT3[0])
+    if got != AMENDMENT3[1]:
+        raise RuntimeError(f"amendment 3 changed: sha256 {got} != {AMENDMENT3[1]}")
+    return yaml.safe_load((ROOT / AMENDMENT3[0]).read_text())
 FAMILY_SPECS = {  # name -> (injective, period)
     "monoalphabetic": (True, 1),
     "homophonic": (False, 1),
@@ -254,6 +265,9 @@ def make_control(family: str, variant_seq: Sequence, configs: List[str], rng: np
     N, S = len(ids), int(ids.max()) + 1
     if family == "C1_uniform":
         return {"ids": rng.integers(0, S, N)}
+    if family == C1M:  # amendment 3: length N, exactly S distinct symbols, extra symbols uniform, positions shuffled
+        x = np.concatenate([np.arange(S), rng.integers(0, S, N - S)])
+        return {"ids": rng.permutation(x)}
     if family == "C2_profile":
         return {"ids": rng.permutation(ids)}
     if family == "C3_english":

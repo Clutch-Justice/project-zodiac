@@ -23,6 +23,13 @@ def main() -> None:
     alpha = pr["decision"]["alpha"]
     with Run("phase5_analysis", args, cfg) as run:
         run.result["amendments_applied"] = pr["amendments_applied"]
+        # Amendment 3: an analysis config may name its control families (default: the preregistered four)
+        FAMS = cfg.get("control_families", P.CONTROL_FAMILIES)
+        if FAMS != P.CONTROL_FAMILIES:
+            run.result["amendment3"] = {"file": P.AMENDMENT3[0], "sha256": P.AMENDMENT3[1],
+                                        "control_families": P.load_amendment3()["analysis"]["control_families"]}
+            if FAMS != run.result["amendment3"]["control_families"]:
+                raise ValueError("control_families must equal amendment 3's list")
         tg = json.loads((ROOT / cfg["targets_result"]).read_text())
         targets = tg["result"]["targets"]
         rows = ledger.read_rows()
@@ -38,11 +45,11 @@ def main() -> None:
             B_all = len(counted)
             configs = pr["configurations"][cipher]
             ctl = {}
-            for fam in P.CONTROL_FAMILIES:
+            for fam in FAMS:
                 d = json.loads((ROOT / cfg["controls_results"][cipher][fam]).read_text())
                 ctl[fam] = {"meta": d["meta"], "variants": d["result"]["variants"], "budget": d["result"]["budget"]}
             res_c = {"B": B, "B_sensitivity_all_counted_rows": B_all, "variants": {}, "control_runs": {}}
-            for fam in P.CONTROL_FAMILIES:
+            for fam in FAMS:
                 res_c["control_runs"][fam] = {"file": cfg["controls_results"][cipher][fam], "status": ctl[fam]["meta"]["status"],
                                               "git": ctl[fam]["meta"]["git"], "budget": ctl[fam]["budget"]}
             all_pass = True
@@ -50,11 +57,11 @@ def main() -> None:
             for vid in pr["targets"][cipher]["variants"]:
                 tgt_s = {c: np.array([targets[f"{vid}|{c}"]["s"]]) for c in configs}
                 tgt_cov = {c: targets[f"{vid}|{c}"]["cov"] for c in configs}
-                null_s = {f: {c: np.asarray(ctl[f]["variants"][vid]["s"][c], float) for c in configs} for f in P.CONTROL_FAMILIES}
-                null_cov = {f: {c: np.asarray(ctl[f]["variants"][vid]["cov"][c], float) for c in configs} for f in P.CONTROL_FAMILIES}
+                null_s = {f: {c: np.asarray(ctl[f]["variants"][vid]["s"][c], float) for c in configs} for f in FAMS}
+                null_cov = {f: {c: np.asarray(ctl[f]["variants"][vid]["cov"][c], float) for c in configs} for f in FAMS}
                 v = {"target_s": {c: float(tgt_s[c][0]) for c in configs}, "target_cov": tgt_cov, "families": {}}
                 passes = []
-                for f in P.CONTROL_FAMILIES:
+                for f in FAMS:
                     ref = null_s[f]
                     T_null = P.tmax(ref, ref)
                     T_t = float(P.tmax(tgt_s, ref)[0])
@@ -65,7 +72,7 @@ def main() -> None:
                     # if its corrected p is < alpha against every family g (g == f excluding x itself).
                     n = len(T_null)
                     ok = np.ones(n, dtype=bool)
-                    for g in P.CONTROL_FAMILIES:
+                    for g in FAMS:
                         refg = null_s[g]
                         Tg_null = P.tmax(refg, refg)
                         Tx = P.tmax(ref, refg)
@@ -84,7 +91,7 @@ def main() -> None:
                     }
                     passes.append(pc < alpha)
                 v["all_families_pass"] = bool(all(passes))
-                v["compatibility_pass_C1_C2"] = bool(v["families"]["C1_uniform"]["pass"] and v["families"]["C2_profile"]["pass"])
+                v["compatibility_pass_C1_C2"] = bool(v["families"][FAMS[0]]["pass"] and v["families"]["C2_profile"]["pass"])
                 v["share_C3_ge_target"] = 1.0 - v["families"]["C3_english"]["target_percentile"]
                 all_pass &= v["all_families_pass"]
                 compat_all &= v["compatibility_pass_C1_C2"]

@@ -34,6 +34,8 @@ FAMILY_ORDER = [(c, f) for c in ["Z13", "Z32"] for f in P.CONTROL_FAMILIES]
 
 
 def family_seed(pr, cipher, fam):
+    if fam == P.C1M:  # amendment 3
+        return P.load_amendment3()["new_control_family"]["seeds"][cipher]
     return pr["seeds"]["controls"] + FAMILY_ORDER.index((cipher, fam))
 
 
