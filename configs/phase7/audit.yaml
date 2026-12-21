@@ -1,0 +1,10 @@
+experiment: phase7_audit
+output: phase7/audit.json
+budget_seconds: 1800
+claims: configs/phase7/claims.yaml
+private_claims: private/phase7/claims_private.yaml
+protocol: configs/phase7/protocol.yaml
+phase5_analysis: results/phase5/analysis.json
+phase5_admissibility: results/phase5/admissibility_targets.json
+key_js: sources/published/doranchak-zodiac-cipher-key-visualizer/assets_data.js
+distinct_cap: 200000

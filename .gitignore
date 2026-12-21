@@ -19,3 +19,6 @@ sources/published/doranchak-zodiac-cipher-key-visualizer/
 # Brown corpus (NLTK data, "May be used for non-commercial purposes"): kept local, hash recorded in corpora/README.md
 corpora/brown_raw/
 corpora/models/
+
+# Phase 7 prior-claim source pages (third-party copyright; hash + URL in registers/prior_claims_sources.csv)
+sources/prior_claims/

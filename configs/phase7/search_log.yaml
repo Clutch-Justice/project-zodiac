@@ -1,2 +1,14 @@
-# Phase 7 search log (append-only). Each entry: date, engine/mode, query, results reviewed, claims accepted (IDs).
-searches: []
+# Phase 7 search log. All searches 2026-12-21, WebSearch (standard mode) unless noted. Page retrieval by curl
+# (Safari user agent); pages saved under sources/prior_claims/ (git-ignored) and hashed in configs/phase7/claims.yaml.
+searches:
+  - {query: 'Zodiac 13-character "my name is" cipher claimed solution plaintext', accepted: [PC-001], notes: "Oranchak blog post on non-uniqueness (zodiackillerciphers.com/?p=467) read as prior method work, not a claim. tapatalk forum threads refused automated access (HTTP 403)."}
+  - {query: 'Zodiac 32-character cipher June 1970 claimed solution', accepted: [PC-002], notes: "ciphermysteries.com Z32 page read; its comment section yielded PC-006, PC-007, PC-008."}
+  - {query: 'Zodiac Z13 cipher proposed solutions list claimant plaintext wiki', accepted: [PC-003, PC-004], notes: "PC-003 from newsweek.com (read via fetch tool, not saved: HTTP 406 to curl) and prlog.org press release (no plaintext stated); critique at stevehodel.com saved. PC-004 from forum.zodiackillerciphers.com."}
+  - {query: '"Z32" Zodiac map cipher "solution" claimant book radians Penn plaintext', accepted: [PC-005], notes: "Penn (1981) excluded: no plaintext stated in any source read. praetorian.com blog and eprint.iacr.org/2023/982 PDF refused automated access (HTTP 403): not read, excluded."}
+  - {query: 'man claims he decoded Zodiac killer name cipher 13 symbols news', accepted: [], notes: "Only further reports of PC-001 and PC-003."}
+  - {query: '"Z13" Zodiac cipher solved name claim 2024', accepted: [], notes: "No new claim with a readable text source."}
+  - {query: 'Zodiac "Mt. Diablo code" 32 symbols decoded claim plaintext', accepted: [], notes: "No new claim with a readable text source. Stop rule met (two consecutive searches with no new accepted claim)."}
+excluded_examples:
+  - "Anonymous comments with a stated plaintext (ciphermysteries.com Z32 page, 2022-2026): excluded, no stated claimant."
+  - "Claims seen only in search-engine summaries, never read in a source: not recorded."
+limitations: "A sample, not a census: the cited commentary describes hundreds of proposals, mostly on forums that refused automated access."

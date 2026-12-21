@@ -1,0 +1,124 @@
+# Phase 7 claim records (accepted under configs/phase7/protocol.yaml). Plaintexts marked WITHHELD are in
+# private/phase7/claims_private.yaml (location-specific). Reports refer to claims by ID only.
+# Source pages are saved under sources/prior_claims/ (git-ignored); sha256 below. Retrieved 2026-12-21.
+claims:
+  - id: PC-001
+    claimant: "Fayçal Ziraoui"
+    date: "2021 (announced online; press reports dated 2021-06-22 to 2021-06-24)"
+    cipher: Z13
+    plaintext: "KAYR"
+    claimed_reading: "a misspelling of a surname (per press reports)"
+    method: "Z340 published key applied to Z13; two zodiac-sign-like glyphs converted to numbers by calendar position; letters converted to numbers (A=1 ...); successive differences of the 13 digits give 12 digits; read in triples through a Trifid table as four letters."
+    stated_intermediates: {digits: "4851414541545", differences: "434333113411"}
+    discretionary_steps:
+      - "Glyphs read as zodiac signs and given calendar numbers (rule introduced for this cipher)"
+      - "Letters converted to numbers (A=1 ...)"
+      - "Successive differences taken (rule introduced for this cipher)"
+      - "Trifid table applied to the differences (rule introduced for this cipher)"
+      - "Result read as a misspelling of a name"
+    undisclosed_steps:
+      - "Letter numbers above 9 reduced to their last digit (R=18 -> 8, O=15 -> 5): needed to obtain the stated digits, not stated in the sources read"
+      - "Trifid triples contain the digit 4 (434, 411), outside a standard 3x3x3 Trifid table; the table used is not stated in the sources read"
+    k1: {type: procedure_pc001}
+    sources:
+      - {url: "https://www.iflscience.com/editors-blog/zodiac-killers-final-two-messages-may-have-been-decoded-and-his-identity-finally-revealed-once-and-for-all/", sha256: cdb4cbc997d4756c437c26101344ccefb0bb26a1016f0c5199a93c6c1c435f01, published: "2021-06-24"}
+      - {url: "https://news.yahoo.com/amateur-says-finally-cracked-zodiac-202342879.html", sha256: 85e4e8f5df7e8676ef92096d6141b19a7424ada0519a6494e1e7b7566fdb5495, published: "2021-06-24"}
+      - {url: "https://oxygen.com/crime-news/faycal-ziraoui-says-he-cracked-remaining-zodiac-ciphers", sha256: 03c4e88e3a83baa28e58ec69fc8fb5b55e07f3dbfe48c8bfac982869156e7d1e, published: "2021-06-23"}
+  - id: PC-002
+    claimant: "Fayçal Ziraoui"
+    date: "2021 (as PC-001)"
+    cipher: Z32
+    plaintext: "WITHHELD (location-specific; private/phase7)"
+    method: "Z340 published key applied to Z32; some letters converted to digits; remaining letters rearranged (anagrammed) into words."
+    discretionary_steps:
+      - "Choice of which letters become digits, and the letter-to-digit rule"
+      - "Anagramming of the remaining letters"
+      - "Expected form of the answer (coordinates near an assumed area) fixed from outside the cipher"
+    undisclosed_steps: []
+    k1: {type: not_mechanical, reason: "anagram and letter-to-digit choices are made by the claimant; the sources read do not give a rule that produces the plaintext"}
+    sources: "as PC-001"
+  - id: PC-003
+    claimant: "Alex Baber"
+    date: "2025 (press release 2025-02-23; later press coverage)"
+    cipher: Z13
+    plaintext: "MARVINMERRILL"
+    claimed_reading: "a personal name (alias) per the sources"
+    method: "Candidate 13-letter names generated with software described as AI (71 million names, per the source) and filtered against public records; no cipher key or letter-by-letter mapping stated."
+    discretionary_steps:
+      - "Candidate list filtered by external records and witness descriptions (selection from outside the cipher)"
+    undisclosed_steps: []
+    assumptions: "No glyph-to-letter mapping stated; tested as an unspecified substitution (protocol K1)."
+    k1: {type: substitution, units: "MARVINMERRILL"}
+    sources:
+      - {url: "https://www.newsweek.com/were-zodiac-killer-black-dahlia-murderer-same-man-marvin-margolis-11259702", sha256: "not saved (HTTP 406 to automated download; read via fetch tool 2026-12-21)", published: "not shown"}
+      - {url: "https://www.prlog.org/13063305-breaking-aiassisted-decryption-of-zodiacs-13-character-cipher-uncovers-groundbreaking-new-eviden.html", sha256: "not saved (read via fetch tool 2026-12-21)", published: "2025-02-23"}
+      - {url: "https://stevehodel.com/2026/02/23/z13-reality-check-the-marvin-margolis-aka-marvin-merrill-claim-examined/", sha256: 9fbdbdea586e09cbe6e460c3a9dd85179b5566c4eb61bd9a86eef898c16898db, published: "2026-02-23", role: "critique restating the plaintext"}
+  - id: PC-004
+    claimant: "BREAKER (forum handle)"
+    date: "about 2023-11 or later (thread opened 2023-11-02; reply undated in the saved page)"
+    cipher: Z13
+    plaintext: "AKENOKOMONAM"
+    method: "Not stated as a cipher method; described as a 'fill in the blank' reading with interpretive 'splicing' of names."
+    discretionary_steps:
+      - "Interpretive reading of the 12 letters as words"
+      - "Splicing with other names (rule introduced for this cipher)"
+    undisclosed_steps: []
+    assumptions: "No glyph-to-letter mapping stated; tested as an unspecified substitution (protocol K1)."
+    k1: {type: substitution, units: "AKENOKOMONAM"}
+    sources:
+      - {url: "https://forum.zodiackillerciphers.com/community/zodiac-theories/z13-and-z18-ciphers-both-claimed-to-have-been-solved/", sha256: 85aad25c8f230bcbeb62ec97f33cbf30e014a979a18669d3ebd93795091f1763, published: "not shown for the reply"}
+  - id: PC-005
+    claimant: "Andrew Gray (part credited to a forum researcher, 'Druzer')"
+    date: "undated (retrieved page carries posts dated 2025)"
+    cipher: Z32
+    plaintext: "WITHHELD (location-specific; private/phase7)"
+    method: "Phrase taken from the 1970-07-26 postscript placed at positions 9-32; a word fitted to positions 1-8 using the three repeated glyphs."
+    discretionary_steps:
+      - "Plaintext phrase taken from outside the cipher (the postscript) and placed at chosen positions"
+      - "Number words chosen to fit"
+    undisclosed_steps: []
+    k1: {type: substitution_private}
+    sources:
+      - {url: "https://www.zodiacciphers.com/zodiac-news/category/radians", sha256: fd341822a957275672c819de2ccb38eec74df971b320be1cecf391d4068a159f, published: "not shown"}
+  - id: PC-006
+    claimant: "Hassan Boyouk"
+    date: "2022-06-02"
+    cipher: Z32
+    plaintext: "WITHHELD (location-specific; private/phase7)"
+    method: "Letters taken from the Z408 and Z340 keys where a glyph appears there; a keyword chosen for the rest."
+    discretionary_steps:
+      - "Choice between Z408 and Z340 key letters per glyph"
+      - "Keyword chosen from outside the cipher"
+      - "Final words declared not part of the cipher"
+    undisclosed_steps: []
+    k1: {type: substitution_private}
+    sources:
+      - {url: "https://ciphermysteries.com/zodiac-killer-ciphers/zodiac-killer-z32", sha256: 2ad260c2bf5e49457a6dd1c03b7093e3a4a93730898ebf66209b32b8cd83779c, published: "comment dated 2022-06-02"}
+  - id: PC-007
+    claimant: "Linda Smith"
+    date: "2026-01-28"
+    cipher: Z32
+    plaintext: "WITHHELD (location-specific; private/phase7)"
+    method: "Not stated."
+    discretionary_steps: []
+    undisclosed_steps: []
+    assumptions: "No method stated; tested as an unspecified substitution (protocol K1)."
+    k1: {type: substitution_private}
+    sources:
+      - {url: "https://ciphermysteries.com/zodiac-killer-ciphers/zodiac-killer-z32", sha256: 2ad260c2bf5e49457a6dd1c03b7093e3a4a93730898ebf66209b32b8cd83779c, published: "comment dated 2026-01-28"}
+  - id: PC-008
+    claimant: "Rick A. Roberts"
+    date: "2026-03-11"
+    cipher: Z13
+    plaintext: "ZODIAC HELL ON WHEELS WOR"
+    claimed_reading: "the final letters are read as initials of named people (names not reproduced here)"
+    method: "Glyph list of 12 symbols given letters (crosshair = the word ZODIAC, marked circle = L); raw string rearranged into words; remaining letters read as initials."
+    discretionary_steps:
+      - "One glyph given a whole word"
+      - "Letters rearranged into words"
+      - "Letters read as initials of people"
+    undisclosed_steps:
+      - "The stated glyph list has 12 symbols (one of the 13 omitted) and the raw string 15 units; the alignment is not stated"
+    k1: {type: not_mechanical, reason: "stated glyph list and raw string do not align one-to-one with the 13 glyphs"}
+    sources:
+      - {url: "https://ciphermysteries.com/zodiac-killer-ciphers/zodiac-killer-z32", sha256: 2ad260c2bf5e49457a6dd1c03b7093e3a4a93730898ebf66209b32b8cd83779c, published: "comment dated 2026-03-11"}
