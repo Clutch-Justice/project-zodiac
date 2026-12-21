@@ -1,0 +1,25 @@
+experiment: phase6_key_reuse
+output: phase6/key_reuse.json
+budget_seconds: 1800
+# EXPLORATORY (Phase 6). Not preregistered; no result here is evidence until restated as a dated amendment and
+# tested against fresh controls it was not derived from (CLAUDE.md Phase 6).
+#
+# E1 key reuse: decipher each frozen Z13/Z32 variant with the published Z408 and Z340 keys, mapping glyphs by
+#    their AZdecrypt ASCII code (same code is a transcriber convention, NOT a verified same shape: Phase 1 P1-T04,
+#    source gap G-006). Glyphs with no key entry are gaps. Score = LM log10 per keyed letter (gaps split segments).
+#    Null: the same key with its letters permuted across its symbols (keeps the key's letter multiset and which
+#    positions are keyed). Positive control: own-key decipherment of random 13/32-symbol windows of Z408/Z340,
+#    scored against the same kind of null, to show what a true key reuse would look like at these lengths.
+# E2 self-mapping: in each published key, how often a glyph that is a normal Latin capital stands for itself,
+#    against the same permutation null. Control data only; bears on the reading "Latin letters stand for themselves".
+# E3 shape pairs: for glyph pairs that differ only by mirroring or fill (from transcriptions/symbols.json), whether
+#    a key gives both the same letter. Control data only; descriptive.
+# E4 inventory: glyph types of Z13/Z32 by class, and which are absent from the Z408/Z340 transcriptions.
+key_js: sources/published/doranchak-zodiac-cipher-key-visualizer/assets_data.js
+ct_files: {Z408: sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_408.txt, Z340: sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_340.txt}
+z408_solved_length: 390          # windows only from the solved part (Phase 1 frozen tail start 391)
+null_permutations: 10000
+positive_control: {windows_per_length: 200, null_permutations: 2000, lengths: [13, 32]}
+self_map_permutations: 10000
+shape_pairs: [["K", "k"], ["F", "f"], ["9", "8"], ["#", "%"]]
+meaningful_cov_threshold: 0.80
