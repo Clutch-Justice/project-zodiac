@@ -1,0 +1,2 @@
+# Phase 7 search log (append-only). Each entry: date, engine/mode, query, results reviewed, claims accepted (IDs).
+searches: []

@@ -1,0 +1,48 @@
+# PHASE 7 AUDIT PROTOCOL — committed BEFORE any prior claim is searched for, read or scored (2026-12-21).
+# Suspect material is unlocked from this phase on (CLAUDE.md). Rules below may not be changed after claims are
+# collected except by a dated, logged change in this file's git history with the reason stated in the report.
+date: 2026-12-21
+
+collection:
+  scope: "Published claims to have solved Z13 or Z32 (a stated plaintext), from any date up to 2026-12-21."
+  accept: "A source that states the plaintext AND is the claimant's own publication (book, paper, website, article) or a news/magazine report naming the claimant and the plaintext."
+  exclude: "Anonymous posts with no stated claimant; claims with no stated plaintext; video-only claims with no text source; claims already superseded by the same claimant (the latest version is used and the earlier noted)."
+  search: "Web search (standard, then extended where thin), queries logged in configs/phase7/search_log.yaml with date. Search stops after two consecutive queries add no new accepted claim, or at 30 accepted claims. The list is therefore a sample, not a census; the report says so."
+  source_record: "URL, retrieval date, sha256 of the saved page or text (saved under sources/prior_claims/, git-ignored unless the licence allows redistribution)."
+  fields: [claimant, date, cipher, plaintext, method, assumptions, discretionary_steps, source_url, reproduced, classification]
+
+handling:
+  names: "Claimed plaintexts that are personal names are recorded as stated, in registers/prior_claims.csv only. Reports refer to claims by ID (PC-nnn), state that a name is claimed, and never present any person as a possible author. No claim is described as evidence about any person."
+  locations: "Any Z32 claim content that names or implies a specific real-world location, coordinate, bearing or distance is recorded only in private/phase7/ (git-ignored); public files show 'WITHHELD (location-specific; private/phase7)'. No location is derived, computed or checked."
+  tone: "Claims are described neutrally; no ridicule; claimants are named as claimants only."
+
+checks:   # run for each claim on every frozen variant of its cipher, by experiments/phase7_audit.py
+  K1_reproduction: >-
+    Align the claimed plaintext (letters only, after the claimant's own stated steps, e.g. removing stated nulls) with
+    the variant's glyph sequence. Homophonic (or unspecified substitution): every repeated glyph must carry the same
+    letter. Simple substitution: additionally, different glyphs must carry different letters. Count conflicts. A claim
+    whose stated method is not a substitution (anagram, transposition, codebook, mixed) is run as stated where it can be
+    made mechanical; otherwise K1 = 'not mechanically reproducible'.
+  K2_discretionary_steps: >-
+    Count steps the claim needs that are not part of a fixed, stated method: nulls chosen per position, misspellings,
+    letters added or dropped, anagramming, a key or rule introduced for this plaintext, a transcription not among the
+    frozen variants. Each is listed. Unless the source shows the rule was fixed before the plaintext, it counts as post hoc.
+  K3_alternatives: >-
+    (a) Number of distinct strings of the claim's length in the Brown held-out running text and in the Brown proper-noun
+    list (single names and two-name sequences) that also satisfy K1 with zero conflicts under the same method; (b) the
+    Phase 5 admissibility count of distinct near-best solver outputs for the same variant and family.
+  K4_score_vs_controls: >-
+    Language-model score per letter of the claimed plaintext (frozen amended model), its percentile among the Phase 5
+    C1 (uniform) and C3 (English enciphered) control best scores for the same variant and family, and whether it is
+    above the solver's best output for the real cipher (if not, the method admits a higher-scoring alternative).
+
+classification:   # applied mechanically by experiments/phase7_audit.py; first matching rule wins
+  INVALID: >-
+    K1 shows conflicts on every frozen variant with no stated rule that removes them, OR the method cannot be run
+    mechanically from the source, OR the claim needs an undisclosed step (one the source does not state).
+  POTENTIALLY_CORROBORATED: >-
+    K1 has zero conflicts on every frozen variant with zero K2 steps, AND K3(a) finds no other string satisfying K1,
+    AND the claim's score meets the Phase 5 decision rule (corrected p < 0.001 against every control family), AND an
+    independent documentary source supports it. (Not expected to occur; stated for completeness.)
+  VALID_BUT_NONUNIQUE: "Everything else: the claim can be reproduced under its stated method (possibly with stated steps) but is not singled out."
+  per_variant_note: "A claim valid on some frozen variants and conflicting on others is VALID_BUT_NONUNIQUE with the variants listed."
