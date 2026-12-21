@@ -84,9 +84,12 @@ def main() -> None:
           "two-name sequence from its name list fits it as a substitution. Splitting the circled glyphs (a frozen variant) "
           "admits about a hundred running-text fits. Z32 under homophonic substitution admits about a hundred running-text fits "
           "in under 400,000 windows; with the larger name and phrase lists the cited commentary used, many more.")
-        w("- **OBSERVATION.** For every claim that could be scored, the Phase 5 solver found a higher-scoring reading of the same "
-          "cipher, and the claim scored below the best output on uniform-random control sequences: language-model fit does not "
-          "single out any claimed plaintext.\n")
+        sc = [v for r in R["claims"].values() for v in r["variants"].values() if isinstance(v.get("lm_score_per_letter"), float)]
+        all_lower = all(v["solver_found_higher_scoring_alternative"] for v in sc)
+        maxpct = max(v["percentile_vs_C1_uniform_best"] for v in sc)
+        w(f"- **OBSERVATION.** For {'every' if all_lower else 'not every'} scored claim-variant pair ({len(sc)}), the Phase 5 solver found "
+          f"a higher-scoring reading of the same cipher. Claimed plaintexts scored at or below the {100 * maxpct:.1f}th percentile of the best "
+          "solver output on uniform-random control sequences: language-model fit does not single out any claimed plaintext.\n")
         w("## Collection and limits\n")
         for s in log["searches"]:
             w(f"- Search: `{s['query']}`. Accepted: {', '.join(s['accepted']) or 'none'}. {s['notes']}")
