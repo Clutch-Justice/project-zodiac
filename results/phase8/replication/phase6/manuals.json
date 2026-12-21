@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "experiment": "phase6_manuals",
+    "config_file": "configs/phase6/manuals.yaml",
+    "config_hash": "e0a5635183161d19730dc800d9b479477e03f5e324d9ed9ece56fce333d59e59",
+    "seed": 0,
+    "git": {
+      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T03:02:23+00:00",
+    "budget_seconds": 300.0,
+    "end_utc": "2026-12-21T03:02:23+00:00",
+    "wall_clock_seconds": 0.174,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase6_manuals",
+    "output": "phase6/manuals.json",
+    "budget_seconds": 300,
+    "manuals": {
+      "gaines_1939": {
+        "file": "sources/manuals/gutenberg_75074/pg75074.txt",
+        "sha256": "888a47c197af9e3c2b3181e75037761a19ca74b7faf3597ced274736b38a5ad2",
+        "citation": "Gaines, Helen Fouch\u00e9. Elementary Cryptanalysis. Boston: American Photographic Publishing Co., 1939. Project Gutenberg eBook #75074 (released 2025-01-09), retrieved 2026-12-21."
+      }
+    },
+    "terms": {
+      "homophonic": "homophon",
+      "multiple_substitution": "multiple[- ]substitut|multiple equivalents|variants?\\b",
+      "nulls": "\\bnulls?\\b",
+      "keyword_alphabet": "key[- ]?word",
+      "symbols_or_signs": "pig[- ]?pen|masonic|\\bsymbols?\\b",
+      "numbers_in_plaintext": "numerals?|\\bnumbers? (?:in|of) the (?:text|message)",
+      "transposition": "transposition",
+      "route": "\\broute",
+      "vigenere": "vigen[e\u00e8]re",
+      "playfair": "playfair",
+      "nihilist": "nihilist"
+    }
+  },
+  "result": {
+    "label": "EXPLORATORY (Phase 6)",
+    "manuals": {
+      "gaines_1939": {
+        "citation": "Gaines, Helen Fouch\u00e9. Elementary Cryptanalysis. Boston: American Photographic Publishing Co., 1939. Project Gutenberg eBook #75074 (released 2025-01-09), retrieved 2026-12-21.",
+        "sha256": "888a47c197af9e3c2b3181e75037761a19ca74b7faf3597ced274736b38a5ad2",
+        "body_lines": 15016,
+        "chapters": [
+          {
+            "chapter": "CHAPTER I",
+            "title": "General Information"
+          },
+          {
+            "chapter": "CHAPTER II",
+            "title": "Concealment Devices"
+          },
+          {
+            "chapter": "CHAPTER III",
+            "title": "Transposition Types"
+          },
+          {
+            "chapter": "CHAPTER IV",
+            "title": "Geometrical Types \u2014 The Nihilist Transposition"
+          },
+          {
+            "chapter": "CHAPTER V",
+            "title": "Geometrical Types \u2014 The Turning Grille"
+          },
+          {
+            "chapter": "CHAPTER VI",
+            "title": "Irregular Types \u2014 Columnar Transposition"
+          },
+          {
+            "chapter": "CHAPTER VII",
+            "title": "General Methods \u2014 Multiple Anagramming, Etc."
+          },
+          {
+            "chapter": "CHAPTER VIII",
+            "title": "Substitution Types"
+          },
+          {
+            "chapter": "CHAPTER IX",
+            "title": "Simple Substitution \u2014 Fundamentals"
+          },
+          {
+            "chapter": "CHAPTER X",
+            "title": "The Consonant-Line Short Cut"
+          },
+          {
+            "chapter": "CHAPTER XI",
+            "title": "Simple Substitution with Complexities"
+          },
+          {
+            "chapter": "CHAPTER XII",
+            "title": "Multiple-Alphabet Ciphers \u2014 The Vigen\u00e8re"
+          },
+          {
+            "chapter": "CHAPTER XIII",
+            "title": "The Gronsfeld, Porta, and Beaufort Ciphers"
+          },
+          {
+            "chapter": "CHAPTER XIV",
+            "title": "The Kasiski Method for Periodic Ciphers"
+          },
+          {
+            "chapter": "CHAPTER XV",
+            "title": "Miscellaneous Phases of Vigen\u00e8re Decryptment"
+          },
+          {
+            "chapter": "CHAPTER XVI",
+            "title": "Auto-Encipherment"
+          },
+          {
+            "chapter": "CHAPTER XVII",
+            "title": "Some Periodic Number-Ciphers"
+          },
+          {
+            "chapter": "CHAPTER XVIII",
+            "title": "Periodic Ciphers with Mixed Alphabets"
+          },
+          {
+            "chapter": "CHAPTER XIX",
+            "title": "Polyalphabetical Encipherment Applied by Groups"
+          },
+          {
+            "chapter": "CHAPTER XX",
+            "title": "Vigen\u00e8re with Key-Progression"
+          },
+          {
+            "chapter": "CHAPTER XXI",
+            "title": "Polygram Substitution \u2014 The Playfair Cipher"
+          },
+          {
+            "chapter": "CHAPTER XXII",
+            "title": "Highlights of Fractional Substitution"
+          },
+          {
+            "chapter": "CHAPTER XXIII",
+            "title": "Investigating the Unknown Cipher"
+          }
+        ],
+        "terms": {
+          "homophonic": {
+            "regex": "homophon",
+            "lines_matching": 1,
+            "by_chapter": {
+              "CHAPTER I": 1
+            }
+          },
+          "multiple_substitution": {
+            "regex": "multiple[- ]substitut|multiple equivalents|variants?\\b",
+            "lines_matching": 50,
+            "by_chapter": {
+              "CHAPTER XI": 3,
+              "CHAPTER XIII": 21,
+              "CHAPTER XIV": 1,
+              "CHAPTER XV": 4,
+              "CHAPTER XVI": 13,
+              "CHAPTER XVII": 1,
+              "CHAPTER XVIII": 1,
+              "CHAPTER XX": 3,
+              "CHAPTER XXI": 1,
+              "CHAPTER XXIII": 2
+            }
+          },
+          "nulls": {
+            "regex": "\\bnulls?\\b",
+            "lines_matching": 37,
+            "by_chapter": {
+              "CHAPTER II": 3,
+              "CHAPTER III": 3,
+              "CHAPTER IV": 3,
+              "CHAPTER V": 2,
+              "CHAPTER VI": 5,
+              "CHAPTER VII": 3,
+              "CHAPTER XI": 3,
+              "CHAPTER XII": 2,
+              "CHAPTER XV": 3,
+              "CHAPTER XXI": 5,
+              "CHAPTER XXII": 1,
+              "CHAPTER XXIII": 4
+            }
+          },
+          "keyword_alphabet": {
+            "regex": "key[- ]?word",
+            "lines_matching": 96,
+            "by_chapter": {
+              "CHAPTER II": 1,
+              "CHAPTER IV": 4,
+              "CHAPTER V": 3,
+              "CHAPTER VI": 8,
+              "CHAPTER VII": 7,
+              "CHAPTER IX": 15,
+              "CHAPTER XII": 8,
+              "CHAPTER XIII": 18,
+              "CHAPTER XIV": 2,
+              "CHAPTER XV": 3,
+              "CHAPTER XVI": 1,
+              "CHAPTER XVII": 5,
+              "CHAPTER XVIII": 11,
+              "CHAPTER XX": 3,
+              "CHAPTER XXI": 3,
+              "CHAPTER XXII": 3,
+              "CHAPTER XXIII": 1
+            }
+          },
+          "symbols_or_signs": {
+            "regex": "pig[- ]?pen|masonic|\\bsymbols?\\b",
+            "lines_matching": 29,
+            "by_chapter": {
+              "CHAPTER I": 7,
+              "CHAPTER VIII": 7,
+              "CHAPTER IX": 4,
+              "CHAPTER XI": 5,
+              "CHAPTER XXII": 4,
+              "CHAPTER XXIII": 2
+            }
+          },
+          "numbers_in_plaintext": {
+            "regex": "numerals?|\\bnumbers? (?:in|of) the (?:text|message)",
+            "lines_matching": 9,
+            "by_chapter": {
+              "CHAPTER II": 2,
+              "CHAPTER V": 7
+            }
+          },
+          "transposition": {
+            "regex": "transposition",
+            "lines_matching": 126,
+            "by_chapter": {
+              "front matter": 3,
+              "CHAPTER I": 3,
+              "CHAPTER II": 3,
+              "CHAPTER III": 24,
+              "CHAPTER IV": 13,
+              "CHAPTER V": 3,
+              "CHAPTER VI": 7,
+              "CHAPTER VII": 25,
+              "CHAPTER IX": 5,
+              "CHAPTER XI": 1,
+              "CHAPTER XIV": 1,
+              "CHAPTER XV": 1,
+              "CHAPTER XVII": 1,
+              "CHAPTER XVIII": 1,
+              "CHAPTER XXI": 1,
+              "CHAPTER XXII": 3,
+              "CHAPTER XXIII": 31
+            }
+          },
+          "route": {
+            "regex": "\\broute",
+            "lines_matching": 27,
+            "by_chapter": {
+              "CHAPTER III": 10,
+              "CHAPTER IV": 4,
+              "CHAPTER V": 5,
+              "CHAPTER VII": 4,
+              "CHAPTER IX": 1,
+              "CHAPTER XXIII": 3
+            }
+          },
+          "vigenere": {
+            "regex": "vigen[e\u00e8]re",
+            "lines_matching": 155,
+            "by_chapter": {
+              "front matter": 3,
+              "CHAPTER XII": 16,
+              "CHAPTER XIII": 39,
+              "CHAPTER XIV": 23,
+              "CHAPTER XV": 14,
+              "CHAPTER XVI": 34,
+              "CHAPTER XVII": 5,
+              "CHAPTER XVIII": 9,
+              "CHAPTER XX": 8,
+              "CHAPTER XXIII": 4
+            }
+          },
+          "playfair": {
+            "regex": "playfair",
+            "lines_matching": 20,
+            "by_chapter": {
+              "front matter": 2,
+              "CHAPTER XXI": 15,
+              "CHAPTER XXIII": 3
+            }
+          },
+          "nihilist": {
+            "regex": "nihilist",
+            "lines_matching": 34,
+            "by_chapter": {
+              "front matter": 1,
+              "CHAPTER IV": 16,
+              "CHAPTER V": 2,
+              "CHAPTER VII": 5,
+              "CHAPTER XVII": 7,
+              "CHAPTER XXII": 1,
+              "CHAPTER XXIII": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

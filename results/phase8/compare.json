@@ -1,0 +1,651 @@
+{
+  "meta": {
+    "experiment": "phase8_compare",
+    "config_file": "configs/phase8/compare.yaml",
+    "config_hash": "54946f9406909893ce1598e13d5aeac81d3cef9ac389fc2f5be5824831f3ba10",
+    "seed": 0,
+    "git": {
+      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T03:03:03+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-21T03:03:03+00:00",
+    "wall_clock_seconds": 0.099,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase8_compare",
+    "output": "phase8/compare.json",
+    "budget_seconds": 1800,
+    "protocol": "configs/phase8/protocol.yaml",
+    "replication_dir": "results/phase8/replication",
+    "alpha": 0.001,
+    "deterministic_extra": [
+      "phase2/corpus_lm.json"
+    ],
+    "stochastic_extra": [
+      "phase5/controls_.*",
+      "phase7/audit\\.json"
+    ],
+    "volatile_key_pattern": "(cpu|wall|time|duration|commit|^chunks$|private_file|^file$|^files$|ledger_rows_appended|^seed$|^git$|start_utc|end_utc|built_utc|n_jobs|_seconds)",
+    "analysis_pairs": {
+      "phase5/analysis_reptargets_origcontrols.json": "phase5/analysis.json",
+      "phase5/analysis_reptargets_repcontrols.json": "phase5/analysis.json"
+    }
+  },
+  "result": {
+    "ks": {
+      "tests": 0,
+      "threshold": 0.001,
+      "divergent": [],
+      "min_p": null,
+      "all": []
+    },
+    "proportions": {
+      "tests": 0,
+      "threshold": 0.001,
+      "divergent": [],
+      "min_p": null,
+      "all": []
+    },
+    "files": {
+      "environment.json": {
+        "original": "results/environment.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": false,
+        "first_difference": "pip_freeze (length 15 vs 16)"
+      },
+      "phase0/env_migration_diff.json": {
+        "original": "results/phase0/env_migration_diff.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": false,
+        "first_difference": "n_unexpected_differences"
+      },
+      "phase0/independent_checks.json": {
+        "original": "results/phase0/independent_checks.json",
+        "original_seed": 20261211,
+        "replication_seed": 21261214,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 56,
+        "decision_differences": [],
+        "numbers_compared": 615,
+        "numbers_identical": 523,
+        "largest_differences": [
+          {
+            "path": "E_homophone_controls/0/distinct_tail",
+            "original": 25036,
+            "replication": 24854
+          },
+          {
+            "path": "E_homophone_controls/11/distinct_tail",
+            "original": 66141,
+            "replication": 66314
+          },
+          {
+            "path": "E_homophone_controls/8/distinct_tail",
+            "original": 41097,
+            "replication": 40925
+          },
+          {
+            "path": "E_homophone_controls/3/distinct_tail",
+            "original": 21152,
+            "replication": 21232
+          },
+          {
+            "path": "D_simulations/7/distinct_tail",
+            "original": 1199,
+            "replication": 1275
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase0/prior_rerun.json": {
+        "original": "results/phase0/prior_rerun.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": false,
+        "first_difference": "ledger_denominator"
+      },
+      "phase1/build_transcriptions.json": {
+        "original": "results/phase1/build_transcriptions.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": false,
+        "first_difference": "transcription_file_sha256/Z13.json"
+      },
+      "phase1/control_verify.json": {
+        "original": "results/phase1/control_verify.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "phase1/glyph_extract.json": {
+        "original": "results/phase1/glyph_extract.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "phase1/sources_manifest.json": {
+        "original": "results/phase1/sources_manifest.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "phase2/corpus_lm.json": {
+        "original": "results/phase2/corpus_lm.json",
+        "original_seed": 20261211,
+        "replication_seed": 20261211,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "phase2/habits.json": {
+        "original": "results/phase2/habits.json",
+        "original_seed": 20261212,
+        "replication_seed": 21261215,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 0,
+        "decision_differences": [],
+        "numbers_compared": 362,
+        "numbers_identical": 343,
+        "largest_differences": [
+          {
+            "path": "Z340/orders/as_written/repetition/null_mean",
+            "original": 112.312,
+            "replication": 111.7735
+          },
+          {
+            "path": "Z408/orders/as_written/repetition/null_mean",
+            "original": 125.24,
+            "replication": 124.8915
+          },
+          {
+            "path": "Z340/orders/reading_order/repetition/null_mean",
+            "original": 108.203,
+            "replication": 108.354
+          },
+          {
+            "path": "Z340/orders/as_written/repetition/null_adjacent_mean",
+            "original": 9.3185,
+            "replication": 9.413
+          },
+          {
+            "path": "Z340/orders/reading_order/cycling/p_cycle_ge",
+            "original": 0.2958520739630185,
+            "replication": 0.3173413293353323
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase2/reproduce.json": {
+        "original": "results/phase2/reproduce.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "phase3/limits.json": {
+        "original": "results/phase3/limits.json",
+        "original_seed": 20261219,
+        "replication_seed": 21261222,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 788,
+        "decision_differences": [],
+        "numbers_compared": 2830,
+        "numbers_identical": 2380,
+        "largest_differences": [
+          {
+            "path": "variants/Z32.crosshair_null/families/homophonic_k(k=4)/with_any_transposition/log2E_model",
+            "original": 184.23551363491708,
+            "replication": 183.56764154473456
+          },
+          {
+            "path": "z32_alphabets/Z32.crosshair_null/letters|f=0.0|homophonic/log2E_model",
+            "original": 71.7245574302454,
+            "replication": 71.0566853400629
+          },
+          {
+            "path": "z32_alphabets/Z32.crosshair_null+squares_merged/letters|f=0.0|homophonic/log2E_model",
+            "original": 67.79794799558323,
+            "replication": 67.13007590540073
+          },
+          {
+            "path": "variants/Z32.crosshair_null/families/periodic_poly(p=8)/with_columnar_transposition/log2E_model",
+            "original": 91.86279763187167,
+            "replication": 91.19492554168917
+          },
+          {
+            "path": "variants/Z32.crosshair_null/families/periodic_poly(p=8)/log2E/model_fragment",
+            "original": 76.36619347729606,
+            "replication": 75.69832138711357
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase4/feasibility.json": {
+        "original": "results/phase4/feasibility.json",
+        "original_seed": 2026122001,
+        "replication_seed": 2027122004,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 0,
+        "decision_differences": [],
+        "numbers_compared": 44,
+        "numbers_identical": 17,
+        "largest_differences": [
+          {
+            "path": "C3_acceptance_running_text/N12_S7/monoalphabetic_accept_rate",
+            "original": 0.09495,
+            "replication": 0.08655
+          },
+          {
+            "path": "C3_acceptance_running_text/N12_S9/monoalphabetic_accept_rate",
+            "original": 0.33655,
+            "replication": 0.3409
+          },
+          {
+            "path": "C3_acceptance_running_text/N32_S29/homophonic_accept_rate",
+            "original": 0.06005,
+            "replication": 0.064
+          },
+          {
+            "path": "C3_acceptance_running_text/N12_S9/periodic_p2_accept_rate",
+            "original": 0.1553,
+            "replication": 0.1519
+          },
+          {
+            "path": "C3_acceptance_running_text/N32_S28/homophonic_accept_rate",
+            "original": 0.10045,
+            "replication": 0.10335
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/admissibility_targets.json": {
+        "original": "results/phase5/admissibility_targets.json",
+        "original_seed": 2026122140,
+        "replication_seed": 2027122143,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 0,
+        "decision_differences": [],
+        "numbers_compared": 112,
+        "numbers_identical": 23,
+        "largest_differences": [
+          {
+            "path": "targets/Z13.circles_distinct+crosshair_null|homophonic/distinct_near_best",
+            "original": 25,
+            "replication": 71
+          },
+          {
+            "path": "targets/Z13.circles_distinct|monoalphabetic/distinct_near_best",
+            "original": 1,
+            "replication": 45
+          },
+          {
+            "path": "targets/Z13.circles_distinct+crosshair_null|monoalphabetic/distinct_near_best",
+            "original": 71,
+            "replication": 31
+          },
+          {
+            "path": "targets/Z13.canonical|periodic_p3/distinct_near_best",
+            "original": 66,
+            "replication": 28
+          },
+          {
+            "path": "targets/Z13.canonical|monoalphabetic/distinct_near_best",
+            "original": 51,
+            "replication": 16
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/analysis_reptargets_origcontrols.json": {
+        "original": "results/phase5/analysis.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 60,
+        "decision_differences": [],
+        "numbers_compared": 836,
+        "numbers_identical": 539,
+        "largest_differences": [
+          {
+            "path": "ciphers/Z13/variants/Z13.crosshair_null/families/C4_zodiac_windows/z_target_by_config/periodic_p2",
+            "original": 2.6307170930987547,
+            "replication": -2.3161171095735678
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.circles_distinct/families/C4_zodiac_windows/z_target_by_config/periodic_p2",
+            "original": 2.4963041541538464,
+            "replication": -0.7275866026418228
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.crosshair_null/families/C2_profile/z_target_by_config/periodic_p2",
+            "original": 2.699171174608591,
+            "replication": -0.422177253548668
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.circles_distinct/families/C4_zodiac_windows/T_target",
+            "original": 2.4963041541538464,
+            "replication": -0.42256057475054537
+          },
+          {
+            "path": "ciphers/Z13/variants/Z13.circles_distinct/families/C2_profile/z_target_by_config/periodic_p2",
+            "original": 2.5492775114945405,
+            "replication": -0.15087326421432212
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 3
+      },
+      "phase5/structural.json": {
+        "original": "results/phase5/structural.json",
+        "original_seed": 2026122130,
+        "replication_seed": 2027122133,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 5,
+        "decision_differences": [],
+        "numbers_compared": 188,
+        "numbers_identical": 139,
+        "largest_differences": [
+          {
+            "path": "S2/variants/Z32.canonical/models/z408_cycled/sim_quantiles_5_50_95/2",
+            "original": 7.0,
+            "replication": 8.0
+          },
+          {
+            "path": "S2/variants/Z32.canonical/models/z340_cycled/sim_mean",
+            "original": 3.15549,
+            "replication": 3.17672
+          },
+          {
+            "path": "S1/variants/Z13.circles_distinct/models/mono/sim_mean",
+            "original": 4.45256,
+            "replication": 4.43135
+          },
+          {
+            "path": "S2/variants/Z32.canonical/models/z408_cycled/sim_mean",
+            "original": 3.47049,
+            "replication": 3.48702
+          },
+          {
+            "path": "S1/variants/Z13.canonical/models/mono/sim_mean",
+            "original": 4.43462,
+            "replication": 4.4463
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase5/targets.json": {
+        "original": "results/phase5/targets.json",
+        "original_seed": 2026122120,
+        "replication_seed": 2027122123,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 0,
+        "decision_differences": [],
+        "numbers_compared": 84,
+        "numbers_identical": 35,
+        "largest_differences": [
+          {
+            "path": "targets/Z13.crosshair_null|periodic_p2/cov",
+            "original": 0.25,
+            "replication": 0.75
+          },
+          {
+            "path": "targets/Z13.circles_distinct+crosshair_null|periodic_p3/cov",
+            "original": 0.8333,
+            "replication": 0.5
+          },
+          {
+            "path": "targets/Z13.circles_distinct+crosshair_null|homophonic/cov",
+            "original": 0.6667,
+            "replication": 1.0
+          },
+          {
+            "path": "targets/Z13.canonical|periodic_p2/cov",
+            "original": 0.3846,
+            "replication": 0.6923
+          },
+          {
+            "path": "targets/Z32.canonical|periodic_p3/cov",
+            "original": 0.625,
+            "replication": 0.875
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase6/key_reuse.json": {
+        "original": "results/phase6/key_reuse.json",
+        "original_seed": 2026122201,
+        "replication_seed": 2027122204,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 8,
+        "decision_differences": [],
+        "numbers_compared": 231,
+        "numbers_identical": 124,
+        "largest_differences": [
+          {
+            "path": "E1_positive_control/Z340|L13/median_p",
+            "original": 0.39930034982508744,
+            "replication": 0.4427786106946527
+          },
+          {
+            "path": "E1_key_reuse/results/Z13.crosshair_null|keyZ340/p_score_bonferroni_within_E1",
+            "original": 0.40315968403159685,
+            "replication": 0.36476352364763526
+          },
+          {
+            "path": "E1_key_reuse/results/Z13.canonical|keyZ340/p_score_bonferroni_within_E1",
+            "original": 0.1503849615038496,
+            "replication": 0.11838816118388161
+          },
+          {
+            "path": "E2_self_mapping/Z408/null_mean",
+            "original": 1.0069,
+            "replication": 0.9772
+          },
+          {
+            "path": "E1_key_reuse/results/Z13.circles_distinct+crosshair_null|keyZ340/p_score_bonferroni_within_E1",
+            "original": 0.39036096390360964,
+            "replication": 0.36476352364763526
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "phase6/manuals.json": {
+        "original": "results/phase6/manuals.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "phase7/audit.json": {
+        "original": "results/phase7/audit.json",
+        "original_seed": 0,
+        "replication_seed": 0,
+        "original_status": "complete",
+        "replication_status": "complete",
+        "replication_commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+        "replication_dirty": false,
+        "kind": "stochastic",
+        "decision_fields_compared": 15,
+        "decision_differences": [],
+        "numbers_compared": 197,
+        "numbers_identical": 189,
+        "largest_differences": [
+          {
+            "path": "K3_alternatives/Z13.circles_distinct+crosshair_null|homophonic/phase5_admissibility_distinct_near_best",
+            "original": 25,
+            "replication": 71
+          },
+          {
+            "path": "K3_alternatives/Z32.canonical|homophonic/phase5_admissibility_distinct_near_best",
+            "original": 3,
+            "replication": 34
+          },
+          {
+            "path": "K3_alternatives/Z32.squares_merged|homophonic/phase5_admissibility_distinct_near_best",
+            "original": 5,
+            "replication": 22
+          },
+          {
+            "path": "K3_alternatives/Z32.crosshair_null+squares_merged|homophonic/phase5_admissibility_distinct_near_best",
+            "original": 22,
+            "replication": 11
+          },
+          {
+            "path": "K3_alternatives/Z13.canonical|homophonic/phase5_admissibility_distinct_near_best",
+            "original": 42,
+            "replication": 35
+          }
+        ],
+        "structure_only_in_original": 0,
+        "structure_only_in_replication": 0
+      },
+      "transcriptions/Z13.json": {
+        "original": "transcriptions/Z13.json",
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "transcriptions/Z32.json": {
+        "original": "transcriptions/Z32.json",
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "transcriptions/Z340.json": {
+        "original": "transcriptions/Z340.json",
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "transcriptions/Z408.json": {
+        "original": "transcriptions/Z408.json",
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      },
+      "transcriptions/symbols.json": {
+        "original": "transcriptions/symbols.json",
+        "kind": "deterministic",
+        "identical": true,
+        "first_difference": null
+      }
+    },
+    "summary": {
+      "files_compared": 25,
+      "deterministic": 15,
+      "deterministic_not_identical": [
+        "environment.json",
+        "phase0/env_migration_diff.json",
+        "phase0/prior_rerun.json",
+        "phase1/build_transcriptions.json"
+      ],
+      "stochastic": 10,
+      "stochastic_with_decision_differences": [],
+      "ks_divergent": 0,
+      "proportion_divergent": 0,
+      "replication_runs_not_complete": [],
+      "dirty_replication_runs": []
+    }
+  }
+}

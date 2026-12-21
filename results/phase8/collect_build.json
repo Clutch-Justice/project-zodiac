@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "experiment": "phase8_collect",
+    "config_file": "configs/phase8/collect.yaml",
+    "config_hash": "cb28116736b59f1ecc5a23e15d9084831ef1e592b6f9caef71d1053330e7be50",
+    "seed": 0,
+    "git": {
+      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T03:02:30+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-21T03:02:30+00:00",
+    "wall_clock_seconds": 0.033,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase8_collect",
+    "output": "phase8/collect_build.json",
+    "budget_seconds": 120,
+    "original_ledger_rows": 93,
+    "files": [
+      "results/environment.json",
+      "results/phase0/prior_rerun.json",
+      "results/phase0/independent_checks.json",
+      "results/phase0/env_migration_diff.json",
+      "results/phase1/sources_manifest.json",
+      "results/phase1/glyph_extract.json",
+      "results/phase1/control_verify.json",
+      "results/phase1/build_transcriptions.json",
+      "results/phase2/corpus_lm.json",
+      "results/phase2/reproduce.json",
+      "results/phase2/habits.json",
+      "results/phase3/limits.json",
+      "results/phase4/feasibility.json",
+      "results/phase5/targets.json",
+      "results/phase5/admissibility_targets.json",
+      "results/phase5/structural.json",
+      "results/phase6/key_reuse.json",
+      "results/phase6/manuals.json",
+      "results/phase7/audit.json"
+    ]
+  },
+  "result": {
+    "copied": [
+      "results/phase8/replication/environment.json",
+      "results/phase8/replication/phase0/prior_rerun.json",
+      "results/phase8/replication/phase0/independent_checks.json",
+      "results/phase8/replication/phase0/env_migration_diff.json",
+      "results/phase8/replication/phase1/sources_manifest.json",
+      "results/phase8/replication/phase1/glyph_extract.json",
+      "results/phase8/replication/phase1/control_verify.json",
+      "results/phase8/replication/phase1/build_transcriptions.json",
+      "results/phase8/replication/phase2/corpus_lm.json",
+      "results/phase8/replication/phase2/reproduce.json",
+      "results/phase8/replication/phase2/habits.json",
+      "results/phase8/replication/phase3/limits.json",
+      "results/phase8/replication/phase4/feasibility.json",
+      "results/phase8/replication/phase5/targets.json",
+      "results/phase8/replication/phase5/admissibility_targets.json",
+      "results/phase8/replication/phase5/structural.json",
+      "results/phase8/replication/phase6/key_reuse.json",
+      "results/phase8/replication/phase6/manuals.json",
+      "results/phase8/replication/phase7/audit.json"
+    ],
+    "missing": [],
+    "ledger_rows_appended_by_replication": 67
+  }
+}

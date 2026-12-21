@@ -1,0 +1,570 @@
+{
+  "meta": {
+    "experiment": "phase0_env_migration_diff",
+    "config_file": "configs/phase0/env_migration_diff.yaml",
+    "config_hash": "1677f3ab4f69eb04e89a3800b951b8c261f253385643e19fb0cd9682fa4ce365",
+    "seed": 0,
+    "git": {
+      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T02:56:11+00:00",
+    "budget_seconds": 60.0,
+    "end_utc": "2026-12-21T02:56:11+00:00",
+    "wall_clock_seconds": 0.066,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase0_env_migration_diff",
+    "output": "phase0/env_migration_diff.json",
+    "budget_seconds": 60,
+    "baseline_ref": "6c91cd8",
+    "files": [
+      "results/phase0/prior_rerun.json",
+      "results/phase0/independent_checks.json"
+    ],
+    "float_tolerance": 1e-12,
+    "expected_changes": [
+      "$.ledger_"
+    ]
+  },
+  "result": {
+    "baseline_ref": "6c91cd8",
+    "baseline_environment": {
+      "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+      "implementation": "CPython",
+      "platform": "macOS-15.3.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "numpy": "2.0.2"
+    },
+    "current_environment": {
+      "python": "3.13.18 (main, Oct 25 2026, 18:31:23) [Clang 17.0.0 (clang-1700.6.4.2)]",
+      "implementation": "CPython",
+      "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "numpy": "2.5.5"
+    },
+    "files": {
+      "results/phase0/prior_rerun.json": {
+        "n_differences": 4,
+        "differences": [
+          {
+            "path": "$.comparisons.results.json.byte_identical",
+            "shipped": false,
+            "rerun": true
+          },
+          {
+            "path": "$.comparisons.results.json.differences",
+            "shipped": "list[5]",
+            "rerun": "list[0]"
+          },
+          {
+            "path": "$.comparisons.results.json.n_differences",
+            "shipped": 5,
+            "rerun": 0
+          },
+          {
+            "path": "$.comparisons.results.json.rerun_sha256",
+            "shipped": "906b3bfc4622fece31290027f2b5e580d587909cc2710c51a6b762cbbb915020",
+            "rerun": "2b818617eeb355af25fc9098e0439c736f8dd3b7e001678472c68a0b27f0b5d7"
+          }
+        ],
+        "n_expected_bookkeeping_changes": 4,
+        "expected_bookkeeping_changes": [
+          {
+            "path": "$.ledger_denominator",
+            "shipped": "<absent>",
+            "rerun": 46
+          },
+          {
+            "path": "$.ledger_rows_by_status",
+            "shipped": "<absent>",
+            "rerun": {
+              "audit_rerun_identical_config_unpreregistered": 39,
+              "complete": 54,
+              "external_unpreregistered": 13
+            }
+          },
+          {
+            "path": "$.ledger_rows_written",
+            "shipped": 26,
+            "rerun": 13
+          },
+          {
+            "path": "$.ledger_total_rows",
+            "shipped": "<absent>",
+            "rerun": 106
+          }
+        ]
+      },
+      "results/phase0/independent_checks.json": {
+        "n_differences": 92,
+        "differences": [
+          {
+            "path": "$.D_simulations[1].distinct_tail",
+            "shipped": 955,
+            "rerun": 966
+          },
+          {
+            "path": "$.D_simulations[1].exact_profile",
+            "shipped": 398,
+            "rerun": 385
+          },
+          {
+            "path": "$.D_simulations[1].mean_distinct",
+            "shipped": 11.500925,
+            "rerun": 11.50261
+          },
+          {
+            "path": "$.D_simulations[1].rate_profile",
+            "shipped": 0.00199,
+            "rerun": 0.001925
+          },
+          {
+            "path": "$.D_simulations[1].rate_profile_wilson95[0]",
+            "shipped": 0.0018040218604190856,
+            "rerun": 0.001742229090284654
+          },
+          {
+            "path": "$.D_simulations[1].rate_profile_wilson95[1]",
+            "shipped": 0.0021951086212090667,
+            "rerun": 0.0021269038882437727
+          },
+          {
+            "path": "$.D_simulations[1].z_mine_vs_prior_profile",
+            "shipped": 1.1187252837756445,
+            "rerun": 0.7444064597427079
+          },
+          {
+            "path": "$.D_simulations[1].z_mine_vs_prior_tail",
+            "shipped": -0.3918484467799712,
+            "rerun": -0.18589075781043743
+          },
+          {
+            "path": "$.D_simulations[3].distinct_tail",
+            "shipped": 1486,
+            "rerun": 1458
+          },
+          {
+            "path": "$.D_simulations[3].exact_profile",
+            "shipped": 466,
+            "rerun": 453
+          },
+          {
+            "path": "$.D_simulations[3].mean_distinct",
+            "shipped": 11.4465,
+            "rerun": 11.44566
+          },
+          {
+            "path": "$.D_simulations[3].rate_profile",
+            "shipped": 0.00233,
+            "rerun": 0.002265
+          },
+          {
+            "path": "$.D_simulations[3].rate_profile_wilson95[0]",
+            "shipped": 0.002128042204807737,
+            "rerun": 0.0020660017115952667
+          },
+          {
+            "path": "$.D_simulations[3].rate_profile_wilson95[1]",
+            "shipped": 0.002551075216111286,
+            "rerun": 0.002483118206224031
+          },
+          {
+            "path": "$.D_simulations[3].z_mine_vs_prior_profile",
+            "shipped": 1.0315894726358643,
+            "rerun": 0.6852442848564863
+          },
+          {
+            "path": "$.D_simulations[3].z_mine_vs_prior_tail",
+            "shipped": 0.8471533210506285,
+            "rerun": 0.4262768660932788
+          },
+          {
+            "path": "$.D_simulations[5].distinct_tail",
+            "shipped": 910,
+            "rerun": 930
+          },
+          {
+            "path": "$.D_simulations[5].exact_profile",
+            "shipped": 674,
+            "rerun": 692
+          },
+          {
+            "path": "$.D_simulations[5].mean_distinct",
+            "shipped": 23.668355,
+            "rerun": 23.674975
+          },
+          {
+            "path": "$.D_simulations[5].rate_profile",
+            "shipped": 0.00337,
+            "rerun": 0.00346
+          },
+          {
+            "path": "$.D_simulations[5].rate_profile_wilson95[0]",
+            "shipped": 0.0031253730526144856,
+            "rerun": 0.0032120161763527933
+          },
+          {
+            "path": "$.D_simulations[5].rate_profile_wilson95[1]",
+            "shipped": 0.0036337044179001413,
+            "rerun": 0.003727057836915299
+          },
+          {
+            "path": "$.D_simulations[5].z_mine_vs_prior_profile",
+            "shipped": 0.8091570608816213,
+            "rerun": 1.2029185060084024
+          },
+          {
+            "path": "$.D_simulations[5].z_mine_vs_prior_tail",
+            "shipped": 0.5011304891582818,
+            "rerun": 0.8801590172397274
+          },
+          {
+            "path": "$.D_simulations[7].distinct_tail",
+            "shipped": 1199,
+            "rerun": 1275
+          },
+          {
+            "path": "$.D_simulations[7].exact_profile",
+            "shipped": 830,
+            "rerun": 887
+          },
+          {
+            "path": "$.D_simulations[7].mean_distinct",
+            "shipped": 23.665445,
+            "rerun": 23.657
+          },
+          {
+            "path": "$.D_simulations[7].rate_profile",
+            "shipped": 0.00415,
+            "rerun": 0.004435
+          },
+          {
+            "path": "$.D_simulations[7].rate_profile_wilson95[0]",
+            "shipped": 0.003877621908954623,
+            "rerun": 0.004153149912452969
+          },
+          {
+            "path": "$.D_simulations[7].rate_profile_wilson95[1]",
+            "shipped": 0.004441425598756708,
+            "rerun": 0.004735886647311002
+          },
+          {
+            "path": "$.D_simulations[7].z_mine_vs_prior_profile",
+            "shipped": -0.5591693788390888,
+            "rerun": 0.5665127693017514
+          },
+          {
+            "path": "$.D_simulations[7].z_mine_vs_prior_tail",
+            "shipped": 0.1842422603433069,
+            "rerun": 1.4274360577312981
+          },
+          {
+            "path": "$.E_homophone_controls[0].distinct_tail",
+            "shipped": 25036,
+            "rerun": 24854
+          },
+          {
+            "path": "$.E_homophone_controls[0].exact_profile",
+            "shipped": 5307,
+            "rerun": 5273
+          },
+          {
+            "path": "$.E_homophone_controls[0].mean_distinct",
+            "shipped": 9.30139,
+            "rerun": 9.30113
+          },
+          {
+            "path": "$.E_homophone_controls[0].rate_profile_wilson95[0]",
+            "shipped": 0.05169767490754708,
+            "rerun": 0.05136189667067997
+          },
+          {
+            "path": "$.E_homophone_controls[0].rate_profile_wilson95[1]",
+            "shipped": 0.05447666103726641,
+            "rerun": 0.054132465395050074
+          },
+          {
+            "path": "$.E_homophone_controls[0].z_mine_vs_prior_profile",
+            "shipped": -0.21871573388228707,
+            "rerun": -0.41545596001571683
+          },
+          {
+            "path": "$.E_homophone_controls[0].z_mine_vs_prior_tail",
+            "shipped": 1.4199791907448314,
+            "rerun": 0.8788355324750607
+          },
+          {
+            "path": "$.E_homophone_controls[1].distinct_tail",
+            "shipped": 135,
+            "rerun": 120
+          },
+          {
+            "path": "$.E_homophone_controls[1].exact_profile",
+            "shipped": 59,
+            "rerun": 55
+          },
+          {
+            "path": "$.E_homophone_controls[1].mean_distinct",
+            "shipped": 11.61592,
+            "rerun": 11.62459
+          },
+          {
+            "path": "$.E_homophone_controls[1].rate_profile_wilson95[0]",
+            "shipped": 0.0004574657771137661,
+            "rerun": 0.0004226123324926616
+          },
+          {
+            "path": "$.E_homophone_controls[1].rate_profile_wilson95[1]",
+            "shipped": 0.0007609020079964257,
+            "rerun": 0.0007157585256665369
+          },
+          {
+            "path": "$.E_homophone_controls[1].z_mine_vs_prior_profile",
+            "shipped": 1.038370811937333,
+            "rerun": 0.8453761951132336
+          },
+          {
+            "path": "$.E_homophone_controls[1].z_mine_vs_prior_tail",
+            "shipped": 1.442425794004136,
+            "rerun": 0.9488537559617495
+          },
+          {
+            "path": "$.E_homophone_controls[2].mean_distinct",
+            "shipped": 12.59023,
+            "rerun": 12.59234
+          },
+          {
+            "path": "$.E_homophone_controls[3].distinct_tail",
+            "shipped": 21152,
+            "rerun": 21232
+          },
+          {
+            "path": "$.E_homophone_controls[3].exact_profile",
+            "shipped": 3500,
+            "rerun": 3574
+          },
+          {
+            "path": "$.E_homophone_controls[3].mean_distinct",
+            "shipped": 9.37539,
+            "rerun": 9.37896
+          },
+          {
+            "path": "$.E_homophone_controls[3].rate_profile_wilson95[0]",
+            "shipped": 0.03387868610918513,
+            "rerun": 0.034607122679957976
+          },
+          {
+            "path": "$.E_homophone_controls[3].rate_profile_wilson95[1]",
+            "shipped": 0.0361570380855171,
+            "rerun": 0.03690854466333764
+          },
+          {
+            "path": "$.E_homophone_controls[3].z_mine_vs_prior_profile",
+            "shipped": -0.3858709089186111,
+            "rerun": 0.1321870707680846
+          },
+          {
+            "path": "$.E_homophone_controls[3].z_mine_vs_prior_tail",
+            "shipped": -1.1620943028254163,
+            "rerun": -0.9084238087192196
+          },
+          {
+            "path": "$.E_homophone_controls[4].distinct_tail",
+            "shipped": 53,
+            "rerun": 59
+          },
+          {
+            "path": "$.E_homophone_controls[4].exact_profile",
+            "shipped": 33,
+            "rerun": 28
+          },
+          {
+            "path": "$.E_homophone_controls[4].mean_distinct",
+            "shipped": 11.76126,
+            "rerun": 11.75873
+          },
+          {
+            "path": "$.E_homophone_controls[4].rate_profile_wilson95[0]",
+            "shipped": 0.00023499865680451132,
+            "rerun": 0.00019373899099317705
+          },
+          {
+            "path": "$.E_homophone_controls[4].rate_profile_wilson95[1]",
+            "shipped": 0.0004633891031242235,
+            "rerun": 0.00040465261024681605
+          },
+          {
+            "path": "$.E_homophone_controls[4].z_mine_vs_prior_profile",
+            "shipped": 0.9559263920690696,
+            "rerun": 0.6325398763071763
+          },
+          {
+            "path": "$.E_homophone_controls[4].z_mine_vs_prior_tail",
+            "shipped": 1.039490389630932,
+            "rerun": 1.32151998613154
+          },
+          {
+            "path": "$.E_homophone_controls[5].mean_distinct",
+            "shipped": 12.62,
+            "rerun": 12.61984
+          },
+          {
+            "path": "$.E_homophone_controls[6].mean_distinct",
+            "shipped": 15.39893,
+            "rerun": 15.4
+          },
+          {
+            "path": "$.E_homophone_controls[7].distinct_tail",
+            "shipped": 826,
+            "rerun": 853
+          },
+          {
+            "path": "$.E_homophone_controls[7].exact_profile",
+            "shipped": 637,
+            "rerun": 654
+          },
+          {
+            "path": "$.E_homophone_controls[7].mean_distinct",
+            "shipped": 24.09448,
+            "rerun": 24.09563
+          },
+          {
+            "path": "$.E_homophone_controls[7].rate_profile_wilson95[0]",
+            "shipped": 0.005895512379567215,
+            "rerun": 0.0060590172676566745
+          },
+          {
+            "path": "$.E_homophone_controls[7].rate_profile_wilson95[1]",
+            "shipped": 0.006882411349961518,
+            "rerun": 0.007058893401413781
+          },
+          {
+            "path": "$.E_homophone_controls[7].z_mine_vs_prior_profile",
+            "shipped": -1.0140412875677693,
+            "rerun": -0.7324941214642009
+          },
+          {
+            "path": "$.E_homophone_controls[7].z_mine_vs_prior_tail",
+            "shipped": -1.7471740455301357,
+            "rerun": -1.349087751681678
+          },
+          {
+            "path": "$.E_homophone_controls[8].distinct_tail",
+            "shipped": 41097,
+            "rerun": 40925
+          },
+          {
+            "path": "$.E_homophone_controls[8].exact_profile",
+            "shipped": 11710,
+            "rerun": 11729
+          },
+          {
+            "path": "$.E_homophone_controls[8].mean_distinct",
+            "shipped": 28.41575,
+            "rerun": 28.40864
+          },
+          {
+            "path": "$.E_homophone_controls[8].rate_profile_wilson95[0]",
+            "shipped": 0.11512180711109468,
+            "rerun": 0.11531039843372641
+          },
+          {
+            "path": "$.E_homophone_controls[8].rate_profile_wilson95[1]",
+            "shipped": 0.11910760965052142,
+            "rerun": 0.11929900373090692
+          },
+          {
+            "path": "$.E_homophone_controls[8].z_mine_vs_prior_profile",
+            "shipped": 0.160641379313016,
+            "rerun": 0.23680714891450866
+          },
+          {
+            "path": "$.E_homophone_controls[8].z_mine_vs_prior_tail",
+            "shipped": -0.16530058716155907,
+            "rerun": -0.6169249376383948
+          },
+          {
+            "path": "$.E_homophone_controls[9].mean_distinct",
+            "shipped": 15.14723,
+            "rerun": 15.14859
+          },
+          {
+            "path": "$.E_homophone_controls[10].distinct_tail",
+            "shipped": 1538,
+            "rerun": 1464
+          },
+          {
+            "path": "$.E_homophone_controls[10].exact_profile",
+            "shipped": 1196,
+            "rerun": 1148
+          },
+          {
+            "path": "$.E_homophone_controls[10].mean_distinct",
+            "shipped": 24.78183,
+            "rerun": 24.7655
+          },
+          {
+            "path": "$.E_homophone_controls[10].rate_profile_wilson95[0]",
+            "shipped": 0.011304745942219467,
+            "rerun": 0.010838256527841272
+          },
+          {
+            "path": "$.E_homophone_controls[10].rate_profile_wilson95[1]",
+            "shipped": 0.012652748328710588,
+            "rerun": 0.012159274619676867
+          },
+          {
+            "path": "$.E_homophone_controls[10].z_mine_vs_prior_profile",
+            "shipped": 0.3689452802507662,
+            "rerun": -0.20576929694305657
+          },
+          {
+            "path": "$.E_homophone_controls[10].z_mine_vs_prior_tail",
+            "shipped": -0.1258100528299266,
+            "rerun": -0.9199638589337853
+          },
+          {
+            "path": "$.E_homophone_controls[11].distinct_tail",
+            "shipped": 66141,
+            "rerun": 66314
+          },
+          {
+            "path": "$.E_homophone_controls[11].exact_profile",
+            "shipped": 10961,
+            "rerun": 10917
+          },
+          {
+            "path": "$.E_homophone_controls[11].mean_distinct",
+            "shipped": 29.1924,
+            "rerun": 29.1977
+          },
+          {
+            "path": "$.E_homophone_controls[11].rate_profile_wilson95[0]",
+            "shipped": 0.10768871680389017,
+            "rerun": 0.10725214621398539
+          },
+          {
+            "path": "$.E_homophone_controls[11].rate_profile_wilson95[1]",
+            "shipped": 0.11156127538615243,
+            "rerun": 0.11111787977959629
+          },
+          {
+            "path": "$.E_homophone_controls[11].z_mine_vs_prior_profile",
+            "shipped": 0.8731797601498797,
+            "rerun": 0.6921150147008793
+          },
+          {
+            "path": "$.E_homophone_controls[11].z_mine_vs_prior_tail",
+            "shipped": -0.3929068659592297,
+            "rerun": 0.0792099448797789
+          }
+        ],
+        "n_expected_bookkeeping_changes": 0,
+        "expected_bookkeeping_changes": []
+      }
+    },
+    "n_unexpected_differences": 96
+  }
+}

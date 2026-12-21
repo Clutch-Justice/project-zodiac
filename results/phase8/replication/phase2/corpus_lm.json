@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "experiment": "phase2_corpus_lm",
+    "config_file": "configs/phase2/corpus_lm.yaml",
+    "config_hash": "81dc1800c47d64b5f2258c02456e3d8a46d61e610db440e329bf6f25ba21b23f",
+    "seed": 20261211,
+    "git": {
+      "commit": "dc50490179eacbe83cee66afea01e3b9bdf847e0",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T02:56:31+00:00",
+    "budget_seconds": 900.0,
+    "end_utc": "2026-12-21T02:56:49+00:00",
+    "wall_clock_seconds": 18.032,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase2_corpus_lm",
+    "output": "phase2/corpus_lm.json",
+    "budget_seconds": 900,
+    "corpus": {
+      "name": "brown",
+      "file": "corpora/brown_raw/brown.zip",
+      "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip",
+      "index_url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/index.xml",
+      "retrieved_utc": "2026-12-11T03:30:15Z",
+      "expected_sha256": "9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6",
+      "license": "May be used for non-commercial purposes (NLTK data index)",
+      "period": "texts printed in 1961 (pre-1970)",
+      "suspect_free": "general-purpose reference corpus; not built from suspect lists, forums or solution pages"
+    },
+    "heldout_rule": "file_id_ends_with_0",
+    "candidate_orders": [
+      3,
+      4,
+      5
+    ],
+    "selection": "lowest_heldout_cross_entropy",
+    "model_dir": "corpora/models",
+    "window_lengths": [
+      13,
+      32
+    ],
+    "windows_per_length": 5000
+  },
+  "result": {
+    "corpus": {
+      "sha256": "9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6",
+      "samples": 500,
+      "train_samples": 459,
+      "heldout_samples": 41,
+      "train_letters": 4356786,
+      "heldout_letters": 389142
+    },
+    "train_letter_freq": {
+      "A": 0.08066909873470948,
+      "B": 0.015308762009426215,
+      "C": 0.030981094779500302,
+      "D": 0.03968843087542055,
+      "E": 0.12493383884358791,
+      "F": 0.023283677463157473,
+      "G": 0.01950726980852399,
+      "H": 0.05433110554431638,
+      "I": 0.07286541041951566,
+      "J": 0.001642265651790104,
+      "K": 0.00660532787242706,
+      "L": 0.04129925132884654,
+      "M": 0.025412999399098326,
+      "N": 0.07097502608574302,
+      "O": 0.07589654392022009,
+      "P": 0.02025162585447162,
+      "Q": 0.001061103299542369,
+      "R": 0.06127774005884154,
+      "S": 0.06551136548822917,
+      "T": 0.09246793393111344,
+      "U": 0.02708762835723398,
+      "V": 0.009948159032828328,
+      "W": 0.01882396794334172,
+      "X": 0.001983113239897484,
+      "Y": 0.017226230528651167,
+      "Z": 0.0009610295295660609
+    },
+    "heldout_bits_per_char": {
+      "3": 3.24769604373055,
+      "4": 2.851829892618462,
+      "5": 2.563739372104613
+    },
+    "chosen_order": 5,
+    "model_file": "corpora/models/brown_order5.npz",
+    "model_sha256": "318b5ab7f827d95c00506df447acc24e0d09206e9d1f43c4c03dd43b25080678",
+    "heldout_window_per_char_log10": {
+      "13": {
+        "n": 5000,
+        "mean": -0.8531251521631581,
+        "percentiles": {
+          "1": -1.5263482201587888,
+          "5": -1.2177185457920259,
+          "10": -1.0861493522581653,
+          "25": -0.9363494448965797,
+          "50": -0.8202218426244396,
+          "75": -0.7265896151049231,
+          "90": -0.6537715143664374,
+          "95": -0.6098067536501178,
+          "99": -0.5309572563791479
+        }
+      },
+      "32": {
+        "n": 5000,
+        "mean": -0.8045874882685169,
+        "percentiles": {
+          "1": -1.2426261834663768,
+          "5": -1.0696528490331192,
+          "10": -0.9956264006853806,
+          "25": -0.8806947563968974,
+          "50": -0.7837880387085719,
+          "75": -0.7040008882940856,
+          "90": -0.6450948462148464,
+          "95": -0.612800383049355,
+          "99": -0.5575878040920053
+        }
+      }
+    },
+    "provenance_note": "corpora/PROVENANCE_brown.md"
+  }
+}
