@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "experiment": "phase8_claims",
+    "config_file": "configs/phase8/claims.yaml",
+    "config_hash": "118bc219bd77b2d571f3d0ffb520cfbc73b39b93cd8793d3e417684f178741be",
+    "seed": 0,
+    "git": {
+      "commit": "007e97c7df72c1b491ba6975ed3d399920ce5336",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T02:37:49+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-21T02:37:49+00:00",
+    "wall_clock_seconds": 0.297,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase8_claims",
+    "output": "phase8/claims_build.json",
+    "budget_seconds": 120,
+    "claims_out": "results/phase8/claims_under_review.json",
+    "claims": [
+      {
+        "id": "C01",
+        "phase": 5,
+        "statement": "Z13 meets the preregistered decision rule (statistically promising)",
+        "file": "results/phase5/analysis.json",
+        "path": [
+          "ciphers",
+          "Z13",
+          "statistically_promising"
+        ]
+      },
+      {
+        "id": "C02",
+        "phase": 5,
+        "statement": "Z32 meets the preregistered decision rule (statistically promising)",
+        "file": "results/phase5/analysis.json",
+        "path": [
+          "ciphers",
+          "Z32",
+          "statistically_promising"
+        ]
+      },
+      {
+        "id": "C03",
+        "phase": 5,
+        "statement": "Z13: smallest multiplicity-corrected p over variants and control families",
+        "file": "results/phase5/analysis.json",
+        "path": [
+          "ciphers",
+          "Z13",
+          "variants",
+          "*",
+          "families",
+          "*",
+          "p_corrected"
+        ],
+        "reduce": "min"
+      },
+      {
+        "id": "C04",
+        "phase": 5,
+        "statement": "Z32: smallest multiplicity-corrected p over variants and control families",
+        "file": "results/phase5/analysis.json",
+        "path": [
+          "ciphers",
+          "Z32",
+          "variants",
+          "*",
+          "families",
+          "*",
+          "p_corrected"
+        ],
+        "reduce": "min"
+      },
+      {
+        "id": "C05",
+        "phase": 5,
+        "statement": "Z13 behaves like enciphered language on every variant (secondary, non-deciding test)",
+        "file": "results/phase5/analysis.json",
+        "path": [
+          "ciphers",
+          "Z13",
+          "compatible_with_enciphered_language_all_variants"
+        ]
+      },
+      {
+        "id": "C06",
+        "phase": 5,
+        "statement": "Z32 behaves like enciphered language on every variant (secondary, non-deciding test)",
+        "file": "results/phase5/analysis.json",
+        "path": [
+          "ciphers",
+          "Z32",
+          "compatible_with_enciphered_language_all_variants"
+        ]
+      },
+      {
+        "id": "C07",
+        "phase": 5,
+        "statement": "Amendment 1 solver gate passed on every configuration",
+        "file": "results/phase5/solver_gate_amendment1.json",
+        "path": [
+          "passed"
+        ]
+      },
+      {
+        "id": "C08",
+        "phase": 5,
+        "statement": "Lowest gate rate (share of controls where best score >= true plaintext score)",
+        "file": "results/phase5/solver_gate_amendment1.json",
+        "path": [
+          "gate_by_config",
+          "*",
+          "best_ge_truth_rate"
+        ],
+        "reduce": "min"
+      },
+      {
+        "id": "C09",
+        "phase": 5,
+        "statement": "Structural test S1 falsifies H-001 (Z13 repeat pattern)",
+        "file": "results/phase5/structural.json",
+        "path": [
+          "S1",
+          "verdict",
+          "H001_falsified"
+        ]
+      },
+      {
+        "id": "C10",
+        "phase": 5,
+        "statement": "Structural test S2 falsifies H-003 (Z32 repeat pattern)",
+        "file": "results/phase5/structural.json",
+        "path": [
+          "S2",
+          "verdict",
+          "H003_falsified"
+        ]
+      },
+      {
+        "id": "C11",
+        "phase": 5,
+        "statement": "Every Phase 5 control family merged complete",
+        "file": "results/phase5/controls_*.json",
+        "path": [
+          "complete"
+        ],
+        "reduce": "all"
+      },
+      {
+        "id": "C12",
+        "phase": 5,
+        "statement": "Largest number of distinct near-best target readings (admissibility)",
+        "file": "results/phase5/admissibility_targets.json",
+        "path": [
+          "targets",
+          "*",
+          "distinct_near_best"
+        ],
+        "reduce": "max"
+      },
+      {
+        "id": "C13",
+        "phase": 2,
+        "statement": "Blind test, Z408 13-symbol windows: exact recovery rate",
+        "file": "results/phase2/blind_windows.json",
+        "path": [
+          "conditions",
+          "Z408_as_written",
+          "13",
+          "all_windows",
+          "exact_rate"
+        ]
+      },
+      {
+        "id": "C14",
+        "phase": 2,
+        "statement": "Blind test, Z408 32-symbol windows: exact recovery rate",
+        "file": "results/phase2/blind_windows.json",
+        "path": [
+          "conditions",
+          "Z408_as_written",
+          "32",
+          "all_windows",
+          "exact_rate"
+        ]
+      },
+      {
+        "id": "C15",
+        "phase": 2,
+        "statement": "Blind test, Z408 13-symbol windows: share where solver best >= true plaintext score",
+        "file": "results/phase2/blind_windows.json",
+        "path": [
+          "conditions",
+          "Z408_as_written",
+          "13",
+          "all_windows",
+          "best_ge_truth_rate"
+        ]
+      },
+      {
+        "id": "C16",
+        "phase": 2,
+        "statement": "Blind test, Z340 as written, 13-symbol windows: exact recovery rate",
+        "file": "results/phase2/blind_windows.json",
+        "path": [
+          "conditions",
+          "Z340_as_written",
+          "13",
+          "all_windows",
+          "exact_rate"
+        ]
+      },
+      {
+        "id": "C17",
+        "phase": 3,
+        "statement": "Unicity verdicts per variant and method family (context-aware)",
+        "file": "results/phase3/limits.json",
+        "path": [
+          "variants",
+          "*",
+          "families",
+          "*",
+          "verdict_context_aware"
+        ],
+        "reduce": "list"
+      },
+      {
+        "id": "C18",
+        "phase": 6,
+        "statement": "Exploratory key-reuse test: smallest uncorrected p over 16 tests",
+        "file": "results/phase6/key_reuse.json",
+        "path": [
+          "E1_key_reuse",
+          "results",
+          "*",
+          "p_score"
+        ],
+        "reduce": "min"
+      },
+      {
+        "id": "C19",
+        "phase": 7,
+        "statement": "Prior-claim classifications (counts)",
+        "file": "results/phase7/audit.json",
+        "path": [
+          "counts"
+        ]
+      },
+      {
+        "id": "C20",
+        "phase": 7,
+        "statement": "Prior-claim classification per claim",
+        "file": "results/phase7/audit.json",
+        "path": [
+          "claims",
+          "*",
+          "classification"
+        ],
+        "reduce": "list"
+      },
+      {
+        "id": "C21",
+        "phase": 0,
+        "statement": "Discrepancies found re-checking the prior AI package",
+        "file": "results/phase0/independent_checks.json",
+        "path": [
+          "n_discrepancies"
+        ]
+      },
+      {
+        "id": "C22",
+        "phase": "all",
+        "statement": "Trial ledger rows (total; counted toward multiple-comparison correction)",
+        "file": "registers/trial_ledger.csv",
+        "path": [
+          "ledger_counts"
+        ]
+      }
+    ]
+  },
+  "result": {
+    "n_claims": 22
+  }
+}
