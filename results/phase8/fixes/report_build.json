@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "experiment": "phase8_fixes_report",
+    "config_file": "configs/phase8/fixes/report.yaml",
+    "config_hash": "6639f0d15cd6922fdd36e5b12407727a6a7c9084b4b7d1c66c68d80077bcf46f",
+    "seed": 0,
+    "git": {
+      "commit": "92583126de1a62f01434846abbbaff341b6fcb2f",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T21:12:05+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-21T21:12:05+00:00",
+    "wall_clock_seconds": 0.09,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase8_fixes_report",
+    "output": "phase8/fixes/report_build.json",
+    "report": "reports/phase8_fixes.md",
+    "budget_seconds": 120,
+    "ledger_corrections": "results/phase8/fixes/ledger_corrections.json",
+    "environment": "results/environment.json",
+    "environment_superseded": "results/phase8/fixes/environment_superseded_2026-12-11.json",
+    "c1m_controls": {
+      "Z13": "results/phase5/controls_Z13_C1m_surjective.json",
+      "Z32": "results/phase5/controls_Z32_C1m_surjective.json"
+    },
+    "analyses": {
+      "original_phase5": "results/phase5/analysis.json",
+      "current_ledger_C1": "results/phase8/fixes/analysis_current_ledger.json",
+      "amended_phase5_ledger_C1m": "results/phase8/fixes/analysis_amendment3_phase5ledger.json",
+      "amended_current_ledger_C1m": "results/phase8/fixes/analysis_amendment3.json"
+    }
+  },
+  "result": {
+    "summary": {
+      "original_phase5|Z13": {
+        "B": 15,
+        "min_p_corrected": 0.20811199300043748,
+        "family": "C1_uniform",
+        "promising": false,
+        "secondary_pass": 0
+      },
+      "original_phase5|Z32": {
+        "B": 2,
+        "min_p_corrected": 0.008599140085991401,
+        "family": "C1_uniform",
+        "promising": false,
+        "secondary_pass": 0
+      },
+      "current_ledger_C1|Z13": {
+        "B": 27,
+        "min_p_corrected": 0.3746015874007875,
+        "family": "C1_uniform",
+        "promising": false,
+        "secondary_pass": 0
+      },
+      "current_ledger_C1|Z32": {
+        "B": 14,
+        "min_p_corrected": 0.06019398060193981,
+        "family": "C1_uniform",
+        "promising": false,
+        "secondary_pass": 0
+      },
+      "amended_phase5_ledger_C1m|Z13": {
+        "B": 15,
+        "min_p_corrected": 0.20998687582026124,
+        "family": "C2_profile",
+        "promising": false,
+        "secondary_pass": 0
+      },
+      "amended_phase5_ledger_C1m|Z32": {
+        "B": 2,
+        "min_p_corrected": 0.27277272272772723,
+        "family": "C2_profile",
+        "promising": false,
+        "secondary_pass": 0
+      },
+      "amended_current_ledger_C1m|Z13": {
+        "B": 27,
+        "min_p_corrected": 0.37797637647647025,
+        "family": "C2_profile",
+        "promising": false,
+        "secondary_pass": 0
+      },
+      "amended_current_ledger_C1m|Z32": {
+        "B": 14,
+        "min_p_corrected": 1.0,
+        "family": "C1m_surjective",
+        "promising": false,
+        "secondary_pass": 0
+      }
+    }
+  }
+}

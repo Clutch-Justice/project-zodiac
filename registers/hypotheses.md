@@ -17,3 +17,5 @@
 - H-006 / H-007 ("not supported" in Phase 5) stand, and replicate with new seeds, but the adversarial review showed the decision rule almost never passes for genuine enciphered English at 13 or 32 symbols (`results/phase8/review_checks.json`). "Not supported" is therefore uninformative about whether either cipher has an English plaintext.
 - H-001 and H-003 (not falsified by S1/S2) replicate with new seeds.
 
+
+- 2026-12-21 (Phase 8 fixes): Amendment 3's matched control (C1m) gives no evidence for H-006/H-007; status unchanged (not supported). See reports/phase8_fixes.md.

@@ -93,3 +93,6 @@ phase8-fixes:
 	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/fixes/analysis_current_ledger.yaml
 	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/fixes/analysis_amendment3.yaml
 	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase8/fixes/analysis_amendment3_phase5ledger.yaml
+
+phase8-fixes-report:
+	$(PY) experiments/phase8_fixes_report.py --seed 0 --config configs/phase8/fixes/report.yaml

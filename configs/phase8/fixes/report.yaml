@@ -1,0 +1,13 @@
+experiment: phase8_fixes_report
+output: phase8/fixes/report_build.json
+report: reports/phase8_fixes.md
+budget_seconds: 120
+ledger_corrections: results/phase8/fixes/ledger_corrections.json
+environment: results/environment.json
+environment_superseded: results/phase8/fixes/environment_superseded_2026-12-11.json
+c1m_controls: {Z13: results/phase5/controls_Z13_C1m_surjective.json, Z32: results/phase5/controls_Z32_C1m_surjective.json}
+analyses:
+  original_phase5: results/phase5/analysis.json
+  current_ledger_C1: results/phase8/fixes/analysis_current_ledger.json
+  amended_phase5_ledger_C1m: results/phase8/fixes/analysis_amendment3_phase5ledger.json
+  amended_current_ledger_C1m: results/phase8/fixes/analysis_amendment3.json
