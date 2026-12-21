@@ -16,6 +16,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+import hashlib  # noqa: E402
+
+from zodiac import ledger  # noqa: E402
 from zodiac import phase5 as P  # noqa: E402
 from zodiac.controls import invert_key, parse_key_js  # noqa: E402
 from zodiac.runmeta import Run, load_config, parse_args  # noqa: E402
@@ -196,6 +199,14 @@ def main() -> None:
                 "partly (stated intermediates checked; final step unspecified)" if k1t == "procedure_pc001" else "no")
             out[cid] = rec
         R["claims"] = out
+        rows = [{"trial_id": f"P7-{cid}", "timestamp": run.meta["start_utc"], "phase": "7", "cipher": r["cipher"],
+                 "method": f"prior_claim_check_{cid}",
+                 "parameters_hash": hashlib.sha256(json.dumps({"claim": cid, "k1": r["k1_type"]}).encode()).hexdigest()[:16],
+                 "transcription_variant": "all frozen variants", "corpus": f"brown_order5:{pr['scoring']['model_sha256'][:12]}",
+                 "seed": str(args.seed), "git_commit": run.meta["git"]["commit"], "result_file": "phase7/audit.json",
+                 "status": "complete"} for cid, r in out.items()]
+        ledger.append(rows)
+        R["ledger_rows_appended"] = [r["trial_id"] for r in rows]
         R["counts"] = {k: sum(1 for v in out.values() if v["classification"] == k) for k in ["INVALID", "VALID_BUT_NONUNIQUE", "POTENTIALLY_CORROBORATED"]}
 
 

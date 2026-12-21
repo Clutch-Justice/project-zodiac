@@ -1,0 +1,8 @@
+experiment: phase7_report
+output: phase7/report_build.json
+budget_seconds: 120
+report: reports/phase7_prior_claims.md
+register: registers/prior_claims.csv
+audit: results/phase7/audit.json
+claims: configs/phase7/claims.yaml
+search_log: configs/phase7/search_log.yaml
