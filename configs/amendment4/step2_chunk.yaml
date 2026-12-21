@@ -5,7 +5,7 @@ budget_seconds: 21000
 # positives only; no Z32 sequence is solved (the canonical variant's length 32 and distinct count 29 are used).
 seed: 2026122201                 # amendment 4 seeds.power_gate
 configurations: [A1_crib_RADIANS, A2_crib_INCHES, A3_letters_digits]
-replicates: {positive: 1000, null: 5000}
+replicates: {positive: 1000, "null": 5000}
 power_threshold: 0.5
 K_range: [26, 100]               # Phase 5 homophonic encipherment
 task_size: 10
