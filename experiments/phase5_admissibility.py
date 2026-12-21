@@ -15,8 +15,9 @@ import numpy as np
 from joblib import Parallel, delayed
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from zodiac import ledger  # noqa: E402
 from zodiac import phase5 as P  # noqa: E402
-from zodiac.runmeta import ROOT, Run, load_config, parse_args  # noqa: E402
+from zodiac.runmeta import ROOT, Run, config_hash, git_commit, load_config, now_iso, parse_args  # noqa: E402
 
 
 def admit(ids, fam, lm, rng, pr, words, cov_thr, cipher):
@@ -81,6 +82,17 @@ def main() -> None:
             out.write_text(json.dumps(tgt_priv, indent=1) + "\n")
             run.result["targets"] = tgt_pub
             run.result["private_file"] = "private/phase5/admissibility_targets.json (git-ignored; target strings)"
+            # R-07 correction (2026-12-21): every solve against a target gets a ledger row. Same configuration as the
+            # primary solve (P.ledger_params), so these rows count 0 toward the denominator.
+            git = git_commit()
+            rows = [{"trial_id": f"P5-ADM-{k.replace('|', '-')}", "timestamp": now_iso(), "phase": "5",
+                     "cipher": k.split(".")[0], "method": f"admissibility_{k.split('|')[1]}",
+                     "parameters_hash": config_hash(P.ledger_params(pr, k.split(".")[0], k.split("|")[0], k.split("|")[1]))[:16],
+                     "transcription_variant": k.split("|")[0], "corpus": f"brown_order5:{pr['scoring']['model_sha256'][:12]}",
+                     "seed": args.seed, "git_commit": git["commit"], "result_file": cfg["output"], "status": "complete"}
+                    for k in tgt_pub]
+            ledger.append(rows)
+            run.result["ledger_rows_appended"] = [r["trial_id"] for r in rows]
             return
         tasks, keys = [], []
         n = pr["admissibility"]["control_replicates"]

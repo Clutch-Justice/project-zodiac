@@ -229,6 +229,17 @@ def encipher(pt: str, family: str, rng: np.random.Generator, freq: np.ndarray, K
     return r * A + perms[r, x]
 
 
+
+def ledger_params(pr: Dict, cipher: str, vid: str, fam: str) -> Dict:
+    """Ledger parameters for a Phase 5 solve of a target configuration (method x parameters x transcription).
+    Correction of 2026-12-21 (Phase 8 finding R-06): the transcription variant is part of the configuration. The
+    cipher's canonical (first) variant keeps the original key, so rows logged before the fix keep counting once."""
+    params = {"family": fam, "solver": solver_settings(pr, cipher), "prereg_sha256": PREREG_SHA256,
+              "amendments": [a["sha256"] for a in pr["amendments_applied"]]}
+    if vid != pr["targets"][cipher]["variants"][0]:
+        params["transcription_variant"] = vid
+    return params
+
 # ---------------------------------------------------------------- control replicates
 
 @functools.lru_cache(maxsize=1)

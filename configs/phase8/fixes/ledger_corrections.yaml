@@ -1,0 +1,12 @@
+experiment: phase8_ledger_corrections
+output: phase8/fixes/ledger_corrections.json
+budget_seconds: 300
+# Dated 2026-12-21. Applies confirmed findings R-06 and R-07 (registers/review_findings.csv) to the append-only ledger.
+# R-06: Phase 5 primary rows for non-canonical variants were keyed without the variant and so marked as repeats.
+#       Correction rows re-log each of them under the corrected key (zodiac.phase5.ledger_params); they count once.
+#       The original rows stay unchanged.
+# R-07: target-side admissibility solves had no rows. Rows are added for the original run and the Phase 8
+#       replication run, keyed like the primary solve of the same configuration, so they count 0.
+admissibility_runs:
+  - {result: results/phase5/admissibility_targets.json, phase: "5", suffix: ""}
+  - {result: results/phase8/replication/phase5/admissibility_targets.json, phase: "8", suffix: "-P8R"}

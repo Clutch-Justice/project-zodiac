@@ -55,8 +55,7 @@ def main() -> None:
                     public[key] = {"cipher": cipher, "variant": vid, "family": fam, "N": N,
                                    "s": round(b.score / N, 6), "cov": round(P.word_coverage(b.plaintext, words), 4),
                                    "best_plaintext_sha256": hashlib.sha256(b.plaintext.encode()).hexdigest()}
-                    params = {"family": fam, "solver": sv, "prereg_sha256": P.PREREG_SHA256,
-                              "amendments": [a["sha256"] for a in pr["amendments_applied"]]}
+                    params = P.ledger_params(pr, cipher, vid, fam)  # R-06 correction (2026-12-21)
                     rows.append({"trial_id": f"P5-{vid}-{fam}", "timestamp": now_iso(), "phase": "5", "cipher": cipher,
                                  "method": f"prereg_primary_{fam}", "parameters_hash": config_hash(params)[:16],
                                  "transcription_variant": vid,
