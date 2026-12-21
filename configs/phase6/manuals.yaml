@@ -1,0 +1,24 @@
+experiment: phase6_manuals
+output: phase6/manuals.json
+budget_seconds: 300
+# EXPLORATORY (Phase 6): what a pre-1970 published cipher manual documents, measured from its full text.
+# Only full texts held in sources/manuals/ are measured; other manuals are bibliographic entries only
+# (reports/phase6_exploratory.md, registers/source_gaps.md G-009).
+manuals:
+  gaines_1939:
+    file: sources/manuals/gutenberg_75074/pg75074.txt
+    sha256: 888a47c197af9e3c2b3181e75037761a19ca74b7faf3597ced274736b38a5ad2
+    citation: "Gaines, Helen Fouché. Elementary Cryptanalysis. Boston: American Photographic Publishing Co., 1939. Project Gutenberg eBook #75074 (released 2025-01-09), retrieved 2026-12-21."
+# Case-insensitive term counts (regular expressions) and the chapter each first appears in.
+terms:
+  homophonic: "homophon"
+  multiple_substitution: "multiple[- ]substitut|multiple equivalents|variants?\\b"
+  nulls: "\\bnulls?\\b"
+  keyword_alphabet: "key[- ]?word"
+  symbols_or_signs: "pig[- ]?pen|masonic|\\bsymbols?\\b"
+  numbers_in_plaintext: "numerals?|\\bnumbers? (?:in|of) the (?:text|message)"
+  transposition: "transposition"
+  route: "\\broute"
+  vigenere: "vigen[eè]re"
+  playfair: "playfair"
+  nihilist: "nihilist"
