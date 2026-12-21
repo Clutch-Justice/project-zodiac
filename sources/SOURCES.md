@@ -135,6 +135,19 @@
 | `sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_408.txt` | `dc7fc0390193d385515ab767133d8ee226f46ea58ba82acdb078bcc6d566be37` | 454 |  |  |
 | `sources/published/azdecrypt-repo-zodiac-ciphers/Zodiac_408_solved.txt` | `c543b998bea7faf0f3706250b6b46014d6e1e1803f9a07d956b6af0c7ea6b5d6` | 454 |  |  |
 
+## Gaines, Elementary Cryptanalysis (1939), full text (added in Phase 6)
+
+- **Generation:** Project Gutenberg transcription (eBook #75074, released 2025-01-09) of the 1939 American Photographic Publishing Co. edition.
+- **Origin:** https://www.gutenberg.org/ebooks/75074.txt.utf-8, retrieved 2026-12-21.
+- **Rights:** Public domain in the United States per the Project Gutenberg header; redistributed unmodified with the Project Gutenberg License.
+- **Quality:** Machine-readable text; figures and tables not reproduced exactly.
+- **Known issues:** Not the 1956 Dover edition (which adds solutions).
+- **In git:** yes
+
+| File | sha256 | Bytes | Pixels | DPI |
+|---|---|---|---|---|
+| `sources/manuals/gutenberg_75074/pg75074.txt` | `888a47c197af9e3c2b3181e75037761a19ca74b7faf3597ced274736b38a5ad2` | 819701 |  |  |
+
 ## Prior AI package (OpenAI GPT first pass, 2026-12-10): script and outputs
 
 - **Generation:** AI-generated, UNVERIFIED (audited in Phase 0, reports/prior_ai_audit.md).
