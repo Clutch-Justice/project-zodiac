@@ -93,7 +93,7 @@ def main() -> None:
             w(f"| {c['chapter']} | {c['title']} |")
         w("\n| Term (regex, case-insensitive) | Lines matching | Chapters |\n|---|---|---|")
         for t, v in M["terms"].items():
-            w(f"| {t} (`{v['regex']}`) | {v['lines_matching']} | {', '.join(f'{k} ({n})' for k, n in v['by_chapter'].items())} |")
+            w(f"| {t} (`{v['regex'].replace('|', chr(92) + '|')}`) | {v['lines_matching']} | {', '.join(f'{k} ({n})' for k, n in v['by_chapter'].items())} |")
         w("\n- **DOCUMENTED FACT.** A widely reprinted 1939 manual (Dover reissue 1956) treats transposition (route, columnar, "
           "Nihilist, grille), simple substitution including several substitutes per letter, periodic ciphers, number ciphers, "
           "Playfair and fractionation, and discusses nulls throughout. Term counts are crude; the `multiple_substitution` "

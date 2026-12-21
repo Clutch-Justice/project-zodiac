@@ -78,6 +78,14 @@ entries:
     quality: "Machine-readable, CRLF line endings."
     known_issues: "See Z408 note above."
     in_git: true
+  - path: sources/manuals/gutenberg_75074/pg75074.txt
+    what: "Gaines, Elementary Cryptanalysis (1939), full text (added in Phase 6)"
+    generation: "Project Gutenberg transcription (eBook #75074, released 2025-01-09) of the 1939 American Photographic Publishing Co. edition."
+    origin: "https://www.gutenberg.org/ebooks/75074.txt.utf-8, retrieved 2026-12-21."
+    rights: "Public domain in the United States per the Project Gutenberg header; redistributed unmodified with the Project Gutenberg License."
+    quality: "Machine-readable text; figures and tables not reproduced exactly."
+    known_issues: "Not the 1956 Dover edition (which adds solutions)."
+    in_git: true
   - glob: "sources/prior_ai/Research/*"
     what: "Prior AI package (OpenAI GPT first pass, 2026-12-10): script and outputs"
     generation: "AI-generated, UNVERIFIED (audited in Phase 0, reports/prior_ai_audit.md)."
