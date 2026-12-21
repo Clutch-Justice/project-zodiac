@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "experiment": "phase5_report",
+    "config_file": "configs/phase5/report.yaml",
+    "config_hash": "751ad4d55dfea7a956f9f93ea8071a3dcf91dd9cb6511eb49c6aa2c55d09617c",
+    "seed": 0,
+    "git": {
+      "commit": "8d8b0ab9f210395922d4718ed43977ef945f22d4",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T00:50:52+00:00",
+    "budget_seconds": 300.0,
+    "end_utc": "2026-12-21T00:50:53+00:00",
+    "wall_clock_seconds": 0.38,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_report",
+    "output": "phase5/report_build.json",
+    "budget_seconds": 300,
+    "report": "reports/phase5_confirmatory.md",
+    "inputs": {
+      "analysis": "results/phase5/analysis.json",
+      "structural": "results/phase5/structural.json",
+      "admissibility_targets": "results/phase5/admissibility_targets.json",
+      "admissibility_controls": "results/phase5/admissibility_controls.json",
+      "gate": "results/phase5/solver_gate.json",
+      "gate_rerun": "results/phase5/solver_gate_amendment1.json",
+      "pilot": "results/phase5/pilot.json"
+    }
+  },
+  "result": {
+    "inputs": {
+      "analysis": {
+        "file": "results/phase5/analysis.json",
+        "commit": "8d8b0ab9f210395922d4718ed43977ef945f22d4",
+        "dirty": false,
+        "status": "complete"
+      },
+      "structural": {
+        "file": "results/phase5/structural.json",
+        "commit": "8d8b0ab9f210395922d4718ed43977ef945f22d4",
+        "dirty": false,
+        "status": "complete"
+      },
+      "admissibility_targets": {
+        "file": "results/phase5/admissibility_targets.json",
+        "commit": "8d8b0ab9f210395922d4718ed43977ef945f22d4",
+        "dirty": false,
+        "status": "complete"
+      },
+      "admissibility_controls": {
+        "file": "results/phase5/admissibility_controls.json",
+        "commit": "26f8ed65002edccb90729883eec7576a92c8e91b",
+        "dirty": false,
+        "status": "complete"
+      },
+      "gate": {
+        "file": "results/phase5/solver_gate.json",
+        "commit": "37054b140b06d6ebbcb7c66da75efdba594761b3",
+        "dirty": false,
+        "status": "complete"
+      },
+      "gate_rerun": {
+        "file": "results/phase5/solver_gate_amendment1.json",
+        "commit": "94ac621387fe1c96bba359af66bf620c35a865a7",
+        "dirty": false,
+        "status": "complete"
+      },
+      "pilot": {
+        "file": "results/phase5/pilot.json",
+        "commit": "94ac621387fe1c96bba359af66bf620c35a865a7",
+        "dirty": false,
+        "status": "complete"
+      }
+    },
+    "report": "reports/phase5_confirmatory.md"
+  }
+}

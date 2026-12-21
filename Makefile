@@ -63,3 +63,12 @@ phase3: test
 # Phase 4: design feasibility checks behind the preregistration (controls only; no target data).
 phase4: test
 	$(PY) experiments/phase4_feasibility.py --seed 2026122001 --config configs/phase4/feasibility.yaml
+
+# Phase 5: controls run on GitHub Actions (push run/phase5-gate, then run/phase5-controls; results come back on
+# results/phase5-* branches). Targets run locally only (they refuse to run on CI). Order fixed by PREREGISTRATION.md.
+phase5-local: test
+	$(PY) experiments/phase5_targets.py --seed 2026122120 --config configs/phase5/targets.yaml
+	$(PY) experiments/phase5_admissibility.py --seed 2026122140 --config configs/phase5/admissibility_targets.yaml
+	$(PY) experiments/phase5_structural.py --seed 2026122130 --config configs/phase5/structural.yaml
+	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase5/analysis.yaml
+	$(PY) experiments/phase5_report.py --seed 0 --config configs/phase5/report.yaml

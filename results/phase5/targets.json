@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "experiment": "phase5_targets",
+    "config_file": "configs/phase5/targets.yaml",
+    "config_hash": "b999a7fdba85e5c04e1eb2a1572e85d46dfee2c6e724ebfca8d794a0aa21ddbf",
+    "seed": 2026122120,
+    "git": {
+      "commit": "8d8b0ab9f210395922d4718ed43977ef945f22d4",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T00:48:04+00:00",
+    "budget_seconds": 3600.0,
+    "end_utc": "2026-12-21T00:48:47+00:00",
+    "wall_clock_seconds": 43.32,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase5_targets",
+    "output": "phase5/targets.json",
+    "budget_seconds": 3600,
+    "required_control_results": [
+      "results/phase5/controls_Z13_C1_uniform.json",
+      "results/phase5/controls_Z13_C2_profile.json",
+      "results/phase5/controls_Z13_C3_english.json",
+      "results/phase5/controls_Z13_C4_zodiac_windows.json",
+      "results/phase5/controls_Z32_C1_uniform.json",
+      "results/phase5/controls_Z32_C2_profile.json",
+      "results/phase5/controls_Z32_C3_english.json",
+      "results/phase5/controls_Z32_C4_zodiac_windows.json"
+    ]
+  },
+  "result": {
+    "prereg_sha256": "37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13",
+    "amendments_applied": [
+      {
+        "file": "configs/prereg/phase5_amendment1.yaml",
+        "sha256": "679a921db28da0f854a156cb53062b48ab356fef9c735ed0095baa8c2142e995"
+      },
+      {
+        "file": "configs/prereg/phase5_amendment2.yaml",
+        "sha256": "5009115bd73465d5b00106605eb89320897d2461739647eec7d4a8171a02b9cc"
+      }
+    ],
+    "model_sha256": "64395308eff606c2917a9c6d73eb206761e768efb0c0f4734e2b35400ade5ff3",
+    "targets": {
+      "Z13.canonical|monoalphabetic": {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "monoalphabetic",
+        "N": 13,
+        "s": -0.686766,
+        "cov": 0.4615,
+        "best_plaintext_sha256": "2f67d8afb239cb55cb168d4d899e2e36d121c58203845a0d94cd227f6653214c"
+      },
+      "Z13.canonical|homophonic": {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "homophonic",
+        "N": 13,
+        "s": -0.64701,
+        "cov": 1.0,
+        "best_plaintext_sha256": "3e7c79e63e90f251fc738f9fc626b2ecbe3939bf91d74abc6ac313f2b98133ce"
+      },
+      "Z13.canonical|periodic_p2": {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "periodic_p2",
+        "N": 13,
+        "s": -0.572091,
+        "cov": 0.3846,
+        "best_plaintext_sha256": "ed864390eeea08371d4020961e994a60a7f02682e2069bf46ce469936f374ad2"
+      },
+      "Z13.canonical|periodic_p3": {
+        "cipher": "Z13",
+        "variant": "Z13.canonical",
+        "family": "periodic_p3",
+        "N": 13,
+        "s": -0.532219,
+        "cov": 0.8462,
+        "best_plaintext_sha256": "bafd5e6d527da2f69e4f6999a853d81d7e615af82db3adafb2ec7de961cb8c76"
+      },
+      "Z13.circles_distinct|monoalphabetic": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct",
+        "family": "monoalphabetic",
+        "N": 13,
+        "s": -0.64817,
+        "cov": 0.6154,
+        "best_plaintext_sha256": "5b02ab311b9822774005f17c53e257c91aee0b950da98108a43406b4bac68f9f"
+      },
+      "Z13.circles_distinct|homophonic": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct",
+        "family": "homophonic",
+        "N": 13,
+        "s": -0.571076,
+        "cov": 0.9231,
+        "best_plaintext_sha256": "7350c779a4e7562d6d700b7807ea6f0381c75fb8dbac571346feeb2f28c739d3"
+      },
+      "Z13.circles_distinct|periodic_p2": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct",
+        "family": "periodic_p2",
+        "N": 13,
+        "s": -0.474149,
+        "cov": 0.8462,
+        "best_plaintext_sha256": "88f68aaf02e601836a86654896f3f90bc36bb3a75ea6faab809cb867c2ca2d2f"
+      },
+      "Z13.circles_distinct|periodic_p3": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct",
+        "family": "periodic_p3",
+        "N": 13,
+        "s": -0.531258,
+        "cov": 1.0,
+        "best_plaintext_sha256": "0a6a74e1aa130e1a3107ad49c67e1f2c8dda58994abd02b2adcf9d1b6f5e13ca"
+      },
+      "Z13.crosshair_null|monoalphabetic": {
+        "cipher": "Z13",
+        "variant": "Z13.crosshair_null",
+        "family": "monoalphabetic",
+        "N": 12,
+        "s": -0.648647,
+        "cov": 0.5833,
+        "best_plaintext_sha256": "0e2683c0b2e387c3c9f64a084bc35d386852764e7470197b52dadd3a43c0acdf"
+      },
+      "Z13.crosshair_null|homophonic": {
+        "cipher": "Z13",
+        "variant": "Z13.crosshair_null",
+        "family": "homophonic",
+        "N": 12,
+        "s": -0.62852,
+        "cov": 0.75,
+        "best_plaintext_sha256": "df6148bc3edea5b6064048b96ab009fcb5f30883cc641c4b7c1bbec825f29ab4"
+      },
+      "Z13.crosshair_null|periodic_p2": {
+        "cipher": "Z13",
+        "variant": "Z13.crosshair_null",
+        "family": "periodic_p2",
+        "N": 12,
+        "s": -0.463594,
+        "cov": 0.25,
+        "best_plaintext_sha256": "2cc4534ae43afc7c4d64150718096ca02e807dc5444fd68f33177d313749617a"
+      },
+      "Z13.crosshair_null|periodic_p3": {
+        "cipher": "Z13",
+        "variant": "Z13.crosshair_null",
+        "family": "periodic_p3",
+        "N": 12,
+        "s": -0.507681,
+        "cov": 0.8333,
+        "best_plaintext_sha256": "c8d4e784f50e5dbc9101b2711de76f4233794310b3713627a46ff293f3cab1a3"
+      },
+      "Z13.circles_distinct+crosshair_null|monoalphabetic": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct+crosshair_null",
+        "family": "monoalphabetic",
+        "N": 12,
+        "s": -0.629688,
+        "cov": 0.4167,
+        "best_plaintext_sha256": "75cbbfb3f47e4f1de6c9ed469a5a0adb3448109877143d85aefbcb05f81bf6fb"
+      },
+      "Z13.circles_distinct+crosshair_null|homophonic": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct+crosshair_null",
+        "family": "homophonic",
+        "N": 12,
+        "s": -0.573529,
+        "cov": 0.6667,
+        "best_plaintext_sha256": "e0f20e83dbf759de294471f5519f5218faf4f7bae02e310eca12f00ec48f3106"
+      },
+      "Z13.circles_distinct+crosshair_null|periodic_p2": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct+crosshair_null",
+        "family": "periodic_p2",
+        "N": 12,
+        "s": -0.545268,
+        "cov": 0.75,
+        "best_plaintext_sha256": "8fa5507e02da1ce3bf44662200b2f35510d11b3eaa976f28e2a6fccbed7f787d"
+      },
+      "Z13.circles_distinct+crosshair_null|periodic_p3": {
+        "cipher": "Z13",
+        "variant": "Z13.circles_distinct+crosshair_null",
+        "family": "periodic_p3",
+        "N": 12,
+        "s": -0.514677,
+        "cov": 0.8333,
+        "best_plaintext_sha256": "c72262e9197440be684a182ee3a42d59d06accaaec0b11134ef81c710396f90f"
+      },
+      "Z32.canonical|homophonic": {
+        "cipher": "Z32",
+        "variant": "Z32.canonical",
+        "family": "homophonic",
+        "N": 32,
+        "s": -0.566848,
+        "cov": 0.7812,
+        "best_plaintext_sha256": "a01499decbea047cc69a25aad7eaf8d4cf8bd6e5cbb198dd80b56096f0633eb3"
+      },
+      "Z32.canonical|periodic_p2": {
+        "cipher": "Z32",
+        "variant": "Z32.canonical",
+        "family": "periodic_p2",
+        "N": 32,
+        "s": -0.70324,
+        "cov": 0.8438,
+        "best_plaintext_sha256": "c584fdbfee6dcbac9c29794fceb864d8061e358228881130b95229f2d406f69f"
+      },
+      "Z32.canonical|periodic_p3": {
+        "cipher": "Z32",
+        "variant": "Z32.canonical",
+        "family": "periodic_p3",
+        "N": 32,
+        "s": -0.656678,
+        "cov": 0.625,
+        "best_plaintext_sha256": "c2ee48c5fd7c5ddf10275e884cbad4c67fb6aaa59d12315fd5222a54b217952d"
+      },
+      "Z32.crosshair_null|homophonic": {
+        "cipher": "Z32",
+        "variant": "Z32.crosshair_null",
+        "family": "homophonic",
+        "N": 31,
+        "s": -0.576885,
+        "cov": 0.7742,
+        "best_plaintext_sha256": "2d44a53d01e6d518782206d92f35f6caed99d0e281bb1eb1dc22d7cb5b6943d4"
+      },
+      "Z32.crosshair_null|periodic_p2": {
+        "cipher": "Z32",
+        "variant": "Z32.crosshair_null",
+        "family": "periodic_p2",
+        "N": 31,
+        "s": -0.736325,
+        "cov": 0.7742,
+        "best_plaintext_sha256": "357a4de7515490074e51f525a9bd794e01cd39785210862b742d3177565abe1d"
+      },
+      "Z32.crosshair_null|periodic_p3": {
+        "cipher": "Z32",
+        "variant": "Z32.crosshair_null",
+        "family": "periodic_p3",
+        "N": 31,
+        "s": -0.600629,
+        "cov": 0.8065,
+        "best_plaintext_sha256": "834d239e0823566e1542b8e4315180201aa8b68133adfe7392a2e3c8b7bd8c40"
+      },
+      "Z32.squares_merged|homophonic": {
+        "cipher": "Z32",
+        "variant": "Z32.squares_merged",
+        "family": "homophonic",
+        "N": 32,
+        "s": -0.522332,
+        "cov": 0.8438,
+        "best_plaintext_sha256": "45016089bb48b13506a274cad9913a6a60e1ffa528a52b9ef4f8c19cc82a21a2"
+      },
+      "Z32.squares_merged|periodic_p2": {
+        "cipher": "Z32",
+        "variant": "Z32.squares_merged",
+        "family": "periodic_p2",
+        "N": 32,
+        "s": -0.734001,
+        "cov": 0.7812,
+        "best_plaintext_sha256": "02988e2e2ac367803b33c3e519b8c77fead10559cf142747ecbf13da76158416"
+      },
+      "Z32.squares_merged|periodic_p3": {
+        "cipher": "Z32",
+        "variant": "Z32.squares_merged",
+        "family": "periodic_p3",
+        "N": 32,
+        "s": -0.609829,
+        "cov": 0.9375,
+        "best_plaintext_sha256": "ca6c4bcea32002873cdf9c9ae19f1d16c2b9751b97df3663dd2e5f7a69e29c37"
+      },
+      "Z32.crosshair_null+squares_merged|homophonic": {
+        "cipher": "Z32",
+        "variant": "Z32.crosshair_null+squares_merged",
+        "family": "homophonic",
+        "N": 31,
+        "s": -0.571644,
+        "cov": 0.8065,
+        "best_plaintext_sha256": "e00e5c95272dd005dc79f7d8f8d5e99ec77c1fd2ebbbb1632d8c6c7fbe44e106"
+      },
+      "Z32.crosshair_null+squares_merged|periodic_p2": {
+        "cipher": "Z32",
+        "variant": "Z32.crosshair_null+squares_merged",
+        "family": "periodic_p2",
+        "N": 31,
+        "s": -0.700309,
+        "cov": 0.6129,
+        "best_plaintext_sha256": "2f61048d904d350e2c9ac88923c0d1fdd940b941f73488e02dbd800858568c2e"
+      },
+      "Z32.crosshair_null+squares_merged|periodic_p3": {
+        "cipher": "Z32",
+        "variant": "Z32.crosshair_null+squares_merged",
+        "family": "periodic_p3",
+        "N": 31,
+        "s": -0.602324,
+        "cov": 0.8387,
+        "best_plaintext_sha256": "f98ab73c527856497271066e572cd27263061fb951d9a77e7311df5ec87318ac"
+      }
+    },
+    "private_file": "private/phase5/targets.json (git-ignored; target strings)",
+    "ledger_rows_appended": [
+      "P5-Z13.canonical-monoalphabetic",
+      "P5-Z13.canonical-homophonic",
+      "P5-Z13.canonical-periodic_p2",
+      "P5-Z13.canonical-periodic_p3",
+      "P5-Z13.circles_distinct-monoalphabetic",
+      "P5-Z13.circles_distinct-homophonic",
+      "P5-Z13.circles_distinct-periodic_p2",
+      "P5-Z13.circles_distinct-periodic_p3",
+      "P5-Z13.crosshair_null-monoalphabetic",
+      "P5-Z13.crosshair_null-homophonic",
+      "P5-Z13.crosshair_null-periodic_p2",
+      "P5-Z13.crosshair_null-periodic_p3",
+      "P5-Z13.circles_distinct+crosshair_null-monoalphabetic",
+      "P5-Z13.circles_distinct+crosshair_null-homophonic",
+      "P5-Z13.circles_distinct+crosshair_null-periodic_p2",
+      "P5-Z13.circles_distinct+crosshair_null-periodic_p3",
+      "P5-Z32.canonical-homophonic",
+      "P5-Z32.canonical-periodic_p2",
+      "P5-Z32.canonical-periodic_p3",
+      "P5-Z32.crosshair_null-homophonic",
+      "P5-Z32.crosshair_null-periodic_p2",
+      "P5-Z32.crosshair_null-periodic_p3",
+      "P5-Z32.squares_merged-homophonic",
+      "P5-Z32.squares_merged-periodic_p2",
+      "P5-Z32.squares_merged-periodic_p3",
+      "P5-Z32.crosshair_null+squares_merged-homophonic",
+      "P5-Z32.crosshair_null+squares_merged-periodic_p2",
+      "P5-Z32.crosshair_null+squares_merged-periodic_p3"
+    ]
+  }
+}

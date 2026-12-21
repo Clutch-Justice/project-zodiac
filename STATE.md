@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 5 IN PROGRESS, paused for a principal investigator decision (solver gate failed; amendment needed). No target has been run.
-**Last updated:** 2026-12-20 (Phase 5 paused at the solver gate)
+**Current phase:** Phase 5 DONE. Stopped for the principal investigator before Phase 6.
+**Last updated:** 2026-12-21 (Phase 5 complete)
 **Preregistration:** LOCKED at commit `b4ce446839ad8dae52c9eba72d8610129d70b806` (`PREREGISTRATION.md`; frozen parameters `configs/prereg/phase5.yaml`, sha256 `37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13`). Amendments only by dated entry in its section 13.
 
 ## Phase 0: done
@@ -68,14 +68,20 @@
 - Design feasibility (controls only): `results/phase4/feasibility.json`. Expected about 2 CPU-hours per control family; lowest C3 acceptance is Z32 periodic p=2 (about 5e-5 per draw), with a pilot stop rule.
 - Target outputs go only to `private/phase5/`. No search against Z13 or Z32 has been run. Ledger unchanged (13 counted rows, all Z13).
 
-## Phase 5: in progress (paused)
-- Pipeline built (`src/zodiac/phase5.py`, `experiments/phase5_*.py`, `configs/phase5/`), tests pass.
-- Preregistered solver gate FAILED: best >= truth in 0.57 of 200 monoalphabetic controls (threshold 0.90), `results/phase5/solver_gate.json`.
-- Controls-only diagnostics (`results/phase5/amendment1_gate_diagnostic{,2,3}.json`): raising sweeps or temperature alone does not reach 0.90 for Z13; many restarts with the batched sampler do (30 restarts x 100 sweeps about 0.90-0.96; 100 x 100 about 0.93-0.98), but the full preregistered replicate counts then need days of CPU time. Diagnostic 2 ran from a working tree with an uncommitted (behaviour-neutral) amendment loader: `dirty: true`.
-- No amendment written yet; awaiting PI choice of settings/scope. No target run, no ledger rows added.
+## Phase 5: done (report `reports/phase5_confirmatory.md`, generated from `results/phase5/`)
+- Preregistered solver gate FAILED (0.57 vs 0.90, `results/phase5/solver_gate.json`); controls-only diagnostics; then two dated amendments before any target run (PREREGISTRATION.md section 13):
+  - Amendment 1 (`configs/prereg/phase5_amendment1.yaml`): 100 restarts x 100 sweeps, tau_start 0.5, batched sampler; float32-rounded model (byte-identical on macOS and Linux); gate on all 7 configurations; controls on GitHub Actions, targets local only.
+  - Amendment 2 (`configs/prereg/phase5_amendment2.yaml`): Z32 per-family control budget 80 -> 110 CPU-h after the pilot projected 82.3; pilot-sized 68-job matrix.
+- Amended gate passed, 7/7 configurations 0.93-1.00 (`results/phase5/solver_gate_amendment1.json`, Actions run 50654535102). Mac vs Linux: 16 control replicates bit-identical (`results/phase5/repro_local/`, `results/phase5/repro_actions/`).
+- Controls: 8 families complete, 16,000 (Z13) / 10,000 (Z32) replicates per variant, about 350 runner CPU-hours, all within budget (`results/phase5/controls_*.json`, Actions run 50658538600, commit 26f8ed6).
+- Targets, target admissibility, S1/S2 run locally at commit 8d8b0ab; target strings only in `private/phase5/` (git-ignored), not screened or released.
+- OBSERVATION: decision rule NOT met for Z13 or Z32 (smallest corrected p: Z13 0.208, Z32 0.009; threshold 0.001). Compatibility test (vs C1/C2) not passed for any variant of either cipher. Controls often produce "meaningful-looking" output.
+- OBSERVATION: S1 does not falsify H-001 (Z13's repeats unlikely under Z408-style strict rotation, p 0.0006 canonical). S2 does not falsify H-003 (Z32's 3 repeated pairs typical under rotated homophones).
+- Ledger: 30 Phase 5 rows (28 target configurations + S1 + S2); counted rows Z13 18, Z32 4 (variants of one configuration share a parameters hash).
 
 ## Next
-- Phase 5 (confirmatory searches), when the PI approves. Order fixed by the preregistration: solver gate, pilot timing, all controls, then targets, structural tests, admissibility.
+- Phase 6 (exploratory), when the PI approves.
+- PI decision pending: whether to screen and release any `private/phase5/` target outputs (PREREGISTRATION.md section 12).
 
 ## Reproduce
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`.
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`, then the Phase 5 Actions workflows and `make phase5-local`.
