@@ -1,0 +1,8 @@
+experiment: amend4_step1
+mode: model
+output: amendment4/model36.json
+budget_seconds: 1800
+# Amendment 4, scoring for A3: order-5 model over 36 symbols (letters + digits), Brown training split (sample ids
+# not ending in 0), letters case-folded, digits kept, everything else removed; Witten-Bell smoothing as Phase 2;
+# tables stored as float32 (same values as the Phase 5 float32-rounded model, half the memory). Deterministic: no seed used.
+order: 5
