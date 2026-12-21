@@ -2,16 +2,16 @@
   "meta": {
     "experiment": "phase1_sources_manifest",
     "config_file": "configs/phase1/sources_manifest.yaml",
-    "config_hash": "d89f4960104e7d1fba878d3db7d27a5cdbac42c1f9e567c77eb6b56b9e945603",
+    "config_hash": "69434dc6c42417a63c36ae3f24cc3598d8add34326a2ea7364d6eaa0852e2df4",
     "seed": 0,
     "git": {
-      "commit": "fe77fb439110178aa3e573adbfb6943cc761f6bf",
+      "commit": "11c257c311465fcd5799b27015988954aba70c34",
       "dirty": false
     },
-    "start_utc": "2026-12-11T01:09:41+00:00",
+    "start_utc": "2026-12-21T01:57:22+00:00",
     "budget_seconds": 120.0,
-    "end_utc": "2026-12-11T01:09:41+00:00",
-    "wall_clock_seconds": 0.114,
+    "end_utc": "2026-12-21T01:57:22+00:00",
+    "wall_clock_seconds": 0.069,
     "status": "complete"
   },
   "config": {
@@ -108,6 +108,16 @@
         "rights": "GPL-3.0 (repository licence).",
         "quality": "Machine-readable, CRLF line endings.",
         "known_issues": "See Z408 note above.",
+        "in_git": true
+      },
+      {
+        "path": "sources/manuals/gutenberg_75074/pg75074.txt",
+        "what": "Gaines, Elementary Cryptanalysis (1939), full text (added in Phase 6)",
+        "generation": "Project Gutenberg transcription (eBook #75074, released 2025-01-09) of the 1939 American Photographic Publishing Co. edition.",
+        "origin": "https://www.gutenberg.org/ebooks/75074.txt.utf-8, retrieved 2026-12-21.",
+        "rights": "Public domain in the United States per the Project Gutenberg header; redistributed unmodified with the Project Gutenberg License.",
+        "quality": "Machine-readable text; figures and tables not reproduced exactly.",
+        "known_issues": "Not the 1956 Dover edition (which adds solutions).",
         "in_git": true
       },
       {
@@ -361,6 +371,22 @@
         ]
       },
       {
+        "what": "Gaines, Elementary Cryptanalysis (1939), full text (added in Phase 6)",
+        "generation": "Project Gutenberg transcription (eBook #75074, released 2025-01-09) of the 1939 American Photographic Publishing Co. edition.",
+        "origin": "https://www.gutenberg.org/ebooks/75074.txt.utf-8, retrieved 2026-12-21.",
+        "rights": "Public domain in the United States per the Project Gutenberg header; redistributed unmodified with the Project Gutenberg License.",
+        "quality": "Machine-readable text; figures and tables not reproduced exactly.",
+        "known_issues": "Not the 1956 Dover edition (which adds solutions).",
+        "in_git": true,
+        "files": [
+          {
+            "path": "sources/manuals/gutenberg_75074/pg75074.txt",
+            "sha256": "888a47c197af9e3c2b3181e75037761a19ca74b7faf3597ced274736b38a5ad2",
+            "bytes": 819701
+          }
+        ]
+      },
+      {
         "what": "Prior AI package (OpenAI GPT first pass, 2026-12-10): script and outputs",
         "generation": "AI-generated, UNVERIFIED (audited in Phase 0, reports/prior_ai_audit.md).",
         "origin": "Supplied by the PI.",
@@ -392,7 +418,7 @@
         ]
       }
     ],
-    "n_files": 29,
-    "manifest_sha256": "ebb4c623fa1a719f1e54d4016d290c317af691320d90815a3ffe9d0ffe3ad902"
+    "n_files": 30,
+    "manifest_sha256": "555fb7da10126d84cd6b56618ceca03681a1f996e29be84a08c14a3b91ede91e"
   }
 }

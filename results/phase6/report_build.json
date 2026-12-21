@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "experiment": "phase6_report",
+    "config_file": "configs/phase6/report.yaml",
+    "config_hash": "a26be7fb59ebc4667622573ca2e02668a1aa61d703e4b3f3c252795f55bdef0e",
+    "seed": 0,
+    "git": {
+      "commit": "11c257c311465fcd5799b27015988954aba70c34",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T01:57:22+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-21T01:57:22+00:00",
+    "wall_clock_seconds": 0.03,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase6_report",
+    "output": "phase6/report_build.json",
+    "budget_seconds": 120,
+    "report": "reports/phase6_exploratory.md",
+    "inputs": {
+      "key_reuse": "results/phase6/key_reuse.json",
+      "manuals": "results/phase6/manuals.json"
+    },
+    "bibliography": [
+      {
+        "entry": "Gaines, Helen Fouch\u00e9. Elementary Cryptanalysis. Boston: American Photographic Publishing Co., 1939. Reissued as Cryptanalysis: A Study of Ciphers and Their Solution, New York: Dover, 1956.",
+        "held": "full text (Project Gutenberg #75074)",
+        "check": "https://gutenberg.org/ebooks/75074 ; https://catalogosiidca.csuca.org/Record/UCR.000073883/Description?lng=en"
+      },
+      {
+        "entry": "Smith, Laurence Dwight. Cryptography: The Science of Secret Writing. New York: W. W. Norton, 1943; Dover reprint 1955.",
+        "held": "no",
+        "check": "https://www.kirkusreviews.com/book-reviews/laurence-dwight-smith/cryptography-the-science-of-secret-writing ; https://openlibrary.org/works/OL5111939W"
+      },
+      {
+        "entry": "Zim, Herbert S. Codes and Secret Writing. New York: William Morrow, 1948 (children's/general readership; later Scholastic paperbacks).",
+        "held": "no",
+        "check": "https://openlibrary.org/works/OL459949W"
+      },
+      {
+        "entry": "Sinkov, Abraham. Elementary Cryptanalysis: A Mathematical Approach. Washington: Mathematical Association of America, 1966 (New Mathematical Library 22).",
+        "held": "no",
+        "check": "https://lib.ecu.edu/catalog-preview/catalog/138883"
+      },
+      {
+        "entry": "Kahn, David. The Codebreakers: The Story of Secret Writing. New York: Macmillan, 1967.",
+        "held": "no",
+        "check": "https://search.worldcat.org/oclc/717303"
+      },
+      {
+        "entry": "American Cryptogram Association, The Cryptogram (journal, from 1932; founding year of the ACA given as 1929 or 1930 by different ACA pages).",
+        "held": "no",
+        "check": "https://www.cryptogram.org/about-the-aca/history/"
+      }
+    ]
+  },
+  "result": {}
+}

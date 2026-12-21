@@ -72,3 +72,8 @@ phase5-local: test
 	$(PY) experiments/phase5_structural.py --seed 2026122130 --config configs/phase5/structural.yaml
 	$(PY) experiments/phase5_analysis.py --seed 0 --config configs/phase5/analysis.yaml
 	$(PY) experiments/phase5_report.py --seed 0 --config configs/phase5/report.yaml
+
+phase6: test
+	$(PY) experiments/phase6_key_reuse.py --seed 2026122201 --config configs/phase6/key_reuse.yaml
+	$(PY) experiments/phase6_manuals.py --seed 0 --config configs/phase6/manuals.yaml
+	$(PY) experiments/phase6_report.py --seed 0 --config configs/phase6/report.yaml

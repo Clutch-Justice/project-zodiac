@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 5 DONE. Stopped for the principal investigator before Phase 6.
-**Last updated:** 2026-12-21 (Phase 5 complete)
+**Current phase:** Phase 6 DONE. Stopped for the principal investigator before Phase 7.
+**Last updated:** 2026-12-21 (Phase 6 complete)
 **Preregistration:** LOCKED at commit `b4ce446839ad8dae52c9eba72d8610129d70b806` (`PREREGISTRATION.md`; frozen parameters `configs/prereg/phase5.yaml`, sha256 `37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13`). Amendments only by dated entry in its section 13.
 
 ## Phase 0: done
@@ -79,9 +79,17 @@
 - OBSERVATION: S1 does not falsify H-001 (Z13's repeats unlikely under Z408-style strict rotation, p 0.0006 canonical). S2 does not falsify H-003 (Z32's 3 repeated pairs typical under rotated homophones).
 - Ledger: 30 Phase 5 rows (28 target configurations + S1 + S2); counted rows Z13 18, Z32 4 (variants of one configuration share a parameters hash).
 
+## Phase 6: done (report `reports/phase6_exploratory.md`, generated from `results/phase6/`). Everything EXPLORATORY.
+- E1 key reuse (`results/phase6/key_reuse.json`): Z13/Z32 deciphered with the published Z408 and Z340 keys (glyphs matched by AZdecrypt code). No reuse indicated (16 tests, smallest p 0.0086, 0.138 after x16). The test has power for direct Z408-key reuse, little for the transposed Z340 key. 16 ledger rows (P6-E1-*); target strings only in `private/phase6/`.
+- E2: Latin-letter glyphs stand for themselves at chance rate in both published keys.
+- E3: mirrored and open/filled pairs map to different letters, except the filled and part-filled squares (same letter in both keys; pair list not blind) -> H-008.
+- E4: Z13 and Z32 share 5 glyph types; the anchor-like glyph is absent from Z408/Z340 -> H-009.
+- E5: Gaines 1939 full text (Project Gutenberg #75074) measured (`results/phase6/manuals.json`); other pre-1970 manuals bibliographic only (G-009).
+- Candidate amendments A-1 to A-4 listed in the report; none run.
+
 ## Next
-- Phase 6 (exploratory), when the PI approves.
-- PI decision pending: whether to screen and release any `private/phase5/` target outputs (PREREGISTRATION.md section 12).
+- Phase 7 (prior-claim audit; suspect material unlocked), when the PI approves.
+- PI decisions pending: release of `private/phase5/` and `private/phase6/` target outputs (none screened); whether to preregister any of A-1 to A-4.
 
 ## Reproduce
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`, then the Phase 5 Actions workflows and `make phase5-local`.
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`, then the Phase 5 Actions workflows and `make phase5-local`, then `make phase6`.
