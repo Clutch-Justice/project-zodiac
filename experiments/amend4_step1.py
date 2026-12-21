@@ -31,6 +31,8 @@ def model_mode(run, cfg):
     R = run.result
     R["model_file"] = str(A4.MODEL36_FILE.relative_to(ROOT))
     R["model_sha256"] = sha256_file(A4.MODEL36_FILE)
+    if cfg.get("expected_sha256") and R["model_sha256"] != cfg["expected_sha256"]:  # CI rebuild must match step 1
+        raise RuntimeError(f"rebuilt 36-symbol model sha256 {R['model_sha256']} != {cfg['expected_sha256']}")
     R["alphabet"] = lm.alphabet
     R["order"] = lm.order
     R["table_dtype"] = str(lm.tables[-1].dtype)

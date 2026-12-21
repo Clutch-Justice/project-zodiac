@@ -1,0 +1,7 @@
+experiment: amend4_step1
+mode: model
+output: amendment4/model36_ci_rebuild.json
+budget_seconds: 1800
+# Rebuild of the 36-symbol model on a fresh machine (GitHub Actions); must reproduce the step-1 file byte for byte.
+order: 5
+expected_sha256: eebc57392254ce4e9aaa9ec124183dfd8334e9180f3fd539c940aab5dde0b575

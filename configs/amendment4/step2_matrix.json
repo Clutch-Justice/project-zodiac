@@ -1,0 +1,220 @@
+{
+ "include": [
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "positive",
+   "part": 0,
+   "parts": 2
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "positive",
+   "part": 1,
+   "parts": 2
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 0,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 1,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 2,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 3,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 4,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 5,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 6,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 7,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 8,
+   "parts": 10
+  },
+  {
+   "configuration": "A1_crib_RADIANS",
+   "kind": "null",
+   "part": 9,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "positive",
+   "part": 0,
+   "parts": 2
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "positive",
+   "part": 1,
+   "parts": 2
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 0,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 1,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 2,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 3,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 4,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 5,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 6,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 7,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 8,
+   "parts": 10
+  },
+  {
+   "configuration": "A2_crib_INCHES",
+   "kind": "null",
+   "part": 9,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "positive",
+   "part": 0,
+   "parts": 2
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "positive",
+   "part": 1,
+   "parts": 2
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 0,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 1,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 2,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 3,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 4,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 5,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 6,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 7,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 8,
+   "parts": 10
+  },
+  {
+   "configuration": "A3_letters_digits",
+   "kind": "null",
+   "part": 9,
+   "parts": 10
+  }
+ ]
+}

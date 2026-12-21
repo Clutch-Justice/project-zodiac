@@ -1,0 +1,5 @@
+experiment: amend4_step2
+mode: merge
+chunk_config: configs/amendment4/step2_chunk.yaml
+output: amendment4/power_gate.json
+budget_seconds: 1800

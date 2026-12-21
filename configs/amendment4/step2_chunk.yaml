@@ -1,0 +1,19 @@
+experiment: amend4_step2
+mode: chunk
+budget_seconds: 21000
+# Amendment 4 step 2, POWER GATE (configs/prereg/amendment4_radians.yaml, steps.2). Controls and synthetic
+# positives only; no Z32 sequence is solved (the canonical variant's length 32 and distinct count 29 are used).
+seed: 2026122201                 # amendment 4 seeds.power_gate
+configurations: [A1_crib_RADIANS, A2_crib_INCHES, A3_letters_digits]
+replicates: {positive: 1000, null: 5000}
+power_threshold: 0.5
+K_range: [26, 100]               # Phase 5 homophonic encipherment
+task_size: 10
+model36_sha256: eebc57392254ce4e9aaa9ec124183dfd8334e9180f3fd539c940aab5dde0b575
+# Positive sources (amendment 4 steps.2). A1: RADIANS occurs 0 times in the Brown corpus (< 50), so it is written over a
+# random position of a held-out window. A2: dated note of 2026-12-21, PI decision "Use held-out only": windows of
+# held-out Brown text containing the word INCHES; held-out text has 7 tokens equal to "inches" (an 8th letter run is
+# inside WINCHESTER and is not the word), giving at most 7 x 27 = 189 distinct windows; the 95 training-text
+# occurrences are not used because the scoring model was trained on them. A3: held-out windows with digits kept and
+# at least one digit.
+crib_source: {A1_crib_RADIANS: insert, A2_crib_INCHES: heldout_occurrences}

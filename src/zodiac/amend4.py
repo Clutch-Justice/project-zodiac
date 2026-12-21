@@ -118,7 +118,34 @@ def train_freq(alphabet: str) -> np.ndarray:
     return cnt / cnt.sum()
 
 
-def draw_positive(config: str, N: int, rng: np.random.Generator) -> Dict:
+@functools.lru_cache(maxsize=4)
+def heldout_occurrences(word: str, zip_path: Path = BROWN_ZIP) -> Tuple[int, ...]:
+    """Start offsets, in heldout_running(False), of held-out tokens that are exactly `word` (case-folded), so that
+    letter runs inside longer words (e.g. WINCHESTER) are not counted."""
+    import zipfile
+
+    from .lm import letters_only
+
+    per_file = {}
+    with zipfile.ZipFile(zip_path) as z:
+        for name in z.namelist():
+            fid = name.rsplit("/", 1)[-1]
+            if re.fullmatch(r"c[a-r]\d0", fid):
+                per_file[fid] = [tok.rsplit("/", 1)[0] for tok in z.read(name).decode("latin-1").split()]
+    out, pos = [], 0
+    for fid in sorted(per_file):
+        for w in per_file[fid]:
+            lw = letters_only(w)
+            if lw == word:
+                out.append(pos)
+            pos += len(lw)
+    run = heldout_running(False)
+    if pos != len(run) or any(run[o:o + len(word)] != word for o in out):
+        raise RuntimeError("token offsets do not match the held-out running text")
+    return tuple(out)
+
+
+def draw_positive(config: str, N: int, rng: np.random.Generator, crib_source: str = "insert") -> Dict:
     """One synthetic plaintext of length N for a configuration, from held-out Brown text only.
 
     A1/A2: a held-out running-text window with the crib written over a random position (amendment 4, step 2 rule
@@ -126,6 +153,20 @@ def draw_positive(config: str, N: int, rng: np.random.Generator) -> Dict:
     A3: a held-out running-text window with digits kept and at least one digit.
     """
     c = CONFIGS[config]
+    if c["crib"] and crib_source == "heldout_occurrences":
+        # step 2, A2 (PI decision 2026-12-21, "Use held-out only"): a held-out window that contains the word,
+        # occurrence and offset drawn uniformly among windows that hold the whole word
+        run = heldout_running(False)
+        occ = heldout_occurrences(c["crib"])
+        if not occ:
+            raise RuntimeError(f"no held-out occurrence of {c['crib']}")
+        k = len(c["crib"])
+        while True:
+            o = occ[int(rng.integers(0, len(occ)))]
+            q = int(rng.integers(0, N - k + 1))       # crib position inside the window
+            s = o - q
+            if 0 <= s <= len(run) - N:
+                return {"plaintext": run[s:s + N], "crib_position": q, "source": f"heldout@{s}"}
     if c["crib"]:
         run = heldout_running(False)
         s = int(rng.integers(0, len(run) - N + 1))
@@ -154,12 +195,12 @@ def encipher_homophonic(pt: str, alphabet: str, rng: np.random.Generator, freq: 
 
 
 def matched_positive(config: str, N: int, S: int, rng: np.random.Generator, freq: np.ndarray,
-                     K_range: Tuple[int, int]) -> Dict:
+                     K_range: Tuple[int, int], crib_source: str = "insert") -> Dict:
     """Synthetic positive matched to a variant: length N and exactly S distinct cipher symbols (redraw otherwise)."""
     tries = 0
     while True:
         tries += 1
-        d = draw_positive(config, N, rng)
+        d = draw_positive(config, N, rng, crib_source)
         ct = encipher_homophonic(d["plaintext"], CONFIGS[config]["alphabet"], rng, freq, K_range)
         if len(np.unique(ct)) == S:
             return {**d, "ids": P.to_ids(ct), "tries": tries}
