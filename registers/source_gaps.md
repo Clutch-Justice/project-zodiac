@@ -17,4 +17,4 @@ Sources the project needs but has not located or verified.
 
 ### G-002 update (2026-12-21)
 - The July 26, 1970 postscript image supplied by the PI matches `https://www.praetorian.com/wp-content/uploads/2025/03/zodiac-along-the-radians.jpg.webp`, used without caption or credit in the Praetorian blog post "A Possible Solution to the Zodiac Killer Z32 Cipher" (Nathan Sportsman, dated April 1, 2026), read via the in-app browser on 2026-12-21 (automated fetch returned HTTP 403). It is a secondary web copy of unknown origin, not an archival scan. A first-generation copy (FBI Vault scan or original newspaper printing) is still missing. Image not yet downloaded or hashed.
-- That post is a Z32 solution claim not included in the Phase 7 audit (the site refused automated access during the Phase 7 search). To be added by a logged change; plaintext and any location content go to `private/` only.
+- That post was read on 2026-12-21 and recorded as an excluded claim (no stated plaintext) by a logged addition to `configs/phase7/search_log.yaml`; its location content is not reproduced anywhere in the project.
