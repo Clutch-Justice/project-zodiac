@@ -1,0 +1,17 @@
+experiment: amend4_step1
+mode: gate
+output: amendment4/solver_gate.json
+budget_seconds: 1800
+# Amendment 4 step 1 solver gate (corpus text only; no Z32 solve). Seed 2026122202 (fresh; not used before).
+# Positives: held-out Brown running text, matched to the canonical Z32 variant's length and distinct-symbol count,
+# enciphered homophonically as in Phase 5 (K in [26, 100] homophones shared by training frequency, at least one per
+# symbol). A1/A2: crib written over a random position of the window (the held-out text has 0 RADIANS and 8 INCHES,
+# both under the 50-occurrence threshold amendment 4 sets for A1). A3: digits kept, at least one digit per window.
+# Pass: best score >= true plaintext's score in at least 90% of replicates per configuration (Phase 5 rule).
+configs: [A1_crib_RADIANS, A2_crib_INCHES, A3_letters_digits]
+replicates: 200
+chunk: 10
+threshold: 0.9
+K_range: [26, 100]
+n_jobs: 6
+model36_sha256: eebc57392254ce4e9aaa9ec124183dfd8334e9180f3fd539c940aab5dde0b575

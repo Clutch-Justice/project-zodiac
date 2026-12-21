@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "experiment": "amend4_step1_model",
+    "config_file": "configs/amendment4/step1_model.yaml",
+    "config_hash": "8370f10de08d411c0791f5c38cf17100b7fb90d291b44cb7adbc1452bf3e1b14",
+    "seed": 0,
+    "git": {
+      "commit": "8f9d20f38a571deb92509ed337bf73aa74057d22",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T22:57:17+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-21T22:58:45+00:00",
+    "wall_clock_seconds": 87.509,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "amend4_step1",
+    "mode": "model",
+    "output": "amendment4/model36.json",
+    "budget_seconds": 1800,
+    "order": 5
+  },
+  "result": {
+    "amendment4_sha256": "2759ea389825c6b3510c90c2dfff2c00a9f18513372d1a0254af6dbed7a25e56",
+    "model_file": "corpora/models/brown36_order5_f32.npz",
+    "model_sha256": "eebc57392254ce4e9aaa9ec124183dfd8334e9180f3fd539c940aab5dde0b575",
+    "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+    "order": 5,
+    "table_dtype": "float32",
+    "train_symbols": 4377944,
+    "train_digit_share": 0.004832862183709979,
+    "heldout_symbols": 391479,
+    "heldout_bits_per_symbol": 2.587895830591142,
+    "build_cpu_seconds": 85.081898
+  }
+}
