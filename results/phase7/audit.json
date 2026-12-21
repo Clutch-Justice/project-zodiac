@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "experiment": "phase7_audit",
+    "config_file": "configs/phase7/audit.yaml",
+    "config_hash": "ae42f7852b619e70ba6e51895f04de3aa5fd732559808e0ff9ba6995251be129",
+    "seed": 0,
+    "git": {
+      "commit": "3898b5e91798c0925e932eb151caedfd8d7ed969",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T02:06:47+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-21T02:06:49+00:00",
+    "wall_clock_seconds": 1.967,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase7_audit",
+    "output": "phase7/audit.json",
+    "budget_seconds": 1800,
+    "claims": "configs/phase7/claims.yaml",
+    "private_claims": "private/phase7/claims_private.yaml",
+    "protocol": "configs/phase7/protocol.yaml",
+    "phase5_analysis": "results/phase5/analysis.json",
+    "phase5_admissibility": "results/phase5/admissibility_targets.json",
+    "key_js": "sources/published/doranchak-zodiac-cipher-key-visualizer/assets_data.js",
+    "distinct_cap": 200000
+  },
+  "result": {
+    "K3_alternatives": {
+      "Z13.canonical|homophonic": {
+        "running_text": {
+          "windows_tested": 389130,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        },
+        "phase5_admissibility_distinct_near_best": 42
+      },
+      "Z13.canonical|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389130,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        }
+      },
+      "Z13.circles_distinct|homophonic": {
+        "running_text": {
+          "windows_tested": 389130,
+          "fitting_windows": 102,
+          "distinct_fitting": 100
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 20
+        },
+        "phase5_admissibility_distinct_near_best": 56
+      },
+      "Z13.circles_distinct|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389130,
+          "fitting_windows": 4,
+          "distinct_fitting": 4
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        }
+      },
+      "Z13.crosshair_null|homophonic": {
+        "running_text": {
+          "windows_tested": 389131,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        },
+        "phase5_admissibility_distinct_near_best": 34
+      },
+      "Z13.crosshair_null|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389131,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        }
+      },
+      "Z13.circles_distinct+crosshair_null|homophonic": {
+        "running_text": {
+          "windows_tested": 389131,
+          "fitting_windows": 101,
+          "distinct_fitting": 95
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 22
+        },
+        "phase5_admissibility_distinct_near_best": 25
+      },
+      "Z13.circles_distinct+crosshair_null|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389131,
+          "fitting_windows": 6,
+          "distinct_fitting": 5
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 2
+        }
+      },
+      "Z32.canonical|homophonic": {
+        "running_text": {
+          "windows_tested": 389111,
+          "fitting_windows": 108,
+          "distinct_fitting": 108
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        },
+        "phase5_admissibility_distinct_near_best": 3
+      },
+      "Z32.canonical|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389111,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        }
+      },
+      "Z32.crosshair_null|homophonic": {
+        "running_text": {
+          "windows_tested": 389112,
+          "fitting_windows": 106,
+          "distinct_fitting": 106
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        },
+        "phase5_admissibility_distinct_near_best": 27
+      },
+      "Z32.crosshair_null|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389112,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        }
+      },
+      "Z32.squares_merged|homophonic": {
+        "running_text": {
+          "windows_tested": 389111,
+          "fitting_windows": 4,
+          "distinct_fitting": 4
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        },
+        "phase5_admissibility_distinct_near_best": 5
+      },
+      "Z32.squares_merged|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389111,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        }
+      },
+      "Z32.crosshair_null+squares_merged|homophonic": {
+        "running_text": {
+          "windows_tested": 389112,
+          "fitting_windows": 7,
+          "distinct_fitting": 7
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        },
+        "phase5_admissibility_distinct_near_best": 22
+      },
+      "Z32.crosshair_null+squares_merged|monoalphabetic": {
+        "running_text": {
+          "windows_tested": 389112,
+          "fitting_windows": 0,
+          "distinct_fitting": 0
+        },
+        "names": {
+          "distinct_names": 1126,
+          "single_names_fitting": 0,
+          "two_name_sequences_fitting": 0
+        }
+      }
+    },
+    "claims": {
+      "PC-001": {
+        "cipher": "Z13",
+        "k1_type": "procedure_pc001",
+        "K2_discretionary_steps": 5,
+        "K2_undisclosed_steps": 2,
+        "variants": {
+          "Z13.canonical": {
+            "status": "procedure",
+            "keyed_glyphs": 9,
+            "stated_digits_matching_letter_number": 6,
+            "stated_digits_matching_last_digit_of_letter_number": 9,
+            "unkeyed_glyph_digits_taken_from_claim": 4,
+            "differences_reproduce_stated": true,
+            "trifid_triples_outside_1to3": 2
+          }
+        },
+        "classification": "INVALID",
+        "reason": "needs a step the sources do not state",
+        "reproduced": "partly (stated intermediates checked; final step unspecified)"
+      },
+      "PC-002": {
+        "cipher": "Z32",
+        "k1_type": "not_mechanical",
+        "K2_discretionary_steps": 3,
+        "K2_undisclosed_steps": 0,
+        "variants": {},
+        "k1_reason": "anagram and letter-to-digit choices are made by the claimant; the sources read do not give a rule that produces the plaintext",
+        "classification": "INVALID",
+        "reason": "method cannot be run mechanically from the sources",
+        "reproduced": "no"
+      },
+      "PC-003": {
+        "cipher": "Z13",
+        "k1_type": "substitution",
+        "K2_discretionary_steps": 1,
+        "K2_undisclosed_steps": 0,
+        "variants": {
+          "Z13.canonical": {
+            "status": "aligned",
+            "homophonic_conflicts": 5,
+            "simple_substitution_conflicts": 10,
+            "lm_score_per_letter": -1.04,
+            "percentile_vs_C1_uniform_best": 0.0,
+            "percentile_vs_C3_english_best": 0.0,
+            "solver_best_on_cipher": -0.64701,
+            "solver_found_higher_scoring_alternative": true
+          },
+          "Z13.circles_distinct": {
+            "status": "aligned",
+            "homophonic_conflicts": 3,
+            "simple_substitution_conflicts": 8,
+            "lm_score_per_letter": -1.04,
+            "percentile_vs_C1_uniform_best": 0.0,
+            "percentile_vs_C3_english_best": 0.0,
+            "solver_best_on_cipher": -0.571076,
+            "solver_found_higher_scoring_alternative": true
+          },
+          "Z13.crosshair_null": {
+            "status": "length mismatch",
+            "units": 13,
+            "glyphs": 12
+          },
+          "Z13.circles_distinct+crosshair_null": {
+            "status": "length mismatch",
+            "units": 13,
+            "glyphs": 12
+          }
+        },
+        "units": 13,
+        "classification": "INVALID",
+        "reason": "conflicts with the cipher's repeat pattern, or wrong length, on every frozen variant",
+        "reproduced": "no"
+      },
+      "PC-004": {
+        "cipher": "Z13",
+        "k1_type": "substitution",
+        "K2_discretionary_steps": 2,
+        "K2_undisclosed_steps": 0,
+        "variants": {
+          "Z13.canonical": {
+            "status": "length mismatch",
+            "units": 12,
+            "glyphs": 13
+          },
+          "Z13.circles_distinct": {
+            "status": "length mismatch",
+            "units": 12,
+            "glyphs": 13
+          },
+          "Z13.crosshair_null": {
+            "status": "aligned",
+            "homophonic_conflicts": 4,
+            "simple_substitution_conflicts": 9,
+            "lm_score_per_letter": -1.7649,
+            "percentile_vs_C1_uniform_best": 0.0,
+            "percentile_vs_C3_english_best": 0.0,
+            "solver_best_on_cipher": -0.62852,
+            "solver_found_higher_scoring_alternative": true
+          },
+          "Z13.circles_distinct+crosshair_null": {
+            "status": "aligned",
+            "homophonic_conflicts": 2,
+            "simple_substitution_conflicts": 7,
+            "lm_score_per_letter": -1.7649,
+            "percentile_vs_C1_uniform_best": 0.0,
+            "percentile_vs_C3_english_best": 0.0,
+            "solver_best_on_cipher": -0.573529,
+            "solver_found_higher_scoring_alternative": true
+          }
+        },
+        "units": 12,
+        "classification": "INVALID",
+        "reason": "conflicts with the cipher's repeat pattern, or wrong length, on every frozen variant",
+        "reproduced": "no"
+      },
+      "PC-005": {
+        "cipher": "Z32",
+        "k1_type": "substitution_private",
+        "K2_discretionary_steps": 2,
+        "K2_undisclosed_steps": 0,
+        "variants": {
+          "Z32.canonical": {
+            "status": "aligned",
+            "homophonic_conflicts": 0,
+            "simple_substitution_conflicts": 14,
+            "lm_score_per_letter": -0.775,
+            "percentile_vs_C1_uniform_best": 0.0024,
+            "percentile_vs_C3_english_best": 0.0,
+            "solver_best_on_cipher": -0.566848,
+            "solver_found_higher_scoring_alternative": true
+          },
+          "Z32.crosshair_null": {
+            "status": "length mismatch",
+            "units": 32,
+            "glyphs": 31
+          },
+          "Z32.squares_merged": {
+            "status": "aligned",
+            "homophonic_conflicts": 1,
+            "simple_substitution_conflicts": 15,
+            "lm_score_per_letter": -0.775,
+            "percentile_vs_C1_uniform_best": 0.0032,
+            "percentile_vs_C3_english_best": 0.0,
+            "solver_best_on_cipher": -0.522332,
+            "solver_found_higher_scoring_alternative": true
+          },
+          "Z32.crosshair_null+squares_merged": {
+            "status": "length mismatch",
+            "units": 32,
+            "glyphs": 31
+          }
+        },
+        "units": 32,
+        "classification": "VALID_BUT_NONUNIQUE",
+        "reason": "reproduces without conflicts on Z32.canonical; not singled out (K3, K4)",
+        "reproduced": "yes (Z32.canonical)"
+      },
+      "PC-006": {
+        "cipher": "Z32",
+        "k1_type": "substitution_private",
+        "K2_discretionary_steps": 3,
+        "K2_undisclosed_steps": 0,
+        "variants": {
+          "Z32.canonical": {
+            "status": "length mismatch",
+            "units": 35,
+            "glyphs": 32
+          },
+          "Z32.crosshair_null": {
+            "status": "length mismatch",
+            "units": 35,
+            "glyphs": 31
+          },
+          "Z32.squares_merged": {
+            "status": "length mismatch",
+            "units": 35,
+            "glyphs": 32
+          },
+          "Z32.crosshair_null+squares_merged": {
+            "status": "length mismatch",
+            "units": 35,
+            "glyphs": 31
+          }
+        },
+        "units": 35,
+        "classification": "INVALID",
+        "reason": "conflicts with the cipher's repeat pattern, or wrong length, on every frozen variant",
+        "reproduced": "no"
+      },
+      "PC-007": {
+        "cipher": "Z32",
+        "k1_type": "substitution_private",
+        "K2_discretionary_steps": 0,
+        "K2_undisclosed_steps": 0,
+        "variants": {
+          "Z32.canonical": {
+            "status": "length mismatch",
+            "units": 21,
+            "glyphs": 32
+          },
+          "Z32.crosshair_null": {
+            "status": "length mismatch",
+            "units": 21,
+            "glyphs": 31
+          },
+          "Z32.squares_merged": {
+            "status": "length mismatch",
+            "units": 21,
+            "glyphs": 32
+          },
+          "Z32.crosshair_null+squares_merged": {
+            "status": "length mismatch",
+            "units": 21,
+            "glyphs": 31
+          }
+        },
+        "units": 21,
+        "classification": "INVALID",
+        "reason": "conflicts with the cipher's repeat pattern, or wrong length, on every frozen variant",
+        "reproduced": "no"
+      },
+      "PC-008": {
+        "cipher": "Z13",
+        "k1_type": "not_mechanical",
+        "K2_discretionary_steps": 3,
+        "K2_undisclosed_steps": 1,
+        "variants": {},
+        "k1_reason": "stated glyph list and raw string do not align one-to-one with the 13 glyphs",
+        "classification": "INVALID",
+        "reason": "needs a step the sources do not state",
+        "reproduced": "no"
+      }
+    },
+    "ledger_rows_appended": [
+      "P7-PC-001",
+      "P7-PC-002",
+      "P7-PC-003",
+      "P7-PC-004",
+      "P7-PC-005",
+      "P7-PC-006",
+      "P7-PC-007",
+      "P7-PC-008"
+    ],
+    "counts": {
+      "INVALID": 7,
+      "VALID_BUT_NONUNIQUE": 1,
+      "POTENTIALLY_CORROBORATED": 0
+    }
+  }
+}

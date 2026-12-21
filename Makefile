@@ -77,3 +77,7 @@ phase6: test
 	$(PY) experiments/phase6_key_reuse.py --seed 2026122201 --config configs/phase6/key_reuse.yaml
 	$(PY) experiments/phase6_manuals.py --seed 0 --config configs/phase6/manuals.yaml
 	$(PY) experiments/phase6_report.py --seed 0 --config configs/phase6/report.yaml
+
+phase7: test
+	$(PY) experiments/phase7_audit.py --seed 0 --config configs/phase7/audit.yaml
+	$(PY) experiments/phase7_report.py --seed 0 --config configs/phase7/report.yaml

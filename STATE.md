@@ -1,7 +1,7 @@
 # STATE
 
-**Current phase:** Phase 6 DONE. Stopped for the principal investigator before Phase 7.
-**Last updated:** 2026-12-21 (Phase 6 complete)
+**Current phase:** Phase 7 DONE. Stopped for the principal investigator before Phase 8.
+**Last updated:** 2026-12-21 (Phase 7 complete)
 **Preregistration:** LOCKED at commit `b4ce446839ad8dae52c9eba72d8610129d70b806` (`PREREGISTRATION.md`; frozen parameters `configs/prereg/phase5.yaml`, sha256 `37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13`). Amendments only by dated entry in its section 13.
 
 ## Phase 0: done
@@ -87,9 +87,15 @@
 - E5: Gaines 1939 full text (Project Gutenberg #75074) measured (`results/phase6/manuals.json`); other pre-1970 manuals bibliographic only (G-009).
 - Candidate amendments A-1 to A-4 listed in the report; none run.
 
+## Phase 7: done (report `reports/phase7_prior_claims.md`, register `registers/prior_claims.csv`, both generated)
+- Audit rules fixed and committed before any claim was collected (`configs/phase7/protocol.yaml`, commit a125d6c).
+- 8 claims accepted from 7 logged searches (`configs/phase7/search_log.yaml`); a sample, not a census (G-010). Source pages saved and hashed under `sources/prior_claims/` (git-ignored). Location-specific Z32 plaintexts only in `private/phase7/`.
+- OBSERVATION (`results/phase7/audit.json`): INVALID 7, VALID_BUT_NONUNIQUE 1, POTENTIALLY_CORROBORATED 0. Every scorable claim scores below a reading the solver finds for the same cipher. 8 ledger rows (P7-PC-*).
+- Z13 canonical admits no held-out running-text or name fit as a substitution; the circles-split variant admits about a hundred; Z32 homophonic about a hundred in 389k windows.
+
 ## Next
-- Phase 7 (prior-claim audit; suspect material unlocked), when the PI approves.
-- PI decisions pending: release of `private/phase5/` and `private/phase6/` target outputs (none screened); whether to preregister any of A-1 to A-4.
+- Phase 8 (adversarial review and replication), when the PI approves.
+- PI decisions pending: release of `private/phase5/`, `private/phase6/` target outputs; whether to preregister candidate amendments A-1 to A-4 (Phase 6).
 
 ## Reproduce
-`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`, then the Phase 5 Actions workflows and `make phase5-local`, then `make phase6`.
+`make setup && make phase0` (requires the git-ignored `sources/prior_ai/` folder), then `make phase1` (requires the git-ignored published files listed in `sources/SOURCES.md`), then `make phase2` (also requires `corpora/brown_raw/brown.zip`; see `corpora/PROVENANCE_brown.md`), then `make phase3`, then `make phase4`, then the Phase 5 Actions workflows and `make phase5-local`, then `make phase6`, then `make phase7` (needs the git-ignored `sources/prior_claims/` pages and `private/phase7/claims_private.yaml`).

@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "experiment": "phase7_report",
+    "config_file": "configs/phase7/report.yaml",
+    "config_hash": "75e27cff0b72f4fa21af610204e57a3bc39a73c779e56074cafedfeb953655c5",
+    "seed": 0,
+    "git": {
+      "commit": "46f2a959f7d69de196edd9157e26b4e4090613ca",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T02:06:59+00:00",
+    "budget_seconds": 120.0,
+    "end_utc": "2026-12-21T02:06:59+00:00",
+    "wall_clock_seconds": 0.035,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase7_report",
+    "output": "phase7/report_build.json",
+    "budget_seconds": 120,
+    "report": "reports/phase7_prior_claims.md",
+    "register": "registers/prior_claims.csv",
+    "audit": "results/phase7/audit.json",
+    "claims": "configs/phase7/claims.yaml",
+    "search_log": "configs/phase7/search_log.yaml"
+  },
+  "result": {
+    "report": "reports/phase7_prior_claims.md",
+    "register_rows": 8
+  }
+}
