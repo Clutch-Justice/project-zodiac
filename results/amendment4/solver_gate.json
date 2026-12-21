@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "experiment": "amend4_step1_gate",
+    "config_file": "configs/amendment4/step1_gate.yaml",
+    "config_hash": "e7ec58206ed9803dd022cb0614478f1aa303070991b9d47d3b34e03511dfd63f",
+    "seed": 2026122202,
+    "git": {
+      "commit": "e7ac06f1c1213900e002da4da271742665296401",
+      "dirty": false
+    },
+    "start_utc": "2026-12-21T22:59:27+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-21T23:20:58+00:00",
+    "wall_clock_seconds": 1291.262,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "amend4_step1",
+    "mode": "gate",
+    "output": "amendment4/solver_gate.json",
+    "budget_seconds": 1800,
+    "configs": [
+      "A1_crib_RADIANS",
+      "A2_crib_INCHES",
+      "A3_letters_digits"
+    ],
+    "replicates": 200,
+    "chunk": 10,
+    "threshold": 0.9,
+    "K_range": [
+      26,
+      100
+    ],
+    "n_jobs": 6,
+    "model36_sha256": "eebc57392254ce4e9aaa9ec124183dfd8334e9180f3fd539c940aab5dde0b575"
+  },
+  "result": {
+    "amendment4_sha256": "2759ea389825c6b3510c90c2dfff2c00a9f18513372d1a0254af6dbed7a25e56",
+    "matched_to": {
+      "cipher": "Z32",
+      "variant": "Z32.canonical",
+      "N": 32,
+      "S": 29,
+      "note": "length and distinct count only"
+    },
+    "solver_settings": {
+      "restarts": 100,
+      "sweeps": 100,
+      "tau_start_per_letter": 0.5,
+      "tau_end_per_letter": 0.0025,
+      "injective_mask": "letters already used by another symbol of the same class get probability 0",
+      "implementation": "batched"
+    },
+    "model36_sha256": "eebc57392254ce4e9aaa9ec124183dfd8334e9180f3fd539c940aab5dde0b575",
+    "gate_by_config": {
+      "A1_crib_RADIANS": {
+        "replicates": 200,
+        "best_ge_truth_rate": 1.0,
+        "passed": true,
+        "exact_recovery_rate": 0.0,
+        "crib_position_recovery_rate": 0.07,
+        "cpu_seconds": 1043.2316759999999,
+        "cpu_seconds_per_solve": 5.2161583799999995,
+        "mean_redraws": 16.1
+      },
+      "A2_crib_INCHES": {
+        "replicates": 200,
+        "best_ge_truth_rate": 1.0,
+        "passed": true,
+        "exact_recovery_rate": 0.0,
+        "crib_position_recovery_rate": 0.04,
+        "cpu_seconds": 1046.2364750000002,
+        "cpu_seconds_per_solve": 5.231182375,
+        "mean_redraws": 14.785
+      },
+      "A3_letters_digits": {
+        "replicates": 200,
+        "best_ge_truth_rate": 0.995,
+        "passed": true,
+        "exact_recovery_rate": 0.0,
+        "crib_position_recovery_rate": null,
+        "cpu_seconds": 1449.6766630000002,
+        "cpu_seconds_per_solve": 7.248383315000001,
+        "mean_redraws": 14.075
+      }
+    },
+    "threshold": 0.9,
+    "passed": true,
+    "wall_seconds_solving": 1291.023299499997,
+    "n_jobs": 6
+  }
+}
