@@ -1,0 +1,78 @@
+# Amendment 4 step 2 (configs/prereg/amendment4_radians.yaml): POWER GATE. Synthetic positives from held-out Brown
+# text and C1m_surjective nulls, solved with each amendment-4 configuration. No Z32 sequence is solved (only the
+# canonical variant's length and distinct-symbol count are used). Triggered by pushing run/amend4-power.
+# Every replicate's random stream is seeded by (seed, configuration index, kind index, replicate index), so the
+# merged result does not depend on the split into jobs and equals a local run of the same commit.
+name: amend4-power
+on:
+  push:
+    branches: [run/amend4-power]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(python3 -c 'import json;print(json.dumps(json.load(open("configs/amendment4/step2_matrix.json"))))')" >> "$GITHUB_OUTPUT"
+  chunk:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - run: python experiments/ci_prepare_inputs.py --seed 0 --config configs/ci/prepare_inputs.yaml
+      - name: Rebuild the 36-symbol model (must match step 1 byte for byte)
+        run: python experiments/amend4_step1.py --seed 0 --config configs/amendment4/model36_ci.yaml
+      - name: Solve chunk
+        run: python experiments/amend4_step2.py --seed 2026122201 --config configs/amendment4/step2_chunk.yaml --configuration "${{ matrix.configuration }}" --kind "${{ matrix.kind }}" --part ${{ matrix.part }} --parts ${{ matrix.parts }} --n-jobs 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: power-${{ matrix.configuration }}-${{ matrix.kind }}-p${{ matrix.part }}of${{ matrix.parts }}
+          path: results/amendment4/power_chunks/
+          retention-days: 90
+  merge:
+    needs: [chunk]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+      - run: python -m pip install --no-deps -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: power-*
+          merge-multiple: true
+          path: results/amendment4/power_chunks
+      - name: Merge and check completeness
+        run: |
+          fail=0
+          python experiments/amend4_step2.py --seed 0 --config configs/amendment4/step2_merge.yaml || fail=1
+          echo "fail=$fail" >> "$GITHUB_ENV"
+      - name: Push results branch (merged file and chunk files)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B results/amend4-power
+          git add -f results/amendment4/power_chunks/*.json
+          git add -f results/amendment4/power_gate.json || true
+          git commit -m "Actions: amendment 4 power gate (run ${{ github.run_id }}, commit ${{ github.sha }}, fail=${{ env.fail }})"
+          git push -f origin results/amend4-power
+      - run: test "${{ env.fail }}" = "0"
