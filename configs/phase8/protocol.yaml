@@ -43,3 +43,18 @@ outputs:
   replication_results: results/phase8/replication/
   comparison: results/phase8/compare.json
   report: reports/phase8_review_replication.md
+
+notes:
+  - date: 2026-12-20
+    text: >-
+      Replication attempt 1 (local clone, commit 19bbeba; results kept in results/phase8/replication_attempt1/)
+      exposed two flaws in this protocol, not in the results. (1) Phase 5, 6 and 7 scripts build trial_ids from the
+      configuration only, so re-runs collided with the original ledger rows and four steps (phase5_targets,
+      phase5_structural, phase6_key_reuse, phase7_audit) ended with status error at their final ledger append, after
+      computing their results. Fix: src/zodiac/ledger.py appends the suffix in ZODIAC_TRIAL_ID_SUFFIX to every
+      trial_id; the replication sets it to "-P8R" (rows still count 0: same configuration). (2) Phase 1 rebuilds
+      tracked files in transcriptions/ (metadata fields change), so every later step ran from a modified checkout
+      (dirty: true). Fix: after the Phase 1 steps the rebuilt files are copied to results/phase8/replication/
+      transcriptions/ and the tracked files restored with git checkout; the copies are compared with the committed
+      files, ignoring metadata. Attempt 2 runs from a fresh clone. Also: this protocol's header date (2026-12-21) is
+      the UTC date; the local date of commit 007e97c was 2026-12-20.

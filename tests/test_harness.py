@@ -93,3 +93,21 @@ def test_migration_adds_column_once(tmp_path):
     assert [r["counts_toward_denominator"] for r in rows] == ["1", "0", "1"]
     with pytest.raises(ValueError):
         ledger.add_denominator_column(p)
+
+
+def test_ledger_replication_suffix(tmp_path, monkeypatch):
+    """Phase 8: a re-run of an existing configuration gets a distinct trial_id and counts 0."""
+    from zodiac import ledger
+    path = tmp_path / "ledger.csv"
+    path.write_text(",".join(ledger.FIELDS) + "\n")
+    row = {k: "x" for k in ledger.FIELDS if k != "counts_toward_denominator"}
+    row.update(trial_id="T1", cipher="Z13", parameters_hash="h", status="complete")
+    ledger.append([row], path)
+    import pytest
+    with pytest.raises(ValueError):
+        ledger.append([row], path)
+    monkeypatch.setenv("ZODIAC_TRIAL_ID_SUFFIX", "-P8R")
+    ledger.append([row], path)
+    rows = ledger.read_rows(path)
+    assert [r["trial_id"] for r in rows] == ["T1", "T1-P8R"]
+    assert [r["counts_toward_denominator"] for r in rows] == ["1", "0"]

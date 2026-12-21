@@ -9,6 +9,7 @@ configuration is not a new comparison. The multiple-comparison denominator is `d
 from __future__ import annotations
 
 import csv
+import os
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
@@ -57,6 +58,11 @@ def append(rows: List[Dict[str, str]], path: Path = LEDGER) -> None:
     """Append rows. counts_toward_denominator is computed if absent and checked if present."""
     existing = read_rows(path)
     ids = {r["trial_id"] for r in existing}
+    # Phase 8 replication (configs/phase8/protocol.yaml, note of 2026-12-20): a re-run of an existing configuration
+    # gets a distinct trial_id via this suffix; it still counts 0 toward the denominator (same configuration).
+    suffix = os.environ.get("ZODIAC_TRIAL_ID_SUFFIX", "")
+    if suffix:
+        rows = [{**r, "trial_id": r["trial_id"] + suffix} for r in rows]
     counted = counted_configs(existing)
     out = []
     for r in rows:

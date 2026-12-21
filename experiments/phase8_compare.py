@@ -109,6 +109,11 @@ def main() -> None:
         files, ks, props = {}, [], []
         for rf in sorted(rep_dir.rglob("*.json")):
             rel = str(rf.relative_to(rep_dir))
+            if rel.startswith("transcriptions/"):  # rebuilt transcription files (no run metadata): must be identical
+                of = ROOT / rel
+                d = first_diff(strip(json.loads(of.read_text()), pat), strip(json.loads(rf.read_text()), pat))
+                files[rel] = {"original": rel, "kind": "deterministic", "identical": d is None, "first_difference": d}
+                continue
             orig_rel = cfg["analysis_pairs"].get(rel, rel)
             of = ROOT / "results" / orig_rel
             if not of.exists():

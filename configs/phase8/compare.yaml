@@ -9,7 +9,7 @@ deterministic_extra: [phase2/corpus_lm.json]
 # Seed-0 steps whose INPUTS are replicated stochastic results: compared as stochastic (protocol).
 stochastic_extra: ['phase5/controls_.*', 'phase7/audit\.json']
 # Keys whose values are timing, provenance or file locations, not results; removed before comparison.
-volatile_key_pattern: "(cpu|wall|time|duration|commit|^chunks$|private_file|^file$|^files$|ledger_rows_appended|^seed$|^git$|start_utc|end_utc|n_jobs|_seconds)"
+volatile_key_pattern: "(cpu|wall|time|duration|commit|^chunks$|private_file|^file$|^files$|ledger_rows_appended|^seed$|^git$|start_utc|end_utc|built_utc|n_jobs|_seconds)"
 # Analyses re-run on replicated inputs (protocol, confirmatory_rerun): file -> original.
 analysis_pairs:
   phase5/analysis_reptargets_origcontrols.json: phase5/analysis.json
