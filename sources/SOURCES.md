@@ -169,3 +169,14 @@
 - FBI Vault PDF of the Zodiac file: referenced by the PI on 2026-12-10 but not present in sources/; Phase 1 proceeded without it at the PI's instruction.
 - Original-generation or greyscale scan of the April 20, 1970 letter (G-001).
 - The July 26, 1970 letter with the 'Radians' / 'inches' postscript (G-002).
+
+## July 26, 1970 letter, postscript ("Radians") — secondary web copy (Amendment 4, step 0)
+
+| File | sha256 | Bytes | Pixels | DPI |
+|---|---|---|---|---|
+| `sources/postscript/zodiac-along-the-radians.jpg.webp` (git-ignored) | `f949affec6e86896d6c404e449aa02f5af9a5bf04a1b52915de56756f3c8b7e5` | 30702 | 576x573 | |
+
+- **Retrieved:** 2026-12-21 from `https://www.praetorian.com/wp-content/uploads/2025/03/zodiac-along-the-radians.jpg.webp` (PI-approved download), as used uncaptioned and uncredited in the Praetorian post "A Possible Solution to the Zodiac Killer Z32 Cipher" (Nathan Sportsman, dated April 1, 2026).
+- **Generation:** unknown. A colour image of a handwritten sheet (a circle with crosshair lines and a two-line postscript), apparently a photograph or scan of an original or a photocopy, re-encoded as WebP; not a newspaper reproduction. Low resolution; no archival provenance stated.
+- **Content (OBSERVATION, read from this copy):** "PS. The Mt. Diablo Code concerns / Radians [mark] # inches along the radians". The mark after "Radians" looks most like a "4"; a caret-like stroke sits below the "#", which may be an insertion mark. Readings P1 "&", P2 "4" and P3 "+" (Amendment 4) are kept, because this copy is not first-generation. The words "Radians" and "inches" are legible.
+- **Gap:** a first-generation copy (FBI Vault scan or 1970 newspaper printing) is still missing (`registers/source_gaps.md`, G-002).

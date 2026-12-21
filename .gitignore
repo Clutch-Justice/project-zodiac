@@ -22,3 +22,6 @@ corpora/models/
 
 # Phase 7 prior-claim source pages (third-party copyright; hash + URL in registers/prior_claims_sources.csv)
 sources/prior_claims/
+
+# Amendment 4 postscript image (third-party web copy; hash + URL in sources/SOURCES.md)
+sources/postscript/
