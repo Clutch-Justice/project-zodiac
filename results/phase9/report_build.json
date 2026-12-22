@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "experiment": "phase9_report",
+    "config_file": "configs/phase9/report.yaml",
+    "config_hash": "98eac464a50740dd8bccdb975c035f8d0a1112f1080f5048825f75eac5ffbefc",
+    "seed": 0,
+    "git": {
+      "commit": "233d8d340ca55c7cb9656ecb4b7c715b016cccc6",
+      "dirty": false
+    },
+    "start_utc": "2026-12-22T09:26:20+00:00",
+    "budget_seconds": 300.0,
+    "end_utc": "2026-12-22T09:26:20+00:00",
+    "wall_clock_seconds": 0.12,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase9_report",
+    "output": "phase9/report_build.json",
+    "budget_seconds": 300,
+    "claims": "configs/phase9/claims.yaml",
+    "templates": {
+      "technical_report": "configs/phase9/templates/technical_report.md",
+      "public_summary": "configs/phase9/templates/public_summary.md"
+    },
+    "outputs": {
+      "technical_report": "reports/technical_report.md",
+      "public_summary": "reports/public_summary.md",
+      "claims_ledger": "reports/claims_ledger.csv",
+      "classification": "results/phase9/classification.json"
+    }
+  },
+  "result": {
+    "classification": {
+      "Z13": "INSUFFICIENT EVIDENCE",
+      "Z32": "INSUFFICIENT EVIDENCE"
+    },
+    "claims": 68,
+    "claims_unused": []
+  }
+}

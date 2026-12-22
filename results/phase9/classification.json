@@ -1,0 +1,27 @@
+{
+ "classification": {
+  "Z13": {
+   "classification": "INSUFFICIENT EVIDENCE",
+   "inputs": {
+    "statistically_promising": false,
+    "compatible_all_variants": false,
+    "more_than_one_readable_reading": true,
+    "structural_test_falsified": false,
+    "independent_corroboration_recorded": false
+   },
+   "sensitivity_weak_compatibility_reading": "COMPATIBLE BUT NONUNIQUE"
+  },
+  "Z32": {
+   "classification": "INSUFFICIENT EVIDENCE",
+   "inputs": {
+    "statistically_promising": false,
+    "compatible_all_variants": false,
+    "more_than_one_readable_reading": true,
+    "structural_test_falsified": false,
+    "independent_corroboration_recorded": false
+   },
+   "sensitivity_weak_compatibility_reading": "COMPATIBLE BUT NONUNIQUE"
+  }
+ },
+ "protocol": "configs/phase9/protocol.yaml"
+}
