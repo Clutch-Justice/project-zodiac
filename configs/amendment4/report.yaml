@@ -1,0 +1,6 @@
+experiment: amendment4_report
+output: amendment4/report_meta.json
+solver_gate: results/amendment4/solver_gate.json
+power_gate: results/amendment4/power_gate.json
+model36: results/amendment4/model36.json
+report: reports/amendment4_radians.md
