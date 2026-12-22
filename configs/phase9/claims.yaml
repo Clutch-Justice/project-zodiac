@@ -86,6 +86,7 @@ claims:
   - {id: A4-6, label: OBSERVATION, statement: "Amendment 4, RADIANS: upper end of the 95% interval for power, counting clusters once", file: results/amendment4/power_intervals.json, path: [by_configuration, A1_crib_RADIANS, per_cluster, ci95, 1], fmt: g3}
   - {id: A4-7, label: OBSERVATION, statement: "Amendment 4, letters+digits: upper end of the 95% interval for power, counting clusters once", file: results/amendment4/power_intervals.json, path: [by_configuration, A3_letters_digits, per_cluster, ci95, 1], fmt: g3}
   - {id: A4-8, label: OBSERVATION, statement: "Amendment 4 power-gate threshold", file: results/amendment4/power_gate.json, path: [by_configuration, A1_crib_RADIANS, threshold], fmt: g3}
+  - {id: A4-9, label: OBSERVATION, statement: "Confidence level of the Amendment 4 power intervals", file: results/amendment4/power_intervals.json, path: [confidence], fmt: pct}
   # Ledger
   - {id: L-1, label: OBSERVATION, statement: "Trial ledger rows", file: registers/trial_ledger.csv, csv: rows, fmt: int}
   - {id: L-2, label: OBSERVATION, statement: "Trial ledger rows counting toward multiple-comparison correction", file: registers/trial_ledger.csv, csv: {count_where: [counts_toward_denominator, "1"]}, fmt: int}

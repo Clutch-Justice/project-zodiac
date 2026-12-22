@@ -68,7 +68,7 @@
 ## 10. Amendment 4: the postscript ("radians") hypothesis
 
 - **OBSERVATION.** Three configurations (a RADIANS crib, an INCHES crib, letters plus digits) were power-gated on enciphered corpus text before any Z32 solve. Configurations passing: {A4-2}; highest power proxy {A4-1} against a threshold of {A4-8}; exact recovery of known positives at most {A4-3}.
-- **OBSERVATION (supplementary; dated note added after the verdicts, PI request).** Counting overlapping source windows once, the upper end of the 95% interval for power is {A4-6} (RADIANS), {A4-7} (letters plus digits) and {A4-5} (INCHES). The INCHES test texts come from only {A4-4} separate passages of held-out text, so its interval does not exclude the threshold: its verdict rests on a point estimate, not a confident bound.
+- **OBSERVATION (supplementary; dated note added after the verdicts, PI request).** Counting overlapping source windows once, the upper end of the {A4-9} interval for power is {A4-6} (RADIANS), {A4-7} (letters plus digits) and {A4-5} (INCHES). The INCHES test texts come from only {A4-4} separate passages of held-out text, so its interval does not exclude the threshold: its verdict rests on a point estimate, not a confident bound.
 - **CONCLUSION.** H-011 and H-012 are UNTESTABLE AT THIS LENGTH with this pipeline under the frozen rule; for the INCHES crib that is a weak finding (above). They were not run against Z32 and add no ledger rows. The geometric reading of the postscript was out of scope by the safety rule.
 
 ## 11. Phase 8: adversarial review and replication

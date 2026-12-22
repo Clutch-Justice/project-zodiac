@@ -92,6 +92,7 @@ def main() -> None:
             if not out[c]["matches_power_gate_point_estimate"]:
                 raise RuntimeError(f"{c}: recomputed proxy differs from power_gate.json")
         run.result.update({"label": "OBSERVATION (supplementary, after results; dated note 2026-12-22)",
+                           "confidence": cfg["confidence"], "window_length": cfg["window_length"],
                            "by_configuration": out})
 
 
