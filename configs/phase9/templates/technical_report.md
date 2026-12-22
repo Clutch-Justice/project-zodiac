@@ -87,7 +87,8 @@
 - The Phase 2 blind test ran over its compute budget (every window was processed; status recorded as over budget).
 - The first Phase 8 replication attempt failed through setup errors (duplicate trial IDs; a step that modified tracked files); it is kept in `results/phase8/replication_attempt1/`.
 - The original uniform control was not matched to the ciphers' symbol structure; Amendment 3, written after target results, replaced it.
-- Review findings R-13 (missing unit tests for control generation, the decision logic and the audits) and R-14 (lenient status checks; two results from modified checkouts) were disclosed, not fixed.
+- Review finding R-13 (missing unit tests) was fixed after Phase 9 was first generated: new tests recompute every reported Phase 5 p-value and decision independently from the stored scores and check the Phase 6 and Phase 7 helpers; all reported values were reproduced (`registers/review_followups.md`).
+- Review finding R-14 (lenient status check, a dead code path, two results from modified checkouts) was checked and affects no reported statement: every control file used is complete and clean, and the ledger migration run from a modified checkout was reproduced exactly from committed code. It is logged, not changed (`registers/review_followups.md`).
 - The scoring rubric of CLAUDE.md section 5 was not applied: one conflict-free candidate remained, so no ranking existed whose sensitivity could be reported (`configs/phase9/protocol.yaml`).
 
 ## 14. Limitations
@@ -95,6 +96,7 @@
 - One language model family (letter n-grams from a mid-century American English corpus) and the preregistered substitution families only: no transposition, joint Z13/Z32 model or alternative plaintext language.
 - Images are reproductions; transcription disputes are handled by variants, not resolved.
 - Phase 9's classification rules were written after all results were known.
+- The published-claim collection (Phase 7) may not be complete; references found later are logged for a possible future audit and are not discussed here.
 
 ## 15. What would move each cipher up one level
 
