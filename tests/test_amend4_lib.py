@@ -95,3 +95,19 @@ def test_brown_letters_keep_digits_flag_default_unchanged(tmp_path):
         f.writestr("brown/ca01", "In/in 1961/cd ,/, 12/cd inches/nns ./.")
     assert brown_letters(z)["ca01"] == "ININCHES"
     assert brown_letters(z, keep_digits=True)["ca01"] == "IN196112INCHES"
+
+
+def test_clopper_pearson_and_clusters():
+    import importlib.util
+    import math
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("pi", Path(__file__).parents[1] / "experiments/amend4_power_intervals.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    lo, hi = m.clopper_pearson(0, 7, 0.95)
+    assert lo == 0 and math.isclose(hi, 1 - 0.025 ** (1 / 7), rel_tol=1e-9)
+    lo, hi = m.clopper_pearson(5, 10, 0.95)          # textbook values 0.1871, 0.8129
+    assert math.isclose(lo, 0.18709, abs_tol=1e-4) and math.isclose(hi, 0.81291, abs_tol=1e-4)
+    comp, n = m.clusters([0, 10, 40, 100, 131, 162], 32)
+    assert n == 2 and comp[0] == comp[40] and comp[100] == comp[162]   # 40 overlaps [10, 42)
+    assert m.clusters([0, 32], 32)[1] == 2                              # touching, not sharing a character

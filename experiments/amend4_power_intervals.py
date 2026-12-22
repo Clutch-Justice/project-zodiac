@@ -8,17 +8,39 @@ import json
 import sys
 from pathlib import Path
 
-from scipy.stats import beta
+import math
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from zodiac.runmeta import Run, load_config, parse_args  # noqa: E402
 
 
+def _binom_cdf(k: int, n: int, p: float) -> float:
+    if p <= 0:
+        return 1.0
+    if p >= 1:
+        return 0.0 if k < n else 1.0
+    lp, lq = math.log(p), math.log1p(-p)
+    return min(1.0, sum(math.exp(math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * lp + (n - i) * lq)
+                        for i in range(k + 1)))
+
+
+def _solve(f, target: float) -> float:
+    lo, hi = 0.0, 1.0                     # f decreasing in p
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if f(mid) > target:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
 def clopper_pearson(k: int, n: int, conf: float):
+    """Exact two-sided interval by inverting the binomial CDF (no scipy in the pinned environment)."""
     a = 1 - conf
-    lo = 0.0 if k == 0 else float(beta.ppf(a / 2, k, n - k + 1))
-    hi = 1.0 if k == n else float(beta.ppf(1 - a / 2, k + 1, n - k))
+    hi = 1.0 if k == n else _solve(lambda p: _binom_cdf(k, n, p), a / 2)
+    lo = 0.0 if k == 0 else _solve(lambda p: _binom_cdf(k - 1, n, p), 1 - a / 2)
     return lo, hi
 
 
