@@ -1,0 +1,58 @@
+# PHASE 9 PROTOCOL — written 2026-12-22, after every Phase 0-8 and Amendment 4 result was known.
+# It adds no new test. It fixes, before the reports are generated, (1) how each cipher's classification is read off
+# existing result files, (2) what the generated outputs must and must not contain, and (3) the checks run on them.
+# Because all results were already known, these rules are disclosed as written after the fact; the sensitivity of the
+# classification to the main alternative reading is reported alongside it.
+
+classification_levels: [INSUFFICIENT EVIDENCE, COMPATIBLE BUT NONUNIQUE, STATISTICALLY PROMISING,
+                        INDEPENDENTLY CORROBORATED, DEMONSTRABLY SOLVED]
+
+classification_rules:   # evaluated top-down; a cipher gets the highest level whose rule is met
+  DEMONSTRABLY SOLVED: >
+    INDEPENDENTLY CORROBORATED, and the method admits a unique reading (Phase 3 verdict for that method and every
+    defensible variant is 'unique'), and no discretionary step.
+  INDEPENDENTLY CORROBORATED: >
+    STATISTICALLY PROMISING, and the Phase 8 replication preserved the decision, and corroboration from evidence not
+    used to derive the reading (none is recorded in this repository unless a results file says so).
+  STATISTICALLY PROMISING: >
+    The preregistered decision rule is met in the current analysis (Amendment 3 matched controls, current trial
+    denominator: results/phase8/fixes/analysis_amendment3.json), with no discretionary exception.
+  COMPATIBLE BUT NONUNIQUE: >
+    The preregistered secondary test (compatible with enciphered language on every frozen variant, Phase 5 section 7)
+    is passed in the current analysis, and more than one readable reading is admitted (Phase 5 section 8).
+  INSUFFICIENT EVIDENCE: otherwise.
+
+sensitivity:
+  weak_compatibility_reading: >
+    Report what the classification would be if 'compatible' meant only 'no structural contradiction, and at least one
+    conflict-free readable reading exists' (Phase 5 S1/S2 not falsified; Phase 7 VALID_BUT_NONUNIQUE claim present).
+    Report alongside it that matched random sequences also meet that reading (Phase 5 section 8 control outputs), so
+    it does not distinguish a cipher from noise.
+
+rubric: >
+  The 100-point rubric (CLAUDE.md section 5) is a reporting aid for ranking candidate plaintexts. Phase 7 left one
+  conflict-free candidate (all others have a fatal contradiction, which disqualifies regardless of score), so there is
+  no ranking whose weight sensitivity could be reported. The rubric is not applied; this is stated in the report rather
+  than scoring discretionary items after the fact.
+
+outputs:
+  technical_report: reports/technical_report.md
+  claims_ledger: reports/claims_ledger.csv
+  public_summary: reports/public_summary.md
+  classification: results/phase9/classification.json
+  rules:
+    - Every number in the three outputs comes from a claim in configs/phase9/claims.yaml, resolved from a result file.
+    - Every statement carries one label: DOCUMENTED FACT, OBSERVATION, ASSUMPTION, HYPOTHESIS or CONCLUSION.
+    - No candidate plaintext for Z13 or Z32 (target output or prior claim), no location, coordinate, bearing or
+      distance, and in the public summary no person's name.
+    - Public summary under 1,200 words.
+    - The words 'breakthrough', 'cracked' and 'solved' are not used except in the level name DEMONSTRABLY SOLVED and
+      the phrases 'unsolved' and 'solved Z408/Z340 ciphers' (documented prior decryptions).
+
+checks:   # experiments/phase9_checks.py; any failure stops the phase
+  - every {claim} placeholder resolved; no bare digit in a generated sentence that is not inside a claim value, a
+    claim ID, a section number, a file path or the documented cipher names Z13/Z32/Z340/Z408
+  - no 8+ letter substring of any string in private/ (target outputs, prior-claim plaintexts) appears in any output
+  - no degree sign, latitude/longitude pattern, compass bearing or distance unit next to a number
+  - public summary: word count < 1200; no claimant or other personal name from registers/prior_claims.csv
+  - forbidden words per the rule above
