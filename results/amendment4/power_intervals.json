@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "experiment": "amend4_power_intervals",
+    "config_file": "configs/amendment4/power_intervals.yaml",
+    "config_hash": "3ae5a8814b9d16de117807be227112152892b8d6ffbfa01f519a0d26e7f9cea1",
+    "seed": 0,
+    "git": {
+      "commit": "0c83eec707133a64995a80a84b3eae47bfb9ef8b",
+      "dirty": false
+    },
+    "start_utc": "2026-12-22T14:39:37+00:00",
+    "budget_seconds": 300.0,
+    "end_utc": "2026-12-22T14:39:37+00:00",
+    "wall_clock_seconds": 0.033,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "amend4_power_intervals",
+    "output": "amendment4/power_intervals.json",
+    "budget_seconds": 300,
+    "power_gate": "results/amendment4/power_gate.json",
+    "chunks_glob": "results/amendment4/power_chunks/*_positive_*.json",
+    "window_length": 32,
+    "confidence": 0.95,
+    "threshold": 0.5
+  },
+  "result": {
+    "label": "OBSERVATION (supplementary, after results; dated note 2026-12-22)",
+    "confidence": 0.95,
+    "window_length": 32,
+    "by_configuration": {
+      "A1_crib_RADIANS": {
+        "positives": 1000,
+        "distinct_windows": 999,
+        "clusters": 919,
+        "largest_cluster": 3,
+        "per_positive": {
+          "successes": 0,
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896865671
+          ]
+        },
+        "per_cluster": {
+          "successes": 0,
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.004005969251553809
+          ]
+        },
+        "upper_bound_below_threshold": true,
+        "matches_power_gate_point_estimate": true
+      },
+      "A2_crib_INCHES": {
+        "positives": 1000,
+        "distinct_windows": 174,
+        "clusters": 5,
+        "largest_cluster": 401,
+        "per_positive": {
+          "successes": 0,
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896865671
+          ]
+        },
+        "per_cluster": {
+          "successes": 0,
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.5218237501049814
+          ]
+        },
+        "upper_bound_below_threshold": false,
+        "matches_power_gate_point_estimate": true
+      },
+      "A3_letters_digits": {
+        "positives": 1000,
+        "distinct_windows": 963,
+        "clusters": 441,
+        "largest_cluster": 10,
+        "per_positive": {
+          "successes": 0,
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896865671
+          ]
+        },
+        "per_cluster": {
+          "successes": 0,
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.008329918372436684
+          ]
+        },
+        "upper_bound_below_threshold": true,
+        "matches_power_gate_point_estimate": true
+      }
+    }
+  }
+}

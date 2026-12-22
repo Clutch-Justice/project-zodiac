@@ -32,6 +32,18 @@ Total CPU: 9.52 hours (budget 40).
 
 Exact recovery of the true plaintext among positives: A1_crib_RADIANS 0, A2_crib_INCHES 0, A3_letters_digits 0. Crib-position recovery: A1_crib_RADIANS 0.046, A2_crib_INCHES 0.04.
 
+## Supplementary: power with intervals, overlapping windows not counted as independent (OBSERVATION)
+
+*Added by a dated note of 2026-12-22, written after the verdicts were known (PI request). It does not change the frozen verdict rule, which uses the point estimate.* Positives whose 32-character source windows share any character are grouped into one cluster; each cluster counts once. Intervals are two-sided 95% Clopper–Pearson.
+
+| Configuration | Positives | Distinct windows | Clusters | Largest cluster | Power proxy | 95% CI per positive | 95% CI per cluster | Cluster upper bound < 0.5 |
+|---|---|---|---|---|---|---|---|---|
+| A1_crib_RADIANS | 1000 | 999 | 919 | 3 | 0 | 0–0.00368 | 0–0.00401 | yes |
+| A2_crib_INCHES | 1000 | 174 | 5 | 401 | 0 | 0–0.00368 | 0–0.522 | no |
+| A3_letters_digits | 1000 | 963 | 441 | 10 | 0 | 0–0.00368 | 0–0.00833 | yes |
+
+**CONCLUSION.** For A2_crib_INCHES the cluster-level interval does not exclude a power of 0.5: its positives come from too few separate passages of held-out text. The frozen verdict stands, but for this configuration 'UNTESTABLE AT THIS LENGTH' rests on a point estimate from few independent passages, not on a confident bound.
+
 ## What this does not show
 
 - It is a statement about this pipeline (order-5 Brown model, the frozen solver) at 32 symbols, not about every possible method.
