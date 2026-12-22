@@ -81,6 +81,11 @@ claims:
   - {id: A4-1, label: OBSERVATION, statement: "Amendment 4 power proxy, highest over the three configurations", file: results/amendment4/power_gate.json, path: [by_configuration, "*", power_proxy], reduce: max, fmt: pct}
   - {id: A4-2, label: OBSERVATION, statement: "Amendment 4 configurations passing the power gate", file: results/amendment4/power_gate.json, path: [testable_configurations], reduce: len, fmt: int}
   - {id: A4-3, label: OBSERVATION, statement: "Amendment 4 positives recovered exactly, highest rate over configurations", file: results/amendment4/power_gate.json, path: [by_configuration, "*", positive_exact_recovery_rate], reduce: max, fmt: pct}
+  - {id: A4-4, label: OBSERVATION, statement: "Amendment 4, INCHES positives: clusters of overlapping source windows (independent passages)", file: results/amendment4/power_intervals.json, path: [by_configuration, A2_crib_INCHES, clusters], fmt: int}
+  - {id: A4-5, label: OBSERVATION, statement: "Amendment 4, INCHES: upper end of the 95% interval for power, counting clusters once", file: results/amendment4/power_intervals.json, path: [by_configuration, A2_crib_INCHES, per_cluster, ci95, 1], fmt: g3}
+  - {id: A4-6, label: OBSERVATION, statement: "Amendment 4, RADIANS: upper end of the 95% interval for power, counting clusters once", file: results/amendment4/power_intervals.json, path: [by_configuration, A1_crib_RADIANS, per_cluster, ci95, 1], fmt: g3}
+  - {id: A4-7, label: OBSERVATION, statement: "Amendment 4, letters+digits: upper end of the 95% interval for power, counting clusters once", file: results/amendment4/power_intervals.json, path: [by_configuration, A3_letters_digits, per_cluster, ci95, 1], fmt: g3}
+  - {id: A4-8, label: OBSERVATION, statement: "Amendment 4 power-gate threshold", file: results/amendment4/power_gate.json, path: [by_configuration, A1_crib_RADIANS, threshold], fmt: g3}
   # Ledger
   - {id: L-1, label: OBSERVATION, statement: "Trial ledger rows", file: registers/trial_ledger.csv, csv: rows, fmt: int}
   - {id: L-2, label: OBSERVATION, statement: "Trial ledger rows counting toward multiple-comparison correction", file: registers/trial_ledger.csv, csv: {count_where: [counts_toward_denominator, "1"]}, fmt: int}

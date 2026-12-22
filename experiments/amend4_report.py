@@ -68,6 +68,27 @@ def main() -> None:
           + ", ".join(f"{c} {f(v['positive_crib_position_recovery_rate'])}" for c, v in pg["by_configuration"].items()
                       if v.get("positive_crib_position_recovery_rate") is not None) + ".\n")
 
+        if cfg.get("power_intervals") and (ROOT / cfg["power_intervals"]).exists():
+            PI = J(cfg["power_intervals"])["result"]["by_configuration"]
+            thr = f(next(iter(pg["by_configuration"].values()))["threshold"])
+            wl = J(cfg["power_intervals"])["config"]["window_length"]
+            w("## Supplementary: power with intervals, overlapping windows not counted as independent (OBSERVATION)\n")
+            w("*Added by a dated note of 2026-12-22, written after the verdicts were known (PI request). It does not change the "
+              "frozen verdict rule, which uses the point estimate.* Positives whose " f"{wl}-character source windows share any "
+              "character are grouped into one cluster; each cluster counts once. Intervals are two-sided 95% Clopper–Pearson.\n")
+            w(f"| Configuration | Positives | Distinct windows | Clusters | Largest cluster | Power proxy | 95% CI per positive | 95% CI per cluster | Cluster upper bound < {thr} |")
+            w("|---|---|---|---|---|---|---|---|---|")
+            for c, v in PI.items():
+                pp, pc = v["per_positive"], v["per_cluster"]
+                w(f"| {c} | {v['positives']} | {v['distinct_windows']} | {v['clusters']} | {v['largest_cluster']} | "
+                  f"{f(pp['estimate'])} | {f(pp['ci95'][0])}–{f(pp['ci95'][1])} | {f(pc['ci95'][0])}–{f(pc['ci95'][1])} | "
+                  f"{'yes' if v['upper_bound_below_threshold'] else 'no'} |")
+            weak = [c for c, v in PI.items() if not v["upper_bound_below_threshold"]]
+            w("")
+            if weak:
+                w(f"**CONCLUSION.** For {', '.join(weak)} the cluster-level interval does not exclude a power of {thr}: its positives "
+                  "come from too few separate passages of held-out text. The frozen verdict stands, but for this configuration "
+                  "'UNTESTABLE AT THIS LENGTH' rests on a point estimate from few independent passages, not on a confident bound.\n")
         w("## What this does not show\n")
         w("- It is a statement about this pipeline (order-5 Brown model, the frozen solver) at 32 symbols, not about every possible method.")
         w("- The positives were matched to the canonical Z32 reading only (dated note, 2026-12-21).")

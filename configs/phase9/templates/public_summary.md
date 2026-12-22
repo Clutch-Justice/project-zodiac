@@ -36,7 +36,7 @@ The work ran in stages, each recorded in a public code repository so anyone can 
 
 **OBSERVATION.** For each cipher the method produced many different readable-looking messages: up to {P5-16} for Z13 and up to {P5-18} for Z32 in a single setting. A method that fits many readable messages has not found the message.
 
-**OBSERVATION.** A later letter refers to "Radians" and inches.{D-3!} We tested whether Z32 could contain those words, or digits, using the same safeguards. Before touching Z32, we checked whether the method could detect such words in test messages whose answer we knew. It could not: {A4-2} of the three versions passed that check. These tests were therefore not run on Z32.
+**OBSERVATION.** A later letter refers to "Radians" and inches.{D-3!} We tested whether Z32 could contain those words, or digits, using the same safeguards. Before touching Z32, we checked whether the method could detect such words in test messages whose answer we knew. It could not: {A4-2} of the three versions passed that check, so these tests were not run on Z32. For the "inches" version this is a weak finding: its test messages came from only {A4-4} separate passages of real text, too few to rule out that the method would work.
 
 **OBSERVATION.** We audited {P7-1} published solution claims. {P7-2} were invalid (they conflict with the cipher's own pattern of repeated symbols, or need steps their sources do not state). {P7-3} fits the cipher but is one of many messages that fit equally well. {P7-4} were supported.
 
