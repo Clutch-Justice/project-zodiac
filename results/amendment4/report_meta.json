@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "experiment": "amendment4_report",
+    "config_file": "configs/amendment4/report.yaml",
+    "config_hash": "0f0ffa3a6e2d4f207264832cdc2e52eae5b9b18c86b27824f5b4705fd901fbf6",
+    "seed": 0,
+    "git": {
+      "commit": "2890c8d98f4a62e28993ba7a7741799155a35f7c",
+      "dirty": false
+    },
+    "start_utc": "2026-12-22T05:44:37+00:00",
+    "budget_seconds": 1800.0,
+    "end_utc": "2026-12-22T05:44:37+00:00",
+    "wall_clock_seconds": 0.028,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "amendment4_report",
+    "output": "amendment4/report_meta.json",
+    "solver_gate": "results/amendment4/solver_gate.json",
+    "power_gate": "results/amendment4/power_gate.json",
+    "model36": "results/amendment4/model36.json",
+    "report": "reports/amendment4_radians.md"
+  },
+  "result": {
+    "report": "reports/amendment4_radians.md",
+    "testable_configurations": []
+  }
+}
