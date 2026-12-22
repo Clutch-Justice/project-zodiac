@@ -1,0 +1,8 @@
+experiment: amend4_power_intervals
+output: amendment4/power_intervals.json
+budget_seconds: 300
+power_gate: results/amendment4/power_gate.json
+chunks_glob: results/amendment4/power_chunks/*_positive_*.json
+window_length: 32
+confidence: 0.95
+threshold: 0.5
