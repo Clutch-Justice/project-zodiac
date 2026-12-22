@@ -1,0 +1,8 @@
+experiment: phase9_checks
+output: phase9/checks.json
+budget_seconds: 300
+claims_ledger: reports/claims_ledger.csv
+public_summary_max_words: 1200
+outputs:
+  technical_report: reports/technical_report.md
+  public_summary: reports/public_summary.md

@@ -1,0 +1,86 @@
+experiment: phase9_claims
+output: phase9/claims_build.json
+budget_seconds: 300
+# Every number in the Phase 9 reports. path: list of keys ("*" = every key; "~X" = keys starting with X; integers index
+# lists). reduce: min | max | all | any | count (dict of value counts) | len | first. fmt: int | g3 | pct | yesno | raw.
+# label is the five-label system of CLAUDE.md section 1.
+claims:
+  # Phase 0
+  - {id: P0-1, label: OBSERVATION, statement: "Numeric discrepancies found re-checking the prior AI package", file: results/phase0/independent_checks.json, path: [n_discrepancies], fmt: int}
+  # Phase 1
+  - {id: P1-1, label: OBSERVATION, statement: "Z13 length (canonical reading)", file: results/phase1/build_transcriptions.json, path: [variants, Z13, 0, length], fmt: int}
+  - {id: P1-2, label: OBSERVATION, statement: "Z13 distinct symbols (canonical reading)", file: results/phase1/build_transcriptions.json, path: [variants, Z13, 0, distinct], fmt: int}
+  - {id: P1-3, label: OBSERVATION, statement: "Z32 length (canonical reading)", file: results/phase1/build_transcriptions.json, path: [variants, Z32, 0, length], fmt: int}
+  - {id: P1-4, label: OBSERVATION, statement: "Z32 distinct symbols (canonical reading)", file: results/phase1/build_transcriptions.json, path: [variants, Z32, 0, distinct], fmt: int}
+  - {id: P1-5, label: OBSERVATION, statement: "Frozen transcription variants for Z13", file: results/phase1/build_transcriptions.json, path: [variants, Z13], reduce: len, fmt: int}
+  - {id: P1-6, label: OBSERVATION, statement: "Frozen transcription variants for Z32", file: results/phase1/build_transcriptions.json, path: [variants, Z32], reduce: len, fmt: int}
+  - {id: P1-7, label: OBSERVATION, statement: "Image-based canonical readings match the published transcriptions (both ciphers)", file: results/phase1/build_transcriptions.json, path: [canonical_checks, "*", canonical_matches_published_exactly], reduce: all, fmt: yesno}
+  # Phase 2
+  - {id: P2-1, label: OBSERVATION, statement: "Z408: mismatches between published key applied to ciphertext and published plaintext (key-visualizer sources)", file: results/phase2/reproduce.json, path: [Z408, keyviz_ct, vs_keyviz_pt, solved_part, n], fmt: int}
+  - {id: P2-2, label: OBSERVATION, statement: "Z340: mismatches after substitution and stated transposition, all reading-order parts", file: results/phase2/reproduce.json, path: [Z340, reading_order_pt_vs_keyviz, "*", n], reduce: max, fmt: int}
+  - {id: P2-3, label: OBSERVATION, statement: "Blind test, Z408 13-symbol windows tested", file: results/phase2/blind_windows.json, path: [conditions, Z408_as_written, "13", all_windows, n], fmt: int}
+  - {id: P2-4, label: OBSERVATION, statement: "Blind test, Z408 13-symbol windows: exact recovery rate", file: results/phase2/blind_windows.json, path: [conditions, Z408_as_written, "13", all_windows, exact_rate], fmt: pct}
+  - {id: P2-5, label: OBSERVATION, statement: "Blind test, Z408 32-symbol windows tested", file: results/phase2/blind_windows.json, path: [conditions, Z408_as_written, "32", all_windows, n], fmt: int}
+  - {id: P2-6, label: OBSERVATION, statement: "Blind test, Z408 32-symbol windows: exact recovery rate", file: results/phase2/blind_windows.json, path: [conditions, Z408_as_written, "32", all_windows, exact_rate], fmt: pct}
+  - {id: P2-7, label: OBSERVATION, statement: "Blind test, Z408 13-symbol windows: share where the solver's best scored at least as well as the truth", file: results/phase2/blind_windows.json, path: [conditions, Z408_as_written, "13", all_windows, best_ge_truth_rate], fmt: pct}
+  - {id: P2-8, label: OBSERVATION, statement: "Blind test, Z408 32-symbol windows: share where the solver's best scored at least as well as the truth", file: results/phase2/blind_windows.json, path: [conditions, Z408_as_written, "32", all_windows, best_ge_truth_rate], fmt: pct}
+  - {id: P2-9, label: OBSERVATION, statement: "Blind test, Z340 (reading order) 13- and 32-symbol windows: highest exact recovery rate", file: results/phase2/blind_windows.json, path: [conditions, Z340_reading_order, "*", all_windows, exact_rate], reduce: max, fmt: pct}
+  - {id: P2-10, label: OBSERVATION, statement: "Blind test, all Z408/Z340 short-window conditions: highest mean character accuracy", file: results/phase2/blind_windows.json, path: [conditions, "*", "*", all_windows, mean_char_accuracy], reduce: max, fmt: pct}
+  # Phase 3
+  - {id: P3-1, label: CONCLUSION, statement: "Z13 canonical, simple substitution: per-letter entropy below which a unique reading is expected (bits)", file: results/phase3/limits.json, path: [variants, Z13.canonical, families, monoalphabetic, crossover_entropy], fmt: g3}
+  - {id: P3-2, label: OBSERVATION, statement: "Context-aware lower bound on entropy of a 13-letter English fragment (bits per letter)", file: results/phase3/limits.json, path: [entropy_bits_per_letter, context_aware_lower_bound, "13"], fmt: g3}
+  - {id: P3-3, label: OBSERVATION, statement: "Model-measured entropy of a 13-letter English fragment (bits per letter)", file: results/phase3/limits.json, path: [entropy_bits_per_letter, model_fragment, "13"], fmt: g3}
+  - {id: P3-4, label: CONCLUSION, statement: "Z13 verdicts (context-aware rule) over variants and method families", file: results/phase3/limits.json, path: [variants, "~Z13", families, "*", verdict_context_aware], reduce: count, fmt: raw}
+  - {id: P3-5, label: CONCLUSION, statement: "Z32 verdicts (context-aware rule) over variants and method families", file: results/phase3/limits.json, path: [variants, "~Z32", families, "*", verdict_context_aware], reduce: count, fmt: raw}
+  - {id: P3-6, label: CONCLUSION, statement: "Z32 verdicts (classic Shannon-entropy rule) over variants and method families", file: results/phase3/limits.json, path: [variants, "~Z32", families, "*", verdict], reduce: count, fmt: raw}
+  # Phase 5 (current analysis: Amendment 3 matched controls, current denominator)
+  - {id: P5-1, label: OBSERVATION, statement: "Z13 meets the preregistered decision rule (current analysis)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z13, statistically_promising], fmt: yesno}
+  - {id: P5-2, label: OBSERVATION, statement: "Z32 meets the preregistered decision rule (current analysis)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z32, statistically_promising], fmt: yesno}
+  - {id: P5-3, label: OBSERVATION, statement: "Z13 smallest raw p over variants and control families (current analysis)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z13, variants, "*", families, "*", p], reduce: min, fmt: g3}
+  - {id: P5-4, label: OBSERVATION, statement: "Z13 smallest corrected p (current analysis)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z13, variants, "*", families, "*", p_corrected], reduce: min, fmt: g3}
+  - {id: P5-5, label: OBSERVATION, statement: "Z32 smallest raw p over variants and control families (current analysis)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z32, variants, "*", families, "*", p], reduce: min, fmt: g3}
+  - {id: P5-6, label: OBSERVATION, statement: "Z32 smallest corrected p (current analysis)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z32, variants, "*", families, "*", p_corrected], reduce: min, fmt: g3}
+  - {id: P5-7, label: OBSERVATION, statement: "Z13 multiplicity factor B (current)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z13, B], fmt: int}
+  - {id: P5-8, label: OBSERVATION, statement: "Z32 multiplicity factor B (current)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z32, B], fmt: int}
+  - {id: P5-9, label: OBSERVATION, statement: "Z13 passes the secondary 'compatible with enciphered language' test on every variant", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z13, compatible_with_enciphered_language_all_variants], fmt: yesno}
+  - {id: P5-10, label: OBSERVATION, statement: "Z32 passes the secondary 'compatible with enciphered language' test on every variant", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, Z32, compatible_with_enciphered_language_all_variants], fmt: yesno}
+  - {id: P5-11, label: OBSERVATION, statement: "Discretionary exceptions used (Z13, Z32)", file: results/phase8/fixes/analysis_amendment3.json, path: [ciphers, "*", discretionary_exceptions], reduce: len, fmt: int}
+  - {id: P5-12, label: OBSERVATION, statement: "Z32 smallest raw p with the original, unmatched uniform control (Phase 5 analysis)", file: results/phase5/analysis.json, path: [ciphers, Z32, variants, "*", families, "*", p], reduce: min, fmt: g3}
+  - {id: P5-13, label: OBSERVATION, statement: "Structural test S1 falsifies H-001 (Z13 repeat pattern)", file: results/phase5/structural.json, path: [S1, verdict, H001_falsified], fmt: yesno}
+  - {id: P5-14, label: OBSERVATION, statement: "Structural test S2 falsifies H-003 (Z32 repeat pattern)", file: results/phase5/structural.json, path: [S2, verdict, H003_falsified], fmt: yesno}
+  - {id: P5-15, label: OBSERVATION, statement: "Z13: fewest readable-looking near-best readings in any configuration", file: results/phase5/admissibility_targets.json, path: [targets, "~Z13", meaningful_near_best], reduce: min, fmt: int}
+  - {id: P5-16, label: OBSERVATION, statement: "Z13: most readable-looking near-best readings in any configuration", file: results/phase5/admissibility_targets.json, path: [targets, "~Z13", meaningful_near_best], reduce: max, fmt: int}
+  - {id: P5-17, label: OBSERVATION, statement: "Z32: fewest readable-looking near-best readings in any configuration", file: results/phase5/admissibility_targets.json, path: [targets, "~Z32", meaningful_near_best], reduce: min, fmt: int}
+  - {id: P5-18, label: OBSERVATION, statement: "Z32: most readable-looking near-best readings in any configuration", file: results/phase5/admissibility_targets.json, path: [targets, "~Z32", meaningful_near_best], reduce: max, fmt: int}
+  - {id: P5-19, label: OBSERVATION, statement: "Amendment 1 solver gate passed on every configuration", file: results/phase5/solver_gate_amendment1.json, path: [passed], fmt: yesno}
+  # Phase 6
+  - {id: P6-1, label: OBSERVATION, statement: "Exploratory key-reuse test: smallest p after correction within the test family", file: results/phase6/key_reuse.json, path: [E1_key_reuse, results, "*", p_score_bonferroni_within_E1], reduce: min, fmt: g3}
+  # Phase 7
+  - {id: P7-1, label: OBSERVATION, statement: "Published claims audited", file: results/phase7/audit.json, path: [claims], reduce: len, fmt: int}
+  - {id: P7-2, label: OBSERVATION, statement: "Claims classified INVALID", file: results/phase7/audit.json, path: [counts, INVALID], fmt: int}
+  - {id: P7-3, label: OBSERVATION, statement: "Claims classified VALID BUT NONUNIQUE", file: results/phase7/audit.json, path: [counts, VALID_BUT_NONUNIQUE], fmt: int}
+  - {id: P7-4, label: OBSERVATION, statement: "Claims classified POTENTIALLY CORROBORATED", file: results/phase7/audit.json, path: [counts, POTENTIALLY_CORROBORATED], fmt: int}
+  # Phase 8
+  - {id: P8-1, label: OBSERVATION, statement: "Adversarial-review findings (including one from replication)", file: registers/review_findings.csv, csv: rows, fmt: int}
+  - {id: P8-2, label: OBSERVATION, statement: "Findings confirmed on checking", file: registers/review_findings.csv, csv: {count_where: [outcome, CONFIRMED]}, fmt: int}
+  - {id: P8-3, label: OBSERVATION, statement: "Replication: result files compared", file: results/phase8/compare.json, path: [summary, files_compared], fmt: int}
+  - {id: P8-4, label: OBSERVATION, statement: "Replication: stochastic results whose decisions differed", file: results/phase8/compare.json, path: [summary, stochastic_with_decision_differences], reduce: len, fmt: int}
+  - {id: P8-5, label: OBSERVATION, statement: "Replication: deterministic results compared", file: results/phase8/compare.json, path: [summary, deterministic], fmt: int}
+  - {id: P8-6, label: OBSERVATION, statement: "Replication: deterministic results not byte-identical", file: results/phase8/compare.json, path: [summary, deterministic_not_identical], reduce: len, fmt: int}
+  - {id: P8-7, label: OBSERVATION, statement: "Highest share of enciphered English (C3) that passes against control families C1, C2 and C4 together, any Z13 variant", file: results/phase8/review_checks.json, path: [R01_R02_power_on_enciphered_english, "~Z13", share_pass_C1_C2_C4], reduce: max, fmt: pct}
+  - {id: P8-8, label: OBSERVATION, statement: "Highest share of enciphered English (C3) that passes against control families C1, C2 and C4 together, any Z32 variant", file: results/phase8/review_checks.json, path: [R01_R02_power_on_enciphered_english, "~Z32", share_pass_C1_C2_C4], reduce: max, fmt: pct}
+  - {id: P5-20, label: OBSERVATION, statement: "Phase 5 solver gate at the preregistered settings passed", file: results/phase5/solver_gate.json, path: [gate, passed], fmt: yesno}
+  - {id: P5-21, label: OBSERVATION, statement: "Phase 5 solver gate at the preregistered settings: share where best >= truth", file: results/phase5/solver_gate.json, path: [gate, best_ge_truth_rate], fmt: pct}
+  - {id: P5-22, label: OBSERVATION, statement: "Solver gate threshold (share where best >= truth)", file: results/phase5/solver_gate.json, path: [gate, threshold], fmt: pct}
+  - {id: P5-23, label: OBSERVATION, statement: "Significance level of the preregistered decision rule (alpha)", file: results/phase8/review_checks.json, path: [R01_R03_denominator, Z13, alpha], fmt: g3}
+  # Documented facts (from the project brief and sources manifest, not from a computation)
+  - {id: D-1, label: DOCUMENTED FACT, statement: "Year Z13 and Z32 were mailed", source: "CLAUDE.md (project brief); sources/SOURCES.md", value: "1970", fmt: raw}
+  - {id: D-2, label: DOCUMENTED FACT, statement: "Z32 accompanied a letter containing a bomb threat and a map", source: "CLAUDE.md (project brief)", value: "yes", fmt: raw}
+  - {id: D-3, label: DOCUMENTED FACT, statement: "A later postscript in the correspondence refers to 'Radians' and inches", source: "CLAUDE.md (project brief); sources/SOURCES.md (postscript image, third-party copy)", value: "yes", fmt: raw}
+  # Amendment 4
+  - {id: A4-1, label: OBSERVATION, statement: "Amendment 4 power proxy, highest over the three configurations", file: results/amendment4/power_gate.json, path: [by_configuration, "*", power_proxy], reduce: max, fmt: pct}
+  - {id: A4-2, label: OBSERVATION, statement: "Amendment 4 configurations passing the power gate", file: results/amendment4/power_gate.json, path: [testable_configurations], reduce: len, fmt: int}
+  - {id: A4-3, label: OBSERVATION, statement: "Amendment 4 positives recovered exactly, highest rate over configurations", file: results/amendment4/power_gate.json, path: [by_configuration, "*", positive_exact_recovery_rate], reduce: max, fmt: pct}
+  # Ledger
+  - {id: L-1, label: OBSERVATION, statement: "Trial ledger rows", file: registers/trial_ledger.csv, csv: rows, fmt: int}
+  - {id: L-2, label: OBSERVATION, statement: "Trial ledger rows counting toward multiple-comparison correction", file: registers/trial_ledger.csv, csv: {count_where: [counts_toward_denominator, "1"]}, fmt: int}

@@ -96,3 +96,8 @@ phase8-fixes:
 
 phase8-fixes-report:
 	$(PY) experiments/phase8_fixes_report.py --seed 0 --config configs/phase8/fixes/report.yaml
+
+# Phase 9: final reports and classifications (configs/phase9/protocol.yaml), then checks on the outputs.
+phase9: test
+	$(PY) experiments/phase9_report.py --seed 0 --config configs/phase9/report.yaml
+	$(PY) experiments/phase9_checks.py --seed 0 --config configs/phase9/checks.yaml

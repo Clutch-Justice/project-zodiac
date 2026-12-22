@@ -1,0 +1,12 @@
+experiment: phase9_report
+output: phase9/report_build.json
+budget_seconds: 300
+claims: configs/phase9/claims.yaml
+templates:
+  technical_report: configs/phase9/templates/technical_report.md
+  public_summary: configs/phase9/templates/public_summary.md
+outputs:
+  technical_report: reports/technical_report.md
+  public_summary: reports/public_summary.md
+  claims_ledger: reports/claims_ledger.csv
+  classification: results/phase9/classification.json
