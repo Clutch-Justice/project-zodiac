@@ -42,7 +42,7 @@
 
 **OBSERVATION.** We examined {P7-1} published claims of a solution. {P7-2} were invalid: {P7-5} could not be run from their sources, {P7-8} needs a step its source does not state, {P7-6} give a message of the wrong length, and {P7-7} conflict with the cipher's own pattern of repeated symbols. {P7-3} fits one reading of its cipher but is one of many messages that fit equally well. {P7-4} were supported. These claims are a sample, not a complete list.
 
-**OBSERVATION.** The first review raised {P8-1} issues, all confirmed: {P8-9} were corrected, and the rest, including the tests' lack of power, could only be disclosed. A second review, of these reports, raised {R2-1} more, mostly about wording; they are corrected here. None changed either classification. The second review asked whether the rule separating the lowest levels matched the plan written in advance; the principal investigator kept the rule, knowing the results. The fresh re-run reached the same decisions in every test it covered ({P8-4} changed).
+**OBSERVATION.** The first review raised {P8-1} issues, all confirmed: {P8-9} were corrected, and the rest, including the tests' lack of power, could only be disclosed. A second review, of these reports, raised {R2-1} more, mostly about wording; they are corrected here. None changed either classification. The second review asked whether the rule that separates the lowest levels follows the plan made in advance. The principal investigator kept that rule, with the results already known. The fresh re-run reached the same decisions in every test it covered ({P8-4} changed).
 
 ## What this does not show
 

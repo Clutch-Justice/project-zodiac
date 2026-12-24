@@ -42,7 +42,7 @@
 
 **OBSERVATION.** We examined 8 published claims of a solution. 7 were invalid: 2 could not be run from their sources, 1 needs a step its source does not state, 2 give a message of the wrong length, and 2 conflict with the cipher's own pattern of repeated symbols. 1 fits one reading of its cipher but is one of many messages that fit equally well. 0 were supported. These claims are a sample, not a complete list.
 
-**OBSERVATION.** The first review raised 16 issues, all confirmed: 5 were corrected, and the rest, including the tests' lack of power, could only be disclosed. A second review, of these reports, raised 14 more, mostly about wording; they are corrected here. None changed either classification, though a question about how the lowest levels are defined is still open. The fresh re-run reached the same decisions in every test it covered (0 changed).
+**OBSERVATION.** The first review raised 16 issues, all confirmed: 5 were corrected, and the rest, including the tests' lack of power, could only be disclosed. A second review, of these reports, raised 14 more, mostly about wording; they are corrected here. None changed either classification. The second review asked whether the rule that separates the lowest levels follows the plan made in advance. The principal investigator kept that rule, with the results already known. The fresh re-run reached the same decisions in every test it covered (0 changed).
 
 ## What this does not show
 
