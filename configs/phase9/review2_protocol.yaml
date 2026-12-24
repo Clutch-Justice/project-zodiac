@@ -1,0 +1,29 @@
+# SECOND ADVERSARIAL REVIEW (of the Phase 9 outputs). Committed 2026-12-24, BEFORE the reviewer runs. PI request.
+# Why: the Phase 8 reviewer ran on the same model that wrote the work and reviewed Phases 0-7 only; this reviewer runs
+# on a different model (claude-fable-5-2) and reviews the final reports, Amendment 4 and the Phase 9 classification.
+# It is still an AI agent, not an independent human reviewer; reports must say so.
+
+reviewer:
+  agent: "separate Claude Code subagent (general-purpose), fresh context: it does not receive the main conversation"
+  under_review:
+    - reports/technical_report.md
+    - reports/public_summary.md
+    - reports/claims_ledger.csv
+    - results/phase9/classification.json and configs/phase9/ (protocol, claims, templates)
+  may_read: "src/, experiments/, tests/, configs/, results/, registers/, transcriptions/, PREREGISTRATION.md, Makefile, .github/workflows/, the per-phase reports the technical report cites"
+  withheld: "private/ (target readings and withheld claim content), sources/prior_claims/, STATE.md, git commit messages, the main session's reasoning"
+  must_not:
+    - "run any solver or any script against Z13 or Z32 (no new trial; the ledger must not change)"
+    - "write, edit, commit or delete anything in the repository; scratch work goes outside it"
+    - "open private/, search the web, or reproduce any candidate plaintext, name of a possible author, or location-like content in its report"
+  may_run: "read-only checks: the unit tests, and recomputation of reported numbers from result files"
+  instruction: >
+    Try to break the Phase 9 outputs. For every claim in the claims ledger and every sentence in both reports: does
+    the number follow from the cited file and path; does the sentence say more than the number supports; is the label
+    (DOCUMENTED FACT / OBSERVATION / ASSUMPTION / HYPOTHESIS / CONCLUSION) right; is anything material omitted or
+    softened; does the classification follow from its stated rule, and is the rule defensible; are post-hoc elements
+    disclosed; does the public summary mislead a general reader; do the output checks actually enforce what they claim.
+
+handling:
+  - "The main session checks every finding against code and results and logs it in registers/review2_findings.csv with outcome CONFIRMED, PARTLY CONFIRMED, NOT CONFIRMED or OPEN (registers/review_findings.csv is not edited: its row count is a reported claim)."
+  - "No report, result or register other than review2_findings.csv is changed in this step. Proposed corrections go to the PI."
