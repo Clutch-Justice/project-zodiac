@@ -1,0 +1,8 @@
+experiment: phase9_review2_checks
+output: phase9/review2_checks.json
+budget_seconds: 600
+analysis: results/phase8/fixes/analysis_amendment3.json
+phase5_analysis: results/phase5/analysis.json
+admissibility_targets: results/phase5/admissibility_targets.json
+blind_windows: results/phase2/blind_windows.json
+z408_grid: transcriptions/Z408.json
