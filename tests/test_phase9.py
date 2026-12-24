@@ -38,3 +38,45 @@ def test_weak_reading_sensitivity():
     assert r["sensitivity_weak_compatibility_reading"] == "COMPATIBLE BUT NONUNIQUE"
     r = P.classify(_claims(False, False, falsified=True), {})["Z13"]
     assert r["sensitivity_weak_compatibility_reading"] == "INSUFFICIENT EVIDENCE"
+
+
+# ---- second review, finding F-07: the output checks must catch what the protocol says they catch ----
+
+import importlib.util
+import re
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location(
+    "phase9_checks", Path(__file__).resolve().parents[1] / "experiments" / "phase9_checks.py")
+K = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(K)
+
+
+def _loc(text):
+    return any(re.search(p, text, re.I) for p in K.LOCATION)
+
+
+def test_location_patterns_catch_units_with_numbers_and_number_words():
+    for bad in ["about 6 inches along", "three radians from", "a bearing of", "12 degrees", "2.5 miles", "its coordinates"]:
+        assert _loc(bad), bad
+    assert not _loc('A later letter mentions inches and "Radians". We tested whether')
+
+
+def test_forbidden_word_exemption_is_case_sensitive():
+    f = lambda t: [m.group(0) for m in K.FORBIDDEN.finditer(K.FORBIDDEN_OK.sub(" ", t))]  # noqa: E731
+    assert f("the level DEMONSTRABLY SOLVED and the unsolved ciphers") == []
+    assert f("the cipher is demonstrably solved") == ["solved"]
+    assert f("we cracked it") == ["cracked"]
+
+
+def test_private_run_matching_is_by_substring_and_case_folded():
+    g = K.grams({"ABCDEFGHIJKL"}, 8)
+    L = K.letters("Lower case: cdef-ghij kl and more")
+    assert any(L[i:i + 8] in g for i in range(len(L) - 7))
+    assert not any(K.letters("nothing here")[i:i + 8] in g for i in range(5))
+
+
+def test_label_units_flag_unlabelled_text():
+    text = "## A\n\n**OBSERVATION.** Lead-in:\n\n- item one\n- item two\n\nBare paragraph.\n\n## B\n\n- orphan item\n"
+    kinds = [(k, bool(K.LABELS.search(b))) for k, b, _ in K.units(text)]
+    assert kinds == [("para", True), ("item", False), ("item", False), ("para", False), ("item", False)]

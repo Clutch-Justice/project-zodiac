@@ -28,3 +28,18 @@ edited, so its row count (reported as a claim) is unchanged.
   ed16a362…) in a scratch copy reproduced the recorded run exactly: 26 rows migrated, ledger sha256 after
   6c148fb9…, denominator 13. The modified checkout did not change the ledger.
 - Code not changed (the PI's rule: log and move on).
+
+## Second adversarial review of the Phase 9 outputs (2026-12-24)
+
+- Protocol `configs/phase9/review2_protocol.yaml` (committed before the reviewer ran). 14 findings, each checked by
+  the main session: `registers/review2_findings.csv` (outcome, and action taken).
+- Corrections applied 2026-12-24 on the PI's instruction ("Apply corrections"): wording, claims and checks. Values
+  come from `results/phase9/review2_checks.json`, `results/phase9/corrections.json` and
+  `results/phase9/r14_reproduce.json` (stored results only; no solver run; no ledger row).
+- R-14 follow-up: the hand check recorded above is now reproduced by `experiments/phase9_r14_reproduce.py`
+  (`results/phase9/r14_reproduce.json`).
+- OPEN, for the PI: F-05 (the Phase 9 rule for COMPATIBLE BUT NONUNIQUE against the preregistration's wording; the
+  sensitivity rule's code against its protocol text) and F-09(e) (trial-ledger rows for the Phase 7 pattern-fitting
+  search). Both are disclosed in the technical report and nothing was changed for them.
+- Not done: the per-phase reports were not regenerated; the current analysis, Amendment 4 and Phase 9 have not been
+  replicated from a clean checkout.

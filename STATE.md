@@ -1,7 +1,7 @@
 # STATE
 
 **Current phase:** Phase 9 DONE. All phases complete; stopped for the principal investigator.
-**Last updated:** 2026-12-22 (Amendment 4 closed; Phase 9 complete)
+**Last updated:** 2026-12-24 (second adversarial review of the Phase 9 outputs; corrections applied; two items open for the PI)
 **Preregistration:** LOCKED at commit `b4ce446839ad8dae52c9eba72d8610129d70b806` (`PREREGISTRATION.md`; frozen parameters `configs/prereg/phase5.yaml`, sha256 `37fc3689158f1ec8ff95adbc108407235b277f874259be01913de86b21d63e13`). Amendments only by dated entry in its section 13.
 
 ## Phase 0: done
@@ -105,6 +105,10 @@
 - Checks passed (`results/phase9/checks.json`): every number traceable to a claim; no private or claimed plaintext; no location-like pattern; no claimant name in the public summary; forbidden words absent.
 - Rubric (CLAUDE.md section 5) not applied: one conflict-free candidate, so no ranking; stated in the report.
 - R-13 FIXED and R-14 LOGGED 2026-12-22 (PI rule: fix only if it affects a reported statement). R-13 affected reported claims; `tests/test_r13_coverage.py` recomputes every Phase 5 p, corrected p and decision independently and tests the Phase 6/7 helpers: all reported values reproduced. R-14 affects none: controls used are complete and clean; the modified-checkout ledger migration was reproduced exactly from committed code. Details: `registers/review_followups.md`.
+- Second adversarial review of the Phase 9 outputs, 2026-12-23/24 (PI: "Run the review"; fresh-context subagent; protocol `configs/phase9/review2_protocol.yaml` committed first). 14 findings (9 major, 5 minor, none critical); main-session check: 11 confirmed, 3 partly (`registers/review2_findings.csv`). Classifications unchanged under the Phase 9 protocol.
+- Corrections APPLIED 2026-12-24 (PI: "Apply corrections"): new results `results/phase9/corrections.json`, `results/phase9/r14_reproduce.json` (stored results only, no solver, no ledger rows); claims extended; both templates rewritten; `experiments/phase9_checks.py` strengthened with a dated note in `configs/phase9/protocol.yaml`; tests added. Main changes to what the reports say: the decision rule and compatibility test cannot be met by any data at the current trial count; power figures replaced by matched-control figures with intervals; seed sensitivity, the single-reading Z13 configuration, blind-test precision, Phase 7 reasons and review/replication scope are now stated.
+- OPEN for the PI (disclosed in the technical report, nothing changed): F-05 (Phase 9 rule for COMPATIBLE BUT NONUNIQUE against the preregistration's wording, and the sensitivity rule's code against its text); F-09(e) (ledger rows for the Phase 7 pattern-fitting search).
+- Not done: per-phase reports not regenerated; current analysis, Amendment 4 and Phase 9 not replicated from a clean checkout.
 
 ## Next
 - Phase 8 fixes APPLIED 2026-12-21 (PI: "Apply the fixes"); report `reports/phase8_fixes.md` (generated). R-06/R-07: 21 re-keyed primary rows and 56 admissibility rows appended (ledger 160 -> 237 rows). P8-REP-01: environment record refreshed. R-03: Phase 5 analysis re-stated at the current denominator. R-04: Amendment 3 (dated, written after target results; disclosed) replaced C1 with matched C1m_surjective; controls run on Actions (run 50877441388, within budget). No classification changed; Z32's Phase 5 low p (0.0086) came from the unmatched C1 control. Findings R-01/R-02 (test power) stand.

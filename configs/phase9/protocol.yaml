@@ -56,3 +56,31 @@ checks:   # experiments/phase9_checks.py; any failure stops the phase
   - no degree sign, latitude/longitude pattern, compass bearing or distance unit next to a number
   - public summary: word count < 1200; no claimant or other personal name from registers/prior_claims.csv
   - forbidden words per the rule above
+
+# ---------------------------------------------------------------------------------------------------------------
+# DATED NOTE 2026-12-24 (after the second adversarial review, registers/review2_findings.csv; approved by the PI:
+# "Apply corrections"). The text above is unchanged. This note records how the checks now differ from it.
+dated_note_2026_12_24:
+  why: >
+    Finding F-07: the checks script was weaker than the 'checks' list above. Finding F-05 (how this protocol's
+    COMPATIBLE BUT NONUNIQUE rule relates to the preregistration, and the wording of the sensitivity rule) is NOT
+    changed here: it is disclosed in the technical report as an open item for the PI.
+  checks_now:
+    - Outputs must equal the text rendered from templates and claims (no hand edits). Fixed text may contain no
+      digit outside file paths, IDs, cipher names and phase/section/step numbers, and no number word that is not on
+      the allow-list in configs/phase9/checks.yaml, so every number enters through a claim.
+    - Private strings. The rule above ("no 8+ letter substring of any string in private/") cannot be applied to the
+      solver outputs as written; the measured count of chance matches with ordinary English in the reports is
+      recorded in results/phase9/checks.json (original_8_letter_rule). The rule applied is, case-folded and letters
+      only - claimed readings (registers/prior_claims.csv, private/phase7/): no run of 8 or more letters; solver
+      outputs (private/phase5/, private/phase6/): no complete reading and no run of 12 or more letters.
+    - Locations. Units (including inches, radians, degrees) next to a number or number word; bearings, coordinates;
+      a list of direction and place words.
+    - Forbidden words. The exemption for the level name DEMONSTRABLY SOLVED applies only in capitals.
+    - Labels. Every paragraph carries one of the five labels; a list item may take it from a labelled lead-in that
+      ends in a colon.
+    - Public summary. No claimant name part in any case; no capitalised word in mid-sentence outside the allow-list.
+  withdrawn_statement: >
+    'matched random sequences also meet that reading (Phase 5 section 8 control outputs)' in the sensitivity rule
+    above is not supported by any result file (those outputs are enciphered English, not random sequences); the
+    reports no longer state it.

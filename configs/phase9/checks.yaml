@@ -1,8 +1,29 @@
 experiment: phase9_checks
 output: phase9/checks.json
 budget_seconds: 300
+report_config: configs/phase9/report.yaml
 claims_ledger: reports/claims_ledger.csv
 public_summary_max_words: 1200
 outputs:
   technical_report: reports/technical_report.md
   public_summary: reports/public_summary.md
+# Private-string rule (see the dated note in configs/phase9/protocol.yaml): claimed readings are matched on any run of
+# claim_min_run letters; solver outputs on the complete string or any run of solver_min_run letters.
+claim_min_run: 8
+solver_min_run: 12
+# Number words in fixed text must be on this list (phrase: reason). Counts that are results must be claims instead.
+number_word_allow:
+  "two unsolved Zodiac ciphers": title; the two ciphers named in the project brief
+  "Two short ciphers": documented fact D-1 (the two ciphers of the project brief)
+  "Two longer Zodiac ciphers": documented; Z408 and Z340 are named
+  "two longer ciphers": documented; Z408 and Z340
+  "five levels": the classification scale of the project brief, listed in full
+  "two-sided": name of an interval convention
+  "thousands of decoys": order of magnitude only; exact replicate counts are claims P5-28 and P5-29
+# Capitalised words allowed in mid-sentence in the public summary (anything else is treated as a possible name).
+public_proper_allow: [Zodiac, Project, English, Claude, Code, Radians]
+# Words that must not appear in any output (place and direction vocabulary; the documented postscript words
+# "radians" and "inches" are allowed only when no number or number word stands next to them).
+place_words: [north, south, east, west, northern, southern, eastern, western, northeast, northwest, southeast, southwest,
+              Diablo, Vallejo, Francisco, Napa, Benicia, Berkeley, Oakland, Solano, Tahoe, Riverside, California,
+              county, mount, mountain, peak, highway, avenue, street, lake, island]

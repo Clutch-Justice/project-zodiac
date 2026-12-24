@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "experiment": "phase9_r14_reproduce",
+    "config_file": "configs/phase9/r14_reproduce.yaml",
+    "config_hash": "61641b603d7d9fcdf1dce69234bfd87a0ab823367d9c5147785508f23d7b54a2",
+    "seed": 0,
+    "git": {
+      "commit": "37c33837b85dd74c31245c2d64fb5067698b8218",
+      "dirty": false
+    },
+    "start_utc": "2026-12-24T22:00:02+00:00",
+    "budget_seconds": 300.0,
+    "end_utc": "2026-12-24T22:00:03+00:00",
+    "wall_clock_seconds": 0.747,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase9_r14_reproduce",
+    "output": "phase9/r14_reproduce.json",
+    "budget_seconds": 300,
+    "code_commit": "c2fd563",
+    "ledger_commit": "6c91cd8",
+    "ledger": "registers/trial_ledger.csv",
+    "script": "experiments/ledger_migrate_denominator.py",
+    "script_config": "configs/phase0/ledger_migrate_denominator.yaml",
+    "recorded_result": "results/phase0/ledger_migrate_denominator.json"
+  },
+  "result": {
+    "recorded_run_git": {
+      "commit": "6c91cd8d4b7bbd0431448f8637e9ac4a9b58e200",
+      "dirty": true
+    },
+    "returncode": 0,
+    "ledger_sha256_before": "ed16a362d99749b94633f87191ff37d7e31523da97021e9d5ba4c52dc5b07aa4",
+    "ledger_sha256_after": "6c148fb95013d45a534b8d26390c506dd757d5357256fd6f7a962bb55b3e2b22",
+    "rows_migrated": 26,
+    "denominator_after": 13,
+    "recorded": {
+      "ledger_sha256_before": "ed16a362d99749b94633f87191ff37d7e31523da97021e9d5ba4c52dc5b07aa4",
+      "rows_migrated": 26,
+      "ledger_sha256_after": "6c148fb95013d45a534b8d26390c506dd757d5357256fd6f7a962bb55b3e2b22",
+      "denominator_after": 13
+    },
+    "reproduced_exactly": true
+  }
+}

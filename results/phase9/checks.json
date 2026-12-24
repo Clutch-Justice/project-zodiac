@@ -2,35 +2,98 @@
   "meta": {
     "experiment": "phase9_checks",
     "config_file": "configs/phase9/checks.yaml",
-    "config_hash": "3231c3d7759ec6f3b57a3b7d8df5e1518f380d466e08431ab47533323db42ada",
+    "config_hash": "aca06159c8892585cb75aba11666d42043bfa053a6a3e1fca70dd818138432da",
     "seed": 0,
     "git": {
-      "commit": "e660cded09331e7ea030d77a4a6d1e05cde3af73",
-      "dirty": false
+      "commit": "37c33837b85dd74c31245c2d64fb5067698b8218",
+      "dirty": true
     },
-    "start_utc": "2026-12-22T14:50:45+00:00",
+    "start_utc": "2026-12-24T22:04:58+00:00",
     "budget_seconds": 300.0,
-    "end_utc": "2026-12-22T14:50:45+00:00",
-    "wall_clock_seconds": 0.071,
+    "end_utc": "2026-12-24T22:04:59+00:00",
+    "wall_clock_seconds": 0.841,
     "status": "complete"
   },
   "config": {
     "experiment": "phase9_checks",
     "output": "phase9/checks.json",
     "budget_seconds": 300,
+    "report_config": "configs/phase9/report.yaml",
     "claims_ledger": "reports/claims_ledger.csv",
     "public_summary_max_words": 1200,
     "outputs": {
       "technical_report": "reports/technical_report.md",
       "public_summary": "reports/public_summary.md"
-    }
+    },
+    "claim_min_run": 8,
+    "solver_min_run": 12,
+    "number_word_allow": {
+      "two unsolved Zodiac ciphers": "title; the two ciphers named in the project brief",
+      "Two short ciphers": "documented fact D-1 (the two ciphers of the project brief)",
+      "Two longer Zodiac ciphers": "documented; Z408 and Z340 are named",
+      "two longer ciphers": "documented; Z408 and Z340",
+      "five levels": "the classification scale of the project brief, listed in full",
+      "two-sided": "name of an interval convention",
+      "thousands of decoys": "order of magnitude only; exact replicate counts are claims P5-28 and P5-29"
+    },
+    "public_proper_allow": [
+      "Zodiac",
+      "Project",
+      "English",
+      "Claude",
+      "Code",
+      "Radians"
+    ],
+    "place_words": [
+      "north",
+      "south",
+      "east",
+      "west",
+      "northern",
+      "southern",
+      "eastern",
+      "western",
+      "northeast",
+      "northwest",
+      "southeast",
+      "southwest",
+      "Diablo",
+      "Vallejo",
+      "Francisco",
+      "Napa",
+      "Benicia",
+      "Berkeley",
+      "Oakland",
+      "Solano",
+      "Tahoe",
+      "Riverside",
+      "California",
+      "county",
+      "mount",
+      "mountain",
+      "peak",
+      "highway",
+      "avenue",
+      "street",
+      "lake",
+      "island"
+    ]
   },
   "result": {
-    "public_summary_words": 968,
+    "public_summary_words": 1167,
     "problems": [],
     "passed": true,
-    "private_strings_checked": 3510,
+    "claims": 133,
+    "claimed_readings_checked": 8,
+    "solver_readings_checked": 3506,
     "claimant_name_parts_checked": 13,
-    "allowed_numbers": 48
+    "original_8_letter_rule": {
+      "technical_report": {
+        "runs_matching_original_8_letter_rule": 533
+      },
+      "public_summary": {
+        "runs_matching_original_8_letter_rule": 170
+      }
+    }
   }
 }

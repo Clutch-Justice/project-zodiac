@@ -13,7 +13,7 @@
 **OBSERVATION (open items awaiting a decision by the principal investigator; second review F-05 and F-09).** These are disclosed, not resolved, here:
 
 - The preregistration calls the compatibility test a secondary analysis "never used for the decision" and says a non-promising cipher's classification "follows Phase 3". The Phase 9 protocol, written later, uses that test as the gate for COMPATIBLE BUT NONUNIQUE. Read by the Phase 3 limits alone (section 5), COMPATIBLE BUT NONUNIQUE is arguable for both ciphers. The table above keeps the Phase 9 protocol until that is decided.
-- The sensitivity line above is computed as "no structural contradiction, and either more than one readable reading or a VALID BUT NONUNIQUE claim"; the protocol text requires the claim. The two differ for a cipher with no such claim.
+- The sensitivity line above is computed as "no structural contradiction, and either more than one readable reading or a VALID BUT NONUNIQUE claim"; the protocol text requires the claim. They differ for a cipher with no such claim.
 - A Phase 7 search fitted corpus text to the ciphers' repeat patterns ({P7-11} variant-family patterns) and has {P7-12} rows in the trial ledger. Whether to add rows by a dated correction is undecided.
 
 ## 1. Question and design
@@ -51,7 +51,7 @@
 ## 6. Phase 4: preregistration and amendments
 
 - **OBSERVATION.** The preregistration fixed families, variants, corpora, score, statistic, decision rule, controls, falsifiers and budgets before any target search.
-- **OBSERVATION.** Amendment 1 followed the failure of the preregistered solver gate (passed: {P5-20}; best at least as good as truth in {P5-21} of controls against a {P5-22} threshold). It changed the solver settings, rounded the scoring model so that it is identical across machines, and moved control solves to GitHub Actions; the re-run gate passed on every configuration: {P5-19}. Amendment 2 raised the Z32 control budget and resized the job matrix. Amendment 3 replaced the unmatched uniform control (written after target results were known; disclosed). Amendment 4 tested the hypothesis drawn from a later postscript that mentions radians and inches.{D-3!}
+- **OBSERVATION.** Amendment 1 followed the failure of the preregistered solver gate (passed: {P5-20}; best at least as good as truth in {P5-21} of controls against a {P5-22} threshold). It changed the solver settings, rounded the scoring model so that it is identical across machines, and moved control solves to GitHub Actions; the re-run gate passed on every configuration: {P5-19}. Amendment 2 raised the Z32 control budget and resized the job matrix. Amendment 3 replaced the unmatched uniform control (written after target results were known; disclosed). Amendment 4 tested the hypothesis drawn from a later postscript that mentions inches and radians.{D-3!}
 - **OBSERVATION.** Results from before each amendment stay in the ledger.
 
 ## 7. Phase 5: confirmatory searches (current analysis)
@@ -92,7 +92,7 @@
 ## 11. Reviews and replication
 
 - **OBSERVATION (first review, Phase 8).** An AI agent with a separate context reviewed the code and results of Phases 0 to 7: {P8-1} findings, {P8-2} confirmed. {P8-9} were corrected by dated, appended changes (`reports/phase8_fixes.md`): the unmatched control (R-04), the trial-count restatement (R-03), the ledger undercount (R-06, R-07) and the environment record. {P8-10} were to be handled by reporting or disclosure; the lack of power (R-01, R-02) is among these and was not corrected, because no correction exists.
-- **OBSERVATION (replication).** A clean-checkout replication with new seeds compared {P8-3} result files: stochastic results with changed decisions {P8-4}; deterministic results not byte-identical {P8-6} of {P8-5} (`environment.json`, two Phase 0 records and the Phase 1 transcription build record; reasons in `reports/phase8_review_replication.md`).
+- **OBSERVATION (replication).** A clean-checkout replication with new seeds compared {P8-3} result files: stochastic results with changed decisions {P8-4}; deterministic results not byte-identical {P8-6} of {P8-5} (`environment.json`, Phase 0 records and the Phase 1 transcription build record; reasons in `reports/phase8_review_replication.md`).
 - **OBSERVATION (scope).** The first review and the replication were run before the matched control, the current analysis, Amendment 4 and Phase 9 existed. The replication covered any of those: {P8-11}. The current analysis has therefore not been replicated from a clean checkout.
 - **OBSERVATION (second review).** A second AI agent with a fresh context reviewed the Phase 9 outputs: {R2-1} findings, {R2-2} confirmed and {R2-3} partly confirmed on checking (`registers/review2_findings.csv`). None changes a classification under the Phase 9 protocol. This version applies the wording, claim and check corrections; the open items are listed under Classification.
 - **ASSUMPTION (limitation).** The reviewers and the replicator are AI agents working from the same repository as the author, not independent human reviewers.
@@ -108,7 +108,7 @@
 - **OBSERVATION.** The first Phase 8 replication attempt failed through setup errors (duplicate trial IDs; a step that modified tracked files); it is kept in `results/phase8/replication_attempt1/`.
 - **OBSERVATION.** The original uniform control was not matched to the ciphers' symbol structure; Amendment 3, written after target results, replaced it.
 - **OBSERVATION.** First-review finding R-13 (missing unit tests) was addressed after Phase 9 was first generated: tests recompute, from the stored scores, every p-value and decision in the current analysis and reproduce them. They do not cover the earlier Phase 5 analysis files, and the control generators for enciphered English and Zodiac windows are untested (`registers/review_followups.md`).
-- **OBSERVATION.** First-review finding R-14 (lenient status check, a dead code path, two results from modified checkouts) affects no reported statement: every control file used is complete and clean, and the ledger migration run from a modified checkout is reproduced by `experiments/phase9_r14_reproduce.py` (reproduced exactly: {R14-1}).
+- **OBSERVATION.** First-review finding R-14 (lenient status check, a dead code path, results from modified checkouts) affects no reported statement: every control file used is complete and clean, and the ledger migration run from a modified checkout is reproduced by `experiments/phase9_r14_reproduce.py` (reproduced exactly: {V-1}).
 - **OBSERVATION.** The scoring rubric of CLAUDE.md section 5 was not applied: one conflict-free candidate remained, so no ranking existed whose sensitivity could be reported (`configs/phase9/protocol.yaml`).
 
 ## 14. Limitations

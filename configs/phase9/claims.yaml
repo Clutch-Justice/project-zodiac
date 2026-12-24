@@ -147,3 +147,4 @@ claims:
   - {id: R2-2, label: OBSERVATION, statement: "Second review: findings confirmed in full", file: registers/review2_findings.csv, csv: {count_where: [outcome, CONFIRMED]}, fmt: int}
   - {id: R2-3, label: OBSERVATION, statement: "Second review: findings partly confirmed", file: registers/review2_findings.csv, csv: {count_where: [outcome, PARTLY CONFIRMED]}, fmt: int}
   - {id: P5-53, label: OBSERVATION, statement: "Confidence level of the intervals in the second-review corrections", file: results/phase9/corrections.json, path: [confidence], fmt: pct}
+  - {id: V-1, label: OBSERVATION, statement: "Phase 0 ledger migration reproduced exactly from committed code (rows migrated, ledger hash, denominator)", file: results/phase9/r14_reproduce.json, path: [reproduced_exactly], fmt: yesno}

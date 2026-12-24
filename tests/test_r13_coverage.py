@@ -172,3 +172,30 @@ def test_phase7_counts_match_per_claim_classifications():
     c = collections.Counter(v["classification"] for v in a["claims"].values())
     for k, n in a["counts"].items():
         assert c.get(k, 0) == n
+
+
+# ---- second review, finding F-12: a pass case, and completeness of the analysis over the frozen variants ----
+
+def test_decision_primitives_pass_on_a_synthetic_signal_when_attainable():
+    rng = np.random.default_rng(0)
+    n = 16000
+    ref = {"a": rng.normal(size=n), "b": rng.normal(size=n)}
+    null = P.tmax(ref, ref)
+    target = {"a": np.array([50.0]), "b": np.array([0.0])}          # far above every control replicate
+    p = P.empirical_p(float(P.tmax(target, ref)[0]), null)
+    assert p == 1 / (n + 1)
+    alpha = 0.001
+    assert min(1.0, 15 * p) < alpha            # attainable at a multiplicity of 15: the rule can say yes
+    assert not min(1.0, 27 * p) < alpha        # at 27 the smallest possible corrected p is already above alpha
+
+
+def test_current_analysis_covers_every_frozen_variant_and_family():
+    full = _result(ANALYSIS)
+    a, fams = full["result"], full["config"]["control_families"]
+    pr = P.load_prereg()
+    for cipher in ("Z13", "Z32"):
+        spec = pr["targets"][cipher]
+        got = a["ciphers"][cipher]["variants"]
+        assert sorted(got) == sorted(spec["variants"])
+        for v in got.values():
+            assert sorted(v["families"]) == sorted(fams)

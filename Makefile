@@ -98,6 +98,15 @@ phase8-fixes-report:
 	$(PY) experiments/phase8_fixes_report.py --seed 0 --config configs/phase8/fixes/report.yaml
 
 # Phase 9: final reports and classifications (configs/phase9/protocol.yaml), then checks on the outputs.
+# Amendment 4 reporting from the merged power-gate result (the gate itself runs on GitHub Actions).
+amend4-report:
+	$(PY) experiments/amend4_power_intervals.py --seed 0 --config configs/amendment4/power_intervals.yaml
+	$(PY) experiments/amend4_report.py --seed 0 --config configs/amendment4/report.yaml
+
+# Phase 9: recomputations for the second review, then the reports and their checks (no solver runs).
 phase9: test
+	$(PY) experiments/phase9_review2_checks.py --seed 0 --config configs/phase9/review2_checks.yaml
+	$(PY) experiments/phase9_corrections.py --seed 0 --config configs/phase9/corrections.yaml
+	$(PY) experiments/phase9_r14_reproduce.py --seed 0 --config configs/phase9/r14_reproduce.yaml
 	$(PY) experiments/phase9_report.py --seed 0 --config configs/phase9/report.yaml
 	$(PY) experiments/phase9_checks.py --seed 0 --config configs/phase9/checks.yaml
