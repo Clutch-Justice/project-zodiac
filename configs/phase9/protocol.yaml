@@ -84,3 +84,16 @@ dated_note_2026_12_24:
     'matched random sequences also meet that reading (Phase 5 section 8 control outputs)' in the sensitivity rule
     above is not supported by any result file (those outputs are enciphered English, not random sequences); the
     reports no longer state it.
+
+# DATED NOTE 2026-12-24 (second), PI decision on second-review finding F-05, quoted: "Keep current rule".
+dated_note_2026_12_24_F05:
+  decision: >
+    The classification rules above stand. COMPATIBLE BUT NONUNIQUE continues to require passing the preregistered
+    secondary compatibility test, although the preregistration describes that test as "never used for the decision"
+    and says a non-promising cipher's classification "follows Phase 3". The alternative (classifying by the Phase 3
+    limits) was put to the PI and not adopted. The decision was made with all results known and is disclosed in
+    the technical report.
+  not_changed: >
+    The sensitivity line is still computed as coded (no structural contradiction, and either more than one readable
+    reading or a VALID BUT NONUNIQUE claim); its difference from the sensitivity text above stays disclosed in the
+    report. No code, result or classification changes.

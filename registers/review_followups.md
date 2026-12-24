@@ -38,8 +38,8 @@ edited, so its row count (reported as a claim) is unchanged.
   `results/phase9/r14_reproduce.json` (stored results only; no solver run; no ledger row).
 - R-14 follow-up: the hand check recorded above is now reproduced by `experiments/phase9_r14_reproduce.py`
   (`results/phase9/r14_reproduce.json`).
-- OPEN, for the PI: F-05 (the Phase 9 rule for COMPATIBLE BUT NONUNIQUE against the preregistration's wording; the
-  sensitivity rule's code against its protocol text) and F-09(e) (trial-ledger rows for the Phase 7 pattern-fitting
+- F-05 DECIDED 2026-12-24 by the PI ("Keep current rule"): the Phase 9 rule for COMPATIBLE BUT NONUNIQUE stands; dated
+  note in `configs/phase9/protocol.yaml`. Earlier entry, kept for the record: OPEN, for the PI: F-05 and F-09(e) (trial-ledger rows for the Phase 7 pattern-fitting
   search). Both are disclosed in the technical report and nothing was changed for them.
 - Not done: the per-phase reports were not regenerated; the current analysis, Amendment 4 and Phase 9 have not been
   replicated from a clean checkout.

@@ -10,11 +10,12 @@
 
 **CONCLUSION (sensitivity).** If "compatible" meant only "no structural contradiction and at least one conflict-free readable reading exists", Z13 would be {WEAK:Z13} and Z32 would be {WEAK:Z32}. An earlier version of this report said matched random sequences also meet that weaker reading; no result file tests that, so the statement is withdrawn. The protocol was written after all results were known, and says so.
 
-**OBSERVATION (open items awaiting a decision by the principal investigator; second review F-05 and F-09).** These are disclosed, not resolved, here:
+**OBSERVATION (decision on the classification rule; second review F-05).** The preregistration calls the compatibility test a secondary analysis "never used for the decision" and says a non-promising cipher's classification "follows Phase 3". The Phase 9 protocol, written later, uses that test as the gate for COMPATIBLE BUT NONUNIQUE. Read by the Phase 3 limits alone (section 5), COMPATIBLE BUT NONUNIQUE is arguable for both ciphers. The principal investigator decided on the date recorded in `configs/phase9/protocol.yaml` to keep the Phase 9 rule ("Keep current rule"); the table above follows it. That decision was made with all results known.
 
-- The preregistration calls the compatibility test a secondary analysis "never used for the decision" and says a non-promising cipher's classification "follows Phase 3". The Phase 9 protocol, written later, uses that test as the gate for COMPATIBLE BUT NONUNIQUE. Read by the Phase 3 limits alone (section 5), COMPATIBLE BUT NONUNIQUE is arguable for both ciphers. The table above keeps the Phase 9 protocol until that is decided.
+**OBSERVATION (disclosures).** These remain as stated:
+
 - The sensitivity line above is computed as "no structural contradiction, and either more than one readable reading or a VALID BUT NONUNIQUE claim"; the protocol text requires the claim. They differ for a cipher with no such claim.
-- A Phase 7 search fitted corpus text to the ciphers' repeat patterns ({P7-11} variant-family patterns) and has {P7-12} rows in the trial ledger. Whether to add rows by a dated correction is undecided.
+- A Phase 7 search fitted corpus text to the ciphers' repeat patterns ({P7-11} variant-family patterns) and has {P7-12} rows in the trial ledger. Whether to add rows by a dated correction is undecided (second review F-09).
 
 ## 1. Question and design
 
@@ -94,7 +95,7 @@
 - **OBSERVATION (first review, Phase 8).** An AI agent with a separate context reviewed the code and results of Phases 0 to 7: {P8-1} findings, {P8-2} confirmed. {P8-9} were corrected by dated, appended changes (`reports/phase8_fixes.md`): the unmatched control (R-04), the trial-count restatement (R-03), the ledger undercount (R-06, R-07) and the environment record. {P8-10} were to be handled by reporting or disclosure; the lack of power (R-01, R-02) is among these and was not corrected, because no correction exists.
 - **OBSERVATION (replication).** A clean-checkout replication with new seeds compared {P8-3} result files: stochastic results with changed decisions {P8-4}; deterministic results not byte-identical {P8-6} of {P8-5} (`environment.json`, Phase 0 records and the Phase 1 transcription build record; reasons in `reports/phase8_review_replication.md`).
 - **OBSERVATION (scope).** The first review and the replication were run before the matched control, the current analysis, Amendment 4 and Phase 9 existed. The replication covered any of those: {P8-11}. The current analysis has therefore not been replicated from a clean checkout.
-- **OBSERVATION (second review).** A second AI agent with a fresh context reviewed the Phase 9 outputs: {R2-1} findings, {R2-2} confirmed and {R2-3} partly confirmed on checking (`registers/review2_findings.csv`). None changes a classification under the Phase 9 protocol. This version applies the wording, claim and check corrections; the open items are listed under Classification.
+- **OBSERVATION (second review).** A second AI agent with a fresh context reviewed the Phase 9 outputs: {R2-1} findings, {R2-2} confirmed and {R2-3} partly confirmed on checking (`registers/review2_findings.csv`). None changes a classification under the Phase 9 protocol. This version applies the wording, claim and check corrections; the decision on the classification rule and the remaining open item are under Classification.
 - **ASSUMPTION (limitation).** The reviewers and the replicator are AI agents working from the same repository as the author, not independent human reviewers.
 
 ## 12. Trial ledger
