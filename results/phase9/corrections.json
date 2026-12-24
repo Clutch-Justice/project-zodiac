@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "experiment": "phase9_corrections",
+    "config_file": "configs/phase9/corrections.yaml",
+    "config_hash": "82dad0f4dc4d3f99eae25a76cf143f574098947fd76a8befc301fa366fd7f120",
+    "seed": 0,
+    "git": {
+      "commit": "63599c444207049ceb105ff5d73558dd3d38c9d8",
+      "dirty": false
+    },
+    "start_utc": "2026-12-24T21:54:56+00:00",
+    "budget_seconds": 600.0,
+    "end_utc": "2026-12-24T21:54:59+00:00",
+    "wall_clock_seconds": 2.748,
+    "status": "complete"
+  },
+  "config": {
+    "experiment": "phase9_corrections",
+    "output": "phase9/corrections.json",
+    "budget_seconds": 600,
+    "analysis": "results/phase8/fixes/analysis_amendment3.json",
+    "phase5_analysis": "results/phase5/analysis.json",
+    "admissibility_targets": "results/phase5/admissibility_targets.json",
+    "admissibility_controls": "results/phase5/admissibility_controls.json",
+    "blind_windows": "results/phase2/blind_windows.json",
+    "audit": "results/phase7/audit.json",
+    "compare": "results/phase8/compare.json",
+    "power_intervals": "results/amendment4/power_intervals.json",
+    "confidence": 0.95
+  },
+  "result": {
+    "confidence": 0.95,
+    "alpha": 0.001,
+    "power": {
+      "Z13": {
+        "B_at_phase5": {
+          "primary": {
+            "successes": 10,
+            "n": 16000,
+            "rate": 0.000625,
+            "ci": [
+              0.0002997511837726578,
+              0.0011490958915736003
+            ],
+            "variant": "Z13.canonical",
+            "B": 15
+          },
+          "secondary": {
+            "successes": 23,
+            "n": 16000,
+            "rate": 0.0014375,
+            "ci": [
+              0.0009114630974996754,
+              0.002156179812022479
+            ],
+            "variant": "Z13.canonical",
+            "B": 15
+          }
+        },
+        "B_now": {
+          "primary": {
+            "successes": 0,
+            "n": 16000,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.00023052839012840438
+            ],
+            "variant": "Z13.canonical",
+            "B": 27
+          },
+          "secondary": {
+            "successes": 0,
+            "n": 16000,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.00023052839012840438
+            ],
+            "variant": "Z13.canonical",
+            "B": 27
+          }
+        },
+        "families_primary": [
+          "C1m_surjective",
+          "C2_profile",
+          "C4_zodiac_windows"
+        ],
+        "families_secondary": [
+          "C1m_surjective",
+          "C2_profile"
+        ],
+        "note": "highest rate over variants; interval is exact (Clopper-Pearson) per replicate. C3 source positions are not stored, so replicates whose source windows overlap cannot be counted once; the interval is therefore somewhat too narrow."
+      },
+      "Z32": {
+        "B_at_phase5": {
+          "primary": {
+            "successes": 7,
+            "n": 10000,
+            "rate": 0.0007,
+            "ci": [
+              0.0002814811457496867,
+              0.0014417323091507287
+            ],
+            "variant": "Z32.squares_merged",
+            "B": 2
+          },
+          "secondary": {
+            "successes": 8,
+            "n": 10000,
+            "rate": 0.0008,
+            "ci": [
+              0.0003454444770082363,
+              0.0015757071053660063
+            ],
+            "variant": "Z32.squares_merged",
+            "B": 2
+          }
+        },
+        "B_now": {
+          "primary": {
+            "successes": 0,
+            "n": 10000,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0003688199146187622
+            ],
+            "variant": "Z32.canonical",
+            "B": 14
+          },
+          "secondary": {
+            "successes": 0,
+            "n": 10000,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0003688199146187622
+            ],
+            "variant": "Z32.canonical",
+            "B": 14
+          }
+        },
+        "families_primary": [
+          "C1m_surjective",
+          "C2_profile",
+          "C4_zodiac_windows"
+        ],
+        "families_secondary": [
+          "C1m_surjective",
+          "C2_profile"
+        ],
+        "note": "highest rate over variants; interval is exact (Clopper-Pearson) per replicate. C3 source positions are not stored, so replicates whose source windows overlap cannot be counted once; the interval is therefore somewhat too narrow."
+      }
+    },
+    "seed": {
+      "Z13": {
+        "smallest_p_primary_solve": 0.013999125054684083,
+        "smallest_p_second_solve": 0.006812074245359665,
+        "smallest_corrected_p_second_solve": 0.18392600462471095,
+        "decision_rule_met_with_second_solve": false,
+        "decision_changed_by_second_solve": false
+      },
+      "Z32": {
+        "smallest_p_primary_solve": 0.13638636136386362,
+        "smallest_p_second_solve": 0.19588041195880412,
+        "smallest_corrected_p_second_solve": 1.0,
+        "decision_rule_met_with_second_solve": false,
+        "decision_changed_by_second_solve": false
+      }
+    },
+    "admissibility": {
+      "Z13": {
+        "configuration_with_fewest": "Z13.circles_distinct|monoalphabetic",
+        "target_distinct_near_best": 1,
+        "target_meaningful_near_best": 1,
+        "c3_replicates": 100,
+        "c3_fewest_distinct_near_best": 6,
+        "c3_with_at_most_target_count": 0,
+        "configurations": 16,
+        "configurations_with_one_readable_reading": 1
+      },
+      "Z32": {
+        "configuration_with_fewest": "Z32.squares_merged|homophonic",
+        "target_distinct_near_best": 5,
+        "target_meaningful_near_best": 2,
+        "c3_replicates": 100,
+        "c3_fewest_distinct_near_best": 3,
+        "c3_with_at_most_target_count": 5,
+        "configurations": 12,
+        "configurations_with_one_readable_reading": 0
+      }
+    },
+    "blind": {
+      "conditions": {
+        "Z408_as_written|13": {
+          "all_windows": 378,
+          "non_overlapping": 30,
+          "exact_non_overlapping": 0,
+          "exact_ci_non_overlapping": [
+            0.0,
+            0.11570330822202776
+          ],
+          "mean_distinct_symbols_all_windows": 12.365079365079366,
+          "confident_rate_all_windows": 0.0
+        },
+        "Z408_as_written|32": {
+          "all_windows": 359,
+          "non_overlapping": 12,
+          "exact_non_overlapping": 0,
+          "exact_ci_non_overlapping": [
+            0.0,
+            0.2646484693970512
+          ],
+          "mean_distinct_symbols_all_windows": 27.643454038997213,
+          "confident_rate_all_windows": 0.0
+        },
+        "Z340_reading_order|13": {
+          "all_windows": 328,
+          "non_overlapping": 26,
+          "exact_non_overlapping": 0,
+          "exact_ci_non_overlapping": [
+            0.0,
+            0.13227460449775408
+          ],
+          "mean_distinct_symbols_all_windows": 11.768292682926829,
+          "confident_rate_all_windows": 0.0
+        },
+        "Z340_reading_order|32": {
+          "all_windows": 309,
+          "non_overlapping": 10,
+          "exact_non_overlapping": 0,
+          "exact_ci_non_overlapping": [
+            0.0,
+            0.3084971078187607
+          ],
+          "mean_distinct_symbols_all_windows": 24.864077669902912,
+          "confident_rate_all_windows": 0.0
+        },
+        "Z340_as_written|13": {
+          "all_windows": 328,
+          "non_overlapping": 26,
+          "exact_non_overlapping": 0,
+          "exact_ci_non_overlapping": [
+            0.0,
+            0.13227460449775408
+          ],
+          "mean_distinct_symbols_all_windows": 12.423780487804878,
+          "confident_rate_all_windows": 0.0
+        },
+        "Z340_as_written|32": {
+          "all_windows": 309,
+          "non_overlapping": 10,
+          "exact_non_overlapping": 0,
+          "exact_ci_non_overlapping": [
+            0.0,
+            0.3084971078187607
+          ],
+          "mean_distinct_symbols_all_windows": 26.77346278317152,
+          "confident_rate_all_windows": 0.0
+        }
+      },
+      "solver_restarts_short_windows": 20,
+      "phase5_amended_solver_restarts": 100
+    },
+    "phase7": {
+      "invalid": 7,
+      "invalid_not_run_mechanically": 2,
+      "invalid_length_mismatch_only": 2,
+      "invalid_repeat_pattern_conflict": 2,
+      "invalid_other_unstated_step": 1,
+      "valid_nonunique_variants": [
+        4
+      ],
+      "valid_nonunique_conflict_free_variants": [
+        1
+      ],
+      "alternatives_search_configurations": 16,
+      "alternatives_search_ledger_rows": 0
+    },
+    "phase8_scope": {
+      "replication_compared_C1m_controls": false,
+      "replication_compared_amendment3_analysis": false,
+      "replication_compared_amendment4": false,
+      "replication_compared_phase9": false,
+      "first_review_findings_applied": 5,
+      "first_review_findings_report_only": 11
+    },
+    "amendment4": {
+      "A1_crib_RADIANS": {
+        "clusters": 919,
+        "one_sided_upper": 0.003254466669970424
+      },
+      "A2_crib_INCHES": {
+        "clusters": 5,
+        "one_sided_upper": 0.4507197283469411
+      },
+      "A3_letters_digits": {
+        "clusters": 441,
+        "one_sided_upper": 0.006770023138883974
+      }
+    }
+  }
+}

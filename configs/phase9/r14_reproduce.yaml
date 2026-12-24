@@ -1,0 +1,11 @@
+experiment: phase9_r14_reproduce
+output: phase9/r14_reproduce.json
+budget_seconds: 300
+# First-review finding R-14: results/phase0/ledger_migrate_denominator.json was produced from a modified checkout.
+# Re-run the migration exactly as committed, on the ledger as it stood before it, in a temporary copy of that commit.
+code_commit: c2fd563
+ledger_commit: 6c91cd8
+ledger: registers/trial_ledger.csv
+script: experiments/ledger_migrate_denominator.py
+script_config: configs/phase0/ledger_migrate_denominator.yaml
+recorded_result: results/phase0/ledger_migrate_denominator.json

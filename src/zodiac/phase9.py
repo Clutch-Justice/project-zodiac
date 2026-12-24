@@ -29,10 +29,9 @@ def resolve(obj: Any, path: List[Any]) -> List[Any]:
 def reduce_vals(vals: List[Any], how: str | None) -> Any:
     if how is None or how == "first":
         return vals[0]
-    if how == "min":
-        return min(vals)
-    if how == "max":
-        return max(vals)
+    if how in ("min", "max"):                  # a missing (null) entry is not a value
+        vals = [v for v in vals if v is not None]
+        return min(vals) if how == "min" else max(vals)
     if how == "all":
         return all(vals)
     if how == "any":
