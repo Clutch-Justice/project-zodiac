@@ -1,0 +1,14 @@
+experiment: phase9_corrections
+output: phase9/corrections.json
+budget_seconds: 600
+# Second-review corrections (registers/review2_findings.csv): report-ready values recomputed from stored result files.
+# Reads results only; runs no solver; adds no ledger row.
+analysis: results/phase8/fixes/analysis_amendment3.json
+phase5_analysis: results/phase5/analysis.json
+admissibility_targets: results/phase5/admissibility_targets.json
+admissibility_controls: results/phase5/admissibility_controls.json
+blind_windows: results/phase2/blind_windows.json
+audit: results/phase7/audit.json
+compare: results/phase8/compare.json
+power_intervals: results/amendment4/power_intervals.json
+confidence: 0.95
